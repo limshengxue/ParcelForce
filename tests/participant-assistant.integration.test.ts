@@ -160,6 +160,37 @@ test("driver context separates current/historical instructions and excludes unre
   assert.deepEqual(await operational(), initial); assert.equal(answer.body.snapshot.currentInstruction?.acknowledgedAt, null);
 });
 
+test("driver route answers ground numbered stop order and reject invented stop numbers", async () => {
+  const state = fleet();
+  state.deliveries.forEach((delivery, index) => { delivery.id = `DLV-${48201 + index}`; delivery.label = `Parcel ${String.fromCharCode(65 + index)}`; });
+  state.plan = { V1: ["DLV-48201", "DLV-48202", "DLV-48203"], V2: ["DLV-48204"] };
+  await resetTestFleet(db, state);
+  const initial = await operational();
+  const answer = "1. DLV-48201\n2. DLV-48202\n3. DLV-48203\nNo confirmed ETA is available.";
+  upstream = question("en", answer, ["route"]);
+  const saved = await send(driver, "What is my saved stop order, and is an ETA confirmed?");
+  assert.equal(saved.status, 200, saved.body.error);
+  assert.ok(saved.body.messages.some(message => message.kind === "answer" && message.text.startsWith(answer)));
+  const invented = "4. DLV-48201";
+  upstream = question("en", invented, ["route"]);
+  const rejected = await send(driver, "What is my fourth saved stop?");
+  assert.equal(rejected.status, 200, rejected.body.error);
+  assert.equal(rejected.body.messages.some(message => message.kind === "answer" && message.text.startsWith(invented)), false);
+  assert.deepEqual(await operational(), initial);
+});
+
+test("an empty saved driver route supports zero stops without inventing an ETA", async () => {
+  const state = fleet(); state.plan.V1 = [];
+  await resetTestFleet(db, state);
+  const initial = await operational();
+  const answer = "You have 0 saved remaining stops. No confirmed ETA is available.";
+  upstream = question("en", answer, ["route"]);
+  const saved = await send(driver, "How many saved stops remain, and is an ETA confirmed?");
+  assert.equal(saved.status, 200, saved.body.error);
+  assert.ok(saved.body.messages.some(message => message.kind === "answer" && message.text.startsWith(answer)));
+  assert.deepEqual(await operational(), initial);
+});
+
 test("conversation operation retries are atomic, conflict-safe and service-role-only", async () => {
   const initial = await operational(), operationId = randomUUID();
   await Promise.all([saveParticipantExchange(customer, "Question", "Answer", operationId, "en"), saveParticipantExchange(customer, "Question", "Answer", operationId, "en")]);

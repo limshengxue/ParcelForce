@@ -43,6 +43,8 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
   const approvalOperation = useRef<{ key: string; id: string } | null>(null);
   const canPersist = useRef(true); // false while Supabase is empty/unseeded, so we don't fire writes that would fail on foreign keys
   const session = useRef(typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()));
+  const source = useRef({});
+  const notifyRecovery = () => window.dispatchEvent(new CustomEvent("recovery-updated", { detail: { source: source.current } }));
 
   const acceptSnapshot = useCallback((snapshot: RecoverySnapshot) => {
     const reset = snapshot.state.resetRevision ?? 0;
@@ -77,7 +79,10 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
     void Promise.all([reloadFleet(), repo.listIncidentTypes(), repo.listPolicies()])
       .then(([, types, pols]) => { setCatalog(types.length ? types : INCIDENT_CATALOG); setPolicies(pols); })
       .catch((error: unknown) => setDbWarning(error instanceof Error ? error.message : "The saved fleet could not be loaded."));
-    const refresh = () => { void reloadFleet().catch((error: unknown) => setOperationError(error instanceof Error ? error.message : "Shared state could not be refreshed.")); };
+    const refresh = (event: Event) => {
+      if ((event as CustomEvent<{ source?: object }>).detail?.source === source.current) return;
+      void reloadFleet().catch((error: unknown) => setOperationError(error instanceof Error ? error.message : "Shared state could not be refreshed."));
+    };
     window.addEventListener("recovery-updated", refresh);
     window.addEventListener("focus", refresh);
     return () => { ++loadSequence.current; window.removeEventListener("recovery-updated", refresh); window.removeEventListener("focus", refresh); };
@@ -88,8 +93,10 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
   const persist = (url: string, method: "POST" | "PATCH" | "DELETE", body: unknown) => (canPersist.current ? send(url, method, body) : Promise.resolve({ persisted: false } as any));
   const replaceFleet = (fleet: FleetState) => {
     ++loadSequence.current;
-    fleetSignature.current = JSON.stringify(fleet);
+    const signature = JSON.stringify(fleet), changed = signature !== fleetSignature.current;
+    fleetSignature.current = signature;
     setBase(fleet); canPersist.current = true; setDbWarning(null); setOperationError(null);
+    if (changed) window.dispatchEvent(new Event("recovery-updated"));
   };
 
   // ---- policies (standing rules compiled from text) ----
@@ -121,6 +128,7 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
     const inc = toIncident(t), without = { ...base, incidents: base.incidents.filter((i) => i.source === "tomtom" || i.id !== t.category) }, next = { ...without, incidents: [...without.incidents, inc] };
     const result = await persist("/api/incidents", "POST", { incident: inc, triggeredBy: by, sessionId: session.current, replacesLogId: prev?.logId, issues: detectIssues(without, next, inc) });
     if (!result.persisted) { setOperationError(result.error ?? "The incident save was not confirmed. No local-only change was applied."); return; }
+    notifyRecovery();
     try { await reloadFleet(); setOperationError(null); } catch { setOperationError("The incident was saved, but the fleet could not reload. Refresh this page."); }
   };
   const inject = async (category: IncidentCategory, by: "manual" | "random" = "manual") => {
@@ -131,6 +139,7 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
     const ids = (base?.incidents ?? []).flatMap((i) => i.logId ? [i.logId] : []);
     const result = await persist("/api/incidents", "PATCH", { ids });
     if (!result.persisted) { setOperationError(result.error ?? "The incident clear was not confirmed."); return; }
+    notifyRecovery();
     try { await reloadFleet(); setOperationError(null); } catch { setOperationError("Incidents were cleared, but the fleet could not reload. Refresh this page."); }
   };
   const applying = useRef(false);
@@ -153,7 +162,7 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
       acceptSnapshot(result.snapshot);
       setOperationError(null);
       if (o.changes.length) setLog((lines) => [...o.changes.map(sapLine), ...lines]);
-      window.dispatchEvent(new Event("recovery-updated"));
+      notifyRecovery();
       return true;
     } finally { applying.current = false; }
   };

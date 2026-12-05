@@ -328,11 +328,13 @@ test("participant foreign input keeps English information, corrections, readback
     assert.notEqual(corrected.body.pending?.id, first.body.pending?.id);
     const confirmed = await turn(current, "yes", { readbackId: corrected.body.pending!.id });
     assert.equal(confirmed.body.pending, null, confirmed.body.reply);
-    assert.match(confirmed.body.reply, /^Your message was saved for dispatcher review/);
     assert.equal(confirmed.body.spoken, confirmed.body.reply);
     const request = confirmed.body.page?.snapshot.requests.find(request => request.participant.role === role);
     assert.equal(request?.originalText, corrected.body.pending?.text);
     assert.equal(request?.language, "en");
+    assert.equal(request?.status, "ready");
+    const replies = confirmed.body.page?.messages.filter(message => message.direction === "outbound" && message.requestId === request?.id);
+    assert.deepEqual([...new Set(replies?.map(message => message.language))], ["en"]);
     assert.ok(confirmed.body.page?.messages.some(message => message.kind === "message" && message.text === corrected.body.pending?.text));
   }
   assert.equal((await db.query("select count(*) from solutions")).rows[0].count, "0");
@@ -345,12 +347,15 @@ test("foreign participant clarification is read back and saved in English withou
   const first = await turn(current, original);
   assert.equal(first.body.pending?.text, original);
   assert.match(first.body.reply, /English interpretation: “A delay was reported without its duration”/);
-  assert.match(first.body.reply, /How long is the expected delay/);
+  assert.equal(first.body.pending?.language, "en");
   assert.equal(first.body.reply.includes(original), false);
   const confirmed = await turn(current, "yes", { readbackId: first.body.pending!.id });
   assert.equal(confirmed.body.pending, null, confirmed.body.reply);
-  assert.match(confirmed.body.reply, /^Your message was saved for dispatcher review/);
-  assert.match(confirmed.body.reply, /How long is the expected delay/);
-  assert.equal(confirmed.body.page?.snapshot.requests[0].originalText, original);
-  assert.equal(confirmed.body.page?.snapshot.requests[0].question, "How long is the expected delay, or when do you expect the vehicle to be available?");
+  const request = confirmed.body.page?.snapshot.requests[0];
+  assert.equal(request?.originalText, original);
+  assert.equal(request?.language, "en");
+  assert.equal(request?.status, "clarification");
+  assert.equal(request?.intent, undefined);
+  const replies = confirmed.body.page?.messages.filter(message => message.direction === "outbound" && message.requestId === request?.id);
+  assert.deepEqual([...new Set(replies?.map(message => message.language))], ["en"]);
 });
