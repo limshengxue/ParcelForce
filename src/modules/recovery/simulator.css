@@ -1,0 +1,63 @@
+.recovery-simulator { display: flex; flex-direction: column; gap: 20px; min-width: 0; max-width: 1600px; width: 100%; margin-inline: auto; }
+.recovery-simulator p { margin: 8px 0; overflow-wrap: anywhere; }
+.recovery-simulator h3 { margin: 0 0 8px; }
+.recovery-simulator button, .recovery-simulator select { min-height: 40px; }
+.recovery-simulator button { white-space: normal; }
+.recovery-page-header, .recovery-selector-bar, .recovery-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.recovery-page-header { align-items: flex-start; }
+.recovery-page-header > button { flex-shrink: 0; }
+.recovery-simulator .recovery-eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--brand-text); }
+.recovery-selector-bar { padding: 16px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; align-items: flex-end; }
+.recovery-selector-bar > div { min-width: 0; flex: 1; max-width: 680px; }
+.recovery-simulator label { display: block; margin-bottom: 6px; font-weight: 600; }
+.recovery-simulator select, .recovery-simulator textarea { width: 100%; border: 1px solid var(--border-control); border-radius: 8px; color: var(--text); background: var(--surface); padding: 9px 12px; }
+.recovery-simulator textarea { resize: vertical; min-height: 112px; line-height: 1.6; }
+.recovery-clock { flex-shrink: 0; color: var(--text-secondary); font-size: 13px; }
+.recovery-clock strong { color: var(--text); }
+.recovery-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.recovery-context { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.recovery-panel { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
+.recovery-line { align-items: flex-start; flex-wrap: wrap; }
+.recovery-line > strong { flex: 1; min-width: 140px; }
+.recovery-muted, .recovery-meta, .recovery-simulator small { color: var(--text-secondary); }
+.recovery-meta { font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.recovery-tag { display: inline-block; padding: 3px 8px; border-radius: 5px; color: var(--text-secondary); background: var(--surface-subtle); border: 1px solid var(--border); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+.recovery-change-added { color: var(--success); background: var(--success-soft); border-color: var(--success); }
+.recovery-change-reordered { color: var(--info); background: var(--info-soft); border-color: var(--info); }
+.recovery-stops { padding-left: 24px; margin: 16px 0; }
+.recovery-stops > li { padding: 0 0 14px 4px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.recovery-stops > li:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.recovery-stops p { font-size: 13px; margin: 5px 0; }
+.recovery-removed { padding: 12px; background: var(--danger-soft); color: var(--danger); border-left: 3px solid var(--danger); border-radius: 4px; }
+.recovery-warning, .recovery-error, .recovery-success { padding: 10px 12px; border-radius: 6px; }
+.recovery-warning { color: var(--warning); background: var(--warning-soft); }
+.recovery-error { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger); overflow-wrap: anywhere; }
+.recovery-success { color: var(--success); background: var(--success-soft); }
+.recovery-ack { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 16px; }
+.recovery-ack small { display: block; margin-top: 8px; }
+.recovery-task-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.recovery-task { padding: 12px; border: 1px solid var(--border); background: var(--surface-subtle); border-radius: 8px; margin-top: 10px; }
+.recovery-simulator .recovery-check { display: flex; gap: 10px; font-weight: 400; align-items: flex-start; margin: 12px 0; }
+.recovery-check input { width: 18px; height: 18px; margin: 2px 0; flex-shrink: 0; }
+.recovery-schedule-date { font-size: 24px; line-height: 32px; font-weight: 600; }
+.recovery-conversation { display: flex; flex-direction: column; gap: 12px; }
+.recovery-conversation > p { margin: 0; }
+.recovery-load { align-self: center; }
+.recovery-messages { list-style: none; margin: 0; padding: 4px 4px 12px; display: flex; flex-direction: column; gap: 12px; max-height: 620px; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.recovery-message { max-width: 96%; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-subtle); }
+.recovery-message-inbound { margin-left: 20px; align-self: flex-end; background: var(--info-soft); }
+.recovery-message-outbound { margin-right: 20px; align-self: flex-start; }
+.recovery-historical { border-style: dashed; }
+.recovery-message p { margin: 6px 0; }
+.recovery-original { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.recovery-empty { color: var(--text-secondary); padding: 16px 0; }
+.recovery-simulator details { margin-top: 12px; }
+.recovery-simulator summary { color: var(--info); cursor: pointer; min-height: 40px; padding: 9px 0; font-weight: 500; }
+.recovery-request-history { border-top: 1px solid var(--border); padding-top: 8px; }
+.recovery-request-history ul { list-style: none; padding: 0; }
+.recovery-request-history li { margin-bottom: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
+.recovery-composer { border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.recovery-composer label { margin: 4px 0 0; }
+.recovery-composer .btn { align-self: flex-start; }
+@media (max-width: 1200px) { .recovery-layout { grid-template-columns: minmax(0, 1fr); } .recovery-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+@media (max-width: 640px) { .recovery-page-header, .recovery-selector-bar { flex-direction: column; align-items: stretch; } .recovery-context { display: flex; flex-direction: column; } .recovery-context > section { width: 100%; } .recovery-panel { padding: 14px; } .recovery-message { max-width: 100%; } .recovery-message-inbound { margin-left: 8px; } .recovery-message-outbound { margin-right: 8px; } .recovery-clock { margin-bottom: 0; } .recovery-composer .btn { width: 100%; } }
