@@ -1,0 +1,108 @@
+{
+  "expected": {
+    "totalHubs": 10,
+    "totalVehicles": 15
+  },
+  "cases": [
+    {
+      "question": "How many hubs and vehicles are in the current fleet? Include centres and offline or down assets in the totals.",
+      "answer": "The current fleet has 10 hubs, including centres and offline assets, and 15 vehicles, including down assets.",
+      "meta": "AI tower",
+      "metrics": [
+        {
+          "label": "Hubs / centres",
+          "value": "10"
+        },
+        {
+          "label": "Vehicles",
+          "value": "15"
+        },
+        {
+          "label": "Deliveries",
+          "value": "60"
+        },
+        {
+          "label": "On time",
+          "value": "59"
+        },
+        {
+          "label": "Delayed",
+          "value": "0"
+        },
+        {
+          "label": "Critical",
+          "value": "1"
+        },
+        {
+          "label": "System score J",
+          "value": "520"
+        }
+      ],
+      "raw": "{\n  \"scope\": \"shared\",\n  \"totalHubs\": 10,\n  \"totalVehicles\": 15,\n  \"deliveries\": 60,\n  \"ok\": 59,\n  \"delayed\": 0,\n  \"critical\": 1,\n  \"vehiclesDown\": [],\n  \"incidents\": [],\n  \"busiestHubs\": [\n    {\n      \"id\": \"H-KLG\",\n      \"name\": \"SPX Shah Alam Mega Hub\",\n      \"loadPct\": 80,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-JHB\",\n      \"name\": \"SPX Johor Bahru Hub\",\n      \"loadPct\": 60,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-KTN\",\n      \"name\": \"SPX Kuantan Hub\",\n      \"loadPct\": 55,\n      \"down\": false\n    },\n    {\n      \"id\": \"C-KTE\",\n      \"name\": \"Kuala Terengganu Center\",\n      \"loadPct\": 50,\n      \"down\": false\n    }\n  ],\n  \"activePolicies\": [],\n  \"oneOffConstraints\": [],\n  \"activeConstraints\": [],\n  \"systemJ\": 520\n}",
+      "threadId": "8a85424f-c6f2-440c-a3ed-a7fe5a979d04",
+      "screenshot": "C:/Users/Sheng Xue/Documents/UltimateParcelLastSeen/tests/artifacts/fleet-totals/full-fleet-counts.png",
+      "pass": true
+    },
+    {
+      "question": "Your card lists only four busiest hubs. Is that the fleet total? Confirm the full hub/centre and vehicle counts.",
+      "answer": "No—the four busiest hubs are only a sample, not the fleet total. The full fleet has 10 hubs/centres and 15 vehicles. These totals include offline hubs/centres and down vehicles.",
+      "meta": "AI tower",
+      "metrics": [
+        {
+          "label": "Hubs / centres",
+          "value": "10"
+        },
+        {
+          "label": "Vehicles",
+          "value": "15"
+        },
+        {
+          "label": "Deliveries",
+          "value": "60"
+        },
+        {
+          "label": "On time",
+          "value": "59"
+        },
+        {
+          "label": "Delayed",
+          "value": "0"
+        },
+        {
+          "label": "Critical",
+          "value": "1"
+        },
+        {
+          "label": "System score J",
+          "value": "520"
+        }
+      ],
+      "raw": "{\n  \"scope\": \"shared\",\n  \"totalHubs\": 10,\n  \"totalVehicles\": 15,\n  \"deliveries\": 60,\n  \"ok\": 59,\n  \"delayed\": 0,\n  \"critical\": 1,\n  \"vehiclesDown\": [],\n  \"incidents\": [],\n  \"busiestHubs\": [\n    {\n      \"id\": \"H-KLG\",\n      \"name\": \"SPX Shah Alam Mega Hub\",\n      \"loadPct\": 80,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-JHB\",\n      \"name\": \"SPX Johor Bahru Hub\",\n      \"loadPct\": 60,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-KTN\",\n      \"name\": \"SPX Kuantan Hub\",\n      \"loadPct\": 55,\n      \"down\": false\n    },\n    {\n      \"id\": \"C-KTE\",\n      \"name\": \"Kuala Terengganu Center\",\n      \"loadPct\": 50,\n      \"down\": false\n    }\n  ],\n  \"activePolicies\": [],\n  \"oneOffConstraints\": [],\n  \"activeConstraints\": [],\n  \"systemJ\": 520\n}",
+      "screenshot": "C:/Users/Sheng Xue/Documents/UltimateParcelLastSeen/tests/artifacts/fleet-totals/sample-versus-total.png",
+      "pass": true
+    }
+  ],
+  "verifiedAt": "2026-12-04T08:32:08.634Z",
+  "checks": {
+    "typecheck": "passed",
+    "focusedTypeScript": {
+      "passed": 37,
+      "failed": 0
+    },
+    "pythonAgents": {
+      "passed": 52,
+      "failed": 0
+    },
+    "realSite": {
+      "passed": 2,
+      "failed": 0,
+      "model": "gpt-6.1-sol"
+    }
+  },
+  "cleanup": {
+    "ownedThreadId": "8a85424f-c6f2-440c-a3ed-a7fe5a979d04",
+    "deletedThroughConfirmationUI": true,
+    "historyReadStatus": 404,
+    "operationalDataChanged": false
+  }
+}

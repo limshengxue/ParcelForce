@@ -1,0 +1,15 @@
+{
+  "pdf": "tests/artifacts/agent-regression-report.pdf",
+  "bytes": 6674860,
+  "pages": 208,
+  "embeddedImageResources": 84,
+  "screenshotReferences": 87,
+  "latestCases": 56,
+  "latestPassed": 56,
+  "automatedTests": 133,
+  "realChatRequests": 32,
+  "originalCasesCovered": 40,
+  "sha256": "4e15aa6f9770834ccf2c8f4ea0c349c627ffa8b66c32634cdf7fc351c0d21df6",
+  "verifiedAt": "2026-12-03T16:15:18.220Z",
+  "baselineRestored": true
+}

@@ -1,0 +1,220 @@
+{
+  "appliedAt": "2026-12-04T02:48:12.997Z",
+  "migration": "20261204020548_shared_chat_history.sql",
+  "sha256": "e16ae8c358d37c2495655fcec4a09ee40a9d69af872e087a8393f1cd6d7c08cb",
+  "projectIdentityVerified": true,
+  "tables": [
+    {
+      "name": "chat_history_heading_jobs",
+      "rls": true,
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_messages",
+      "rls": true,
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_runs",
+      "rls": true,
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_threads",
+      "rls": true,
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_tombstones",
+      "rls": true,
+      "clients_denied": true,
+      "service_access": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "chat_history_admit",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_checkpoint",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_claim_heading",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_complete",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_delete",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_enqueue",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_ensure_action",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_expire",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_finish_heading",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_import",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_interrupt",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_list",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_load",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_record_action",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_recover",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_refresh_heads",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_safe_json",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_safe_message",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "chat_history_thread",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    },
+    {
+      "name": "confirm_chat_history_action",
+      "definer": false,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "clients_denied": true,
+      "service_access": true
+    }
+  ]
+}

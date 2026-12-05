@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-04T09:20:25.801Z",
+  "operationalStateUnchanged": true,
+  "before": {
+    "fleet": "2f520c6b0edb561ca2c3cfbdf342e52b",
+    "policies": "d751713988987e9331980363e24189ce",
+    "recovery": "47e415e069bb7d92be0563c2a2bc4e38"
+  },
+  "after": {
+    "fleet": "2f520c6b0edb561ca2c3cfbdf342e52b",
+    "policies": "d751713988987e9331980363e24189ce",
+    "recovery": "47e415e069bb7d92be0563c2a2bc4e38"
+  },
+  "noSharedStateRestorationPerformed": true
+}

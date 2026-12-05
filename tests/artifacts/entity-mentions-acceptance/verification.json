@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-04T08:13:31.890Z",
+  "feature": "AI tower entity mentions",
+  "featureAcceptance": {
+    "cases": 48,
+    "passed": 48,
+    "failed": 0,
+    "initialFailuresRetained": true,
+    "allAttemptsPassed": false,
+    "results": "live-results.json",
+    "screenshots": "screenshots/"
+  },
+  "checks": {
+    "typecheck": "passed after final code edit",
+    "focusedTowerRegression": {
+      "passed": 110,
+      "failed": 0,
+      "note": "Server, tool, chat/history and mention integration regression. The final subsequent change was limited to editor undo checkpoint cleanup."
+    },
+    "finalClientRegression": {
+      "passed": 24,
+      "failed": 0,
+      "note": "Rerun with typecheck after the final editor change; real-site oversized-input undo/redo also passed."
+    },
+    "pythonAgentsAndHeadings": {
+      "passed": 78,
+      "failed": 0,
+      "existingSwigWarnings": 3
+    },
+    "hostedMigration": "migration-verification.json",
+    "anonymousRpcDenials": "anonymous-rpc-verification.json"
+  },
+  "liveMethod": "Actual localhost application, hosted Supabase and configured gpt-6.1-sol. No mocked site or model responses. QA-only seeded operational records are identified in owned-records.json; no live TomTom scan is claimed for seeded data.",
+  "knownLimits": [
+    {
+      "case": "37-real-normal-untagged-question",
+      "status": "documented existing capability limit",
+      "detail": "The current fleet overview does not expose aggregate hub/vehicle totals. The model refused to invent counts. A supported untagged priority-3 risk question passed separately as case 37b."
+    },
+    {
+      "status": "independent hosted rollout",
+      "detail": "Recovery schema was deployed independently. Legacy write paths on this base need the recoveryRevision/raw snapshot changes in upstream PR #15; this feature does not bypass confirmation."
+    },
+    {
+      "status": "environment",
+      "detail": "A separate chrome-extension runtime error was observed during QA and identified by its extension stack, not an application stack. Supabase management advisors were unavailable without a management API token; targeted function grants and anonymous RPC denials were verified."
+    }
+  ],
+  "cleanup": {
+    "operational": "cleanup-verification.json",
+    "conversations": "history-cleanup-verification.json",
+    "unrelatedSharedChanges": "shared-state-observation.json"
+  },
+  "lastCodeFixesVerified": [
+    "Clicking and typing around atomic tags",
+    "Canonical reference identity without false undo resets",
+    "New-chat editor isolation",
+    "Visible 4000-character rollback and undo/redo without rejected checkpoints"
+  ]
+}

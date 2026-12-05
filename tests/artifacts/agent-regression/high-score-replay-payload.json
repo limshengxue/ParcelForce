@@ -1,0 +1,171 @@
+{
+  "incident": {
+    "id": "flood",
+    "type": "flood",
+    "templateId": "FLD-1",
+    "label": "Flash flood in Klang, hub access road under water",
+    "hubId": "H-KLG2",
+    "capacityFactor": 0.5,
+    "zone": {
+      "kind": "flood",
+      "lat": 3.0449,
+      "lng": 101.4455,
+      "radiusKm": 15,
+      "factor": 3.5
+    }
+  },
+  "triggeredBy": "manual",
+  "sessionId": "8381edec-c94c-41dd-920e-775730318b4b",
+  "issues": [
+    {
+      "deliveryId": "DLV-48201",
+      "issueType": "late",
+      "severity": "delayed",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-1",
+      "etaMin": 708.8921327681868,
+      "lateMin": 25.892132768186798,
+      "promiseEnd": 683
+    },
+    {
+      "deliveryId": "DLV-48202",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-1",
+      "etaMin": 860.5988657333564,
+      "lateMin": 130.59886573335643,
+      "promiseEnd": 730
+    },
+    {
+      "deliveryId": "DLV-48203",
+      "issueType": "late",
+      "severity": "delayed",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-1",
+      "etaMin": 679.2748546804289,
+      "lateMin": 8.274854680428916,
+      "promiseEnd": 671
+    },
+    {
+      "deliveryId": "DLV-48205",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-2",
+      "etaMin": 970.841687505045,
+      "lateMin": 222.841687505045,
+      "promiseEnd": 748
+    },
+    {
+      "deliveryId": "DLV-48206",
+      "issueType": "late",
+      "severity": "delayed",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-2",
+      "etaMin": 697.7111868560127,
+      "lateMin": 10.71118685601266,
+      "promiseEnd": 687
+    },
+    {
+      "deliveryId": "DLV-48207",
+      "issueType": "late",
+      "severity": "delayed",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-2",
+      "etaMin": 677.3301255337556,
+      "lateMin": 10.330125533755563,
+      "promiseEnd": 667
+    },
+    {
+      "deliveryId": "DLV-48208",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-2",
+      "etaMin": 888.4249052021448,
+      "lateMin": 142.42490520214483,
+      "promiseEnd": 746
+    },
+    {
+      "deliveryId": "DLV-48210",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-3",
+      "etaMin": 806.424483423124,
+      "lateMin": 116.424483423124,
+      "promiseEnd": 690
+    },
+    {
+      "deliveryId": "DLV-48212",
+      "issueType": "late",
+      "severity": "delayed",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG-3",
+      "etaMin": 711.7497022778442,
+      "lateMin": 27.74970227784422,
+      "promiseEnd": 684
+    },
+    {
+      "deliveryId": "DLV-48214",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG2-1",
+      "etaMin": 764.090062316871,
+      "lateMin": 65.09006231687101,
+      "promiseEnd": 699
+    },
+    {
+      "deliveryId": "DLV-48216",
+      "issueType": "late",
+      "severity": "delayed",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG2-1",
+      "etaMin": 671.7630318290252,
+      "lateMin": 2.7630318290251807,
+      "promiseEnd": 669
+    },
+    {
+      "deliveryId": "DLV-48217",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG2-2",
+      "etaMin": 849.5226607396689,
+      "lateMin": 133.52266073966894,
+      "promiseEnd": 716
+    },
+    {
+      "deliveryId": "DLV-48218",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG2-2",
+      "etaMin": 717.8991741544161,
+      "lateMin": 43.89917415441607,
+      "promiseEnd": 674
+    },
+    {
+      "deliveryId": "DLV-48219",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG2-2",
+      "etaMin": 894.7363560003541,
+      "lateMin": 162.73635600035414,
+      "promiseEnd": 732
+    },
+    {
+      "deliveryId": "DLV-48220",
+      "issueType": "late",
+      "severity": "critical",
+      "cause": "flood_slowdown",
+      "vehicleId": "V-KLG2-2",
+      "etaMin": 635.5928927208059,
+      "lateMin": 5.592892720805935,
+      "promiseEnd": 630
+    }
+  ]
+}

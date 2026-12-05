@@ -1,0 +1,44 @@
+{
+  "appliedAt": "2026-12-04T05:53:13.577Z",
+  "migration": "20261204053158_ai_tower_entity_mentions.sql",
+  "sha256": "20b5929ce02dd1f789d5594be8ddd5e93da42da11db59b8ef7b3795ad0ab9f77",
+  "projectIdentityVerified": true,
+  "pass": true,
+  "functions": [
+    {
+      "name": "chat_history_admit",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "name": "chat_history_replay",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "name": "chat_history_safe_message",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "name": "mention_context_snapshot",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "name": "mention_search",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    }
+  ]
+}

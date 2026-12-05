@@ -1,0 +1,2907 @@
+{
+  "hubs": [
+    {
+      "id": "C-KTE",
+      "lat": 5.3302,
+      "lng": 103.1408,
+      "load": 0.5,
+      "name": "Kuala Terengganu Center",
+      "type": "center",
+      "capacity_parcels": 12
+    },
+    {
+      "id": "H-BKI",
+      "lat": 5.9804,
+      "lng": 116.0735,
+      "load": 0.3,
+      "name": "SPX Kota Kinabalu Hub",
+      "type": "hub",
+      "capacity_parcels": 14
+    },
+    {
+      "id": "H-IPH",
+      "lat": 4.5975,
+      "lng": 101.0901,
+      "load": 0.4,
+      "name": "SPX Ipoh Hub",
+      "type": "hub",
+      "capacity_parcels": 20
+    },
+    {
+      "id": "H-JHB",
+      "lat": 1.4927,
+      "lng": 103.7414,
+      "load": 0.6,
+      "name": "SPX Johor Bahru Hub",
+      "type": "hub",
+      "capacity_parcels": 24
+    },
+    {
+      "id": "H-KCH",
+      "lat": 1.5535,
+      "lng": 110.3593,
+      "load": 0.3,
+      "name": "SPX Kuching Hub",
+      "type": "hub",
+      "capacity_parcels": 14
+    },
+    {
+      "id": "H-KLG",
+      "lat": 3.0733,
+      "lng": 101.5185,
+      "load": 0.8,
+      "name": "SPX Shah Alam Mega Hub",
+      "type": "hub",
+      "capacity_parcels": 30
+    },
+    {
+      "id": "H-KLG2",
+      "lat": 3.0449,
+      "lng": 101.4455,
+      "load": 0.45,
+      "name": "SPX Klang Hub",
+      "type": "hub",
+      "capacity_parcels": 20
+    },
+    {
+      "id": "H-KTN",
+      "lat": 3.8077,
+      "lng": 103.326,
+      "load": 0.55,
+      "name": "SPX Kuantan Hub",
+      "type": "hub",
+      "capacity_parcels": 16
+    },
+    {
+      "id": "H-PNG",
+      "lat": 5.3117,
+      "lng": 100.4,
+      "load": 0.5,
+      "name": "SPX Penang Hub",
+      "type": "hub",
+      "capacity_parcels": 24
+    },
+    {
+      "id": "H-SBN",
+      "lat": 2.7258,
+      "lng": 101.9378,
+      "load": 0.4,
+      "name": "SPX Seremban Hub",
+      "type": "hub",
+      "capacity_parcels": 12
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "DLV-48201",
+      "lat": 3.09661166691092,
+      "lng": 101.580378596375,
+      "label": "SPXMY7100037",
+      "at_hub": true,
+      "hub_id": "H-KLG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-1",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 683,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-1"
+    },
+    {
+      "id": "DLV-48202",
+      "lat": 3.07940130710179,
+      "lng": 101.436209149512,
+      "label": "SPXMY7100074",
+      "at_hub": true,
+      "hub_id": "H-KLG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-1",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 730,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-1"
+    },
+    {
+      "id": "DLV-48203",
+      "lat": 3.08244167961708,
+      "lng": 101.560573996819,
+      "label": "SPXMY7100111",
+      "at_hub": false,
+      "hub_id": "H-KLG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-1",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 671,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-1"
+    },
+    {
+      "id": "DLV-48204",
+      "lat": 3.05569951536382,
+      "lng": 101.543795548294,
+      "label": "SPXMY7100148",
+      "at_hub": false,
+      "hub_id": "H-KLG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-1",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 657,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-1"
+    },
+    {
+      "id": "DLV-48205",
+      "lat": 2.98524556158842,
+      "lng": 101.47981971861,
+      "label": "SPXMY7100185",
+      "at_hub": true,
+      "hub_id": "H-KLG",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-2",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 748,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-2"
+    },
+    {
+      "id": "DLV-48206",
+      "lat": 3.16713877183644,
+      "lng": 101.513582243268,
+      "label": "SPXMY7100222",
+      "at_hub": false,
+      "hub_id": "H-KLG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-2",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 687,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-2"
+    },
+    {
+      "id": "DLV-48207",
+      "lat": 3.13437948025673,
+      "lng": 101.55556565399,
+      "label": "SPXMY7100259",
+      "at_hub": false,
+      "hub_id": "H-KLG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-2",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 667,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-2"
+    },
+    {
+      "id": "DLV-48208",
+      "lat": 2.98864357748852,
+      "lng": 101.556356537671,
+      "label": "SPXMY7100296",
+      "at_hub": true,
+      "hub_id": "H-KLG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-2",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 746,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-2"
+    },
+    {
+      "id": "DLV-48209",
+      "lat": 3.08826291434688,
+      "lng": 101.57701122634,
+      "label": "SPXMY7100333",
+      "at_hub": false,
+      "hub_id": "H-KLG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-3",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 665,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-3"
+    },
+    {
+      "id": "DLV-48210",
+      "lat": 3.01824257379202,
+      "lng": 101.448462549755,
+      "label": "SPXMY7100370",
+      "at_hub": true,
+      "hub_id": "H-KLG",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-3",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 690,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-3"
+    },
+    {
+      "id": "DLV-48211",
+      "lat": 3.08640710938748,
+      "lng": 101.560907608469,
+      "label": "SPXMY7100407",
+      "at_hub": false,
+      "hub_id": "H-KLG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-3",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 657,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-3"
+    },
+    {
+      "id": "DLV-48212",
+      "lat": 3.10916166862205,
+      "lng": 101.519323197762,
+      "label": "SPXMY7100444",
+      "at_hub": true,
+      "hub_id": "H-KLG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG-3",
+      "orig_hub_id": "H-KLG",
+      "promise_end": 684,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG-3"
+    },
+    {
+      "id": "DLV-48213",
+      "lat": 3.07446071714875,
+      "lng": 101.456784237174,
+      "label": "SPXMY7100481",
+      "at_hub": false,
+      "hub_id": "H-KLG2",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-1",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 650,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-1"
+    },
+    {
+      "id": "DLV-48214",
+      "lat": 2.99499400851447,
+      "lng": 101.461566751509,
+      "label": "SPXMY7100518",
+      "at_hub": true,
+      "hub_id": "H-KLG2",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-1",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 699,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-1"
+    },
+    {
+      "id": "DLV-48215",
+      "lat": 3.01856456906836,
+      "lng": 101.356309579465,
+      "label": "SPXMY7100555",
+      "at_hub": true,
+      "hub_id": "H-KLG2",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-1",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 710,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-1"
+    },
+    {
+      "id": "DLV-48216",
+      "lat": 3.06882012371925,
+      "lng": 101.506326053975,
+      "label": "SPXMY7100592",
+      "at_hub": false,
+      "hub_id": "H-KLG2",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-1",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 669,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-1"
+    },
+    {
+      "id": "DLV-48217",
+      "lat": 3.06154144455232,
+      "lng": 101.473525088224,
+      "label": "SPXMY7100629",
+      "at_hub": true,
+      "hub_id": "H-KLG2",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-2",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 716,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-2"
+    },
+    {
+      "id": "DLV-48218",
+      "lat": 2.99852452390321,
+      "lng": 101.365261319278,
+      "label": "SPXMY7100666",
+      "at_hub": false,
+      "hub_id": "H-KLG2",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-2",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 674,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-2"
+    },
+    {
+      "id": "DLV-48219",
+      "lat": 3.10001978405827,
+      "lng": 101.463569438808,
+      "label": "SPXMY7100703",
+      "at_hub": true,
+      "hub_id": "H-KLG2",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-2",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 732,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-2"
+    },
+    {
+      "id": "DLV-48220",
+      "lat": 3.01865643699194,
+      "lng": 101.410474713594,
+      "label": "SPXMY7100740",
+      "at_hub": false,
+      "hub_id": "H-KLG2",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KLG2-2",
+      "orig_hub_id": "H-KLG2",
+      "promise_end": 630,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KLG2-2"
+    },
+    {
+      "id": "DLV-48221",
+      "lat": 5.3584550120859,
+      "lng": 100.350263867149,
+      "label": "SPXMY7100777",
+      "at_hub": true,
+      "hub_id": "H-PNG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T13:41:16.683+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 698,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48222",
+      "lat": 5.33193066381221,
+      "lng": 100.48856512611,
+      "label": "SPXMY7100814",
+      "at_hub": true,
+      "hub_id": "H-PNG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-PNG-1",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 744,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-1"
+    },
+    {
+      "id": "DLV-48223",
+      "lat": 5.38451522519696,
+      "lng": 100.41831574932,
+      "label": "SPXMY7100851",
+      "at_hub": false,
+      "hub_id": "H-PNG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T13:41:16.683+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 666,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48224",
+      "lat": 5.3717346559812,
+      "lng": 100.360638540999,
+      "label": "SPXMY7100888",
+      "at_hub": false,
+      "hub_id": "H-PNG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T13:41:16.683+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 688,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48225",
+      "lat": 5.41085961134155,
+      "lng": 100.424565579985,
+      "label": "SPXMY7100925",
+      "at_hub": true,
+      "hub_id": "H-PNG",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 669,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48226",
+      "lat": 5.21734149998011,
+      "lng": 100.354037800087,
+      "label": "SPXMY7100962",
+      "at_hub": true,
+      "hub_id": "H-PNG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 758,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48227",
+      "lat": 5.40798895698268,
+      "lng": 100.430828931823,
+      "label": "SPXMY7100999",
+      "at_hub": false,
+      "hub_id": "H-PNG",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 687,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48228",
+      "lat": 5.32706646009709,
+      "lng": 100.430929449222,
+      "label": "SPXMY7101036",
+      "at_hub": false,
+      "hub_id": "H-PNG",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-PNG-2",
+      "orig_hub_id": "H-PNG",
+      "promise_end": 658,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-PNG-2"
+    },
+    {
+      "id": "DLV-48229",
+      "lat": 4.63876801396874,
+      "lng": 101.105298203172,
+      "label": "SPXMY7101073",
+      "at_hub": true,
+      "hub_id": "H-IPH",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-1",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 691,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-1"
+    },
+    {
+      "id": "DLV-48230",
+      "lat": 4.53732382918024,
+      "lng": 101.089390633862,
+      "label": "SPXMY7101110",
+      "at_hub": false,
+      "hub_id": "H-IPH",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-1",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 629,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-1"
+    },
+    {
+      "id": "DLV-48231",
+      "lat": 4.53538513957785,
+      "lng": 101.077479373261,
+      "label": "SPXMY7101147",
+      "at_hub": false,
+      "hub_id": "H-IPH",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-1",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 662,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-1"
+    },
+    {
+      "id": "DLV-48232",
+      "lat": 4.65403446496899,
+      "lng": 101.020658667651,
+      "label": "SPXMY7101184",
+      "at_hub": true,
+      "hub_id": "H-IPH",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-1",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 715,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-1"
+    },
+    {
+      "id": "DLV-48233",
+      "lat": 4.56722098316903,
+      "lng": 101.140629203106,
+      "label": "SPXMY7101221",
+      "at_hub": false,
+      "hub_id": "H-IPH",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-2",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 656,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-2"
+    },
+    {
+      "id": "DLV-48234",
+      "lat": 4.56214484806139,
+      "lng": 101.018804168461,
+      "label": "SPXMY7101258",
+      "at_hub": true,
+      "hub_id": "H-IPH",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-2",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 714,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-2"
+    },
+    {
+      "id": "DLV-48235",
+      "lat": 4.51428904651295,
+      "lng": 101.110045243032,
+      "label": "SPXMY7101295",
+      "at_hub": false,
+      "hub_id": "H-IPH",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-2",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 654,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-2"
+    },
+    {
+      "id": "DLV-48236",
+      "lat": 4.60292096463892,
+      "lng": 101.030950925572,
+      "label": "SPXMY7101332",
+      "at_hub": true,
+      "hub_id": "H-IPH",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-IPH-2",
+      "orig_hub_id": "H-IPH",
+      "promise_end": 731,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-IPH-2"
+    },
+    {
+      "id": "DLV-48237",
+      "lat": 1.49575435808424,
+      "lng": 103.815010940338,
+      "label": "SPXMY7101369",
+      "at_hub": true,
+      "hub_id": "H-JHB",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-1",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 700,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-1"
+    },
+    {
+      "id": "DLV-48238",
+      "lat": 1.49726108094841,
+      "lng": 103.707584027013,
+      "label": "SPXMY7101406",
+      "at_hub": false,
+      "hub_id": "H-JHB",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-1",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 656,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-1"
+    },
+    {
+      "id": "DLV-48239",
+      "lat": 1.47602670688717,
+      "lng": 103.842077445736,
+      "label": "SPXMY7101443",
+      "at_hub": true,
+      "hub_id": "H-JHB",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-1",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 715,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-1"
+    },
+    {
+      "id": "DLV-48240",
+      "lat": 1.47280721728967,
+      "lng": 103.772812893885,
+      "label": "SPXMY7101480",
+      "at_hub": false,
+      "hub_id": "H-JHB",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-1",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 656,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-1"
+    },
+    {
+      "id": "DLV-48241",
+      "lat": 1.4161188441487,
+      "lng": 103.688228616703,
+      "label": "SPXMY7101517",
+      "at_hub": false,
+      "hub_id": "H-JHB",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-2",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 687,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-2"
+    },
+    {
+      "id": "DLV-48242",
+      "lat": 1.45497262223543,
+      "lng": 103.749443883973,
+      "label": "SPXMY7101554",
+      "at_hub": false,
+      "hub_id": "H-JHB",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-2",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 661,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-2"
+    },
+    {
+      "id": "DLV-48243",
+      "lat": 1.55242058196441,
+      "lng": 103.830156067649,
+      "label": "SPXMY7101591",
+      "at_hub": true,
+      "hub_id": "H-JHB",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-2",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 766,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-2"
+    },
+    {
+      "id": "DLV-48244",
+      "lat": 1.46995143260383,
+      "lng": 103.667674631632,
+      "label": "SPXMY7101628",
+      "at_hub": true,
+      "hub_id": "H-JHB",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-JHB-2",
+      "orig_hub_id": "H-JHB",
+      "promise_end": 709,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-JHB-2"
+    },
+    {
+      "id": "DLV-48245",
+      "lat": 3.82460028397833,
+      "lng": 103.287743490313,
+      "label": "SPXMY7101665",
+      "at_hub": false,
+      "hub_id": "H-KTN",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTN-1",
+      "orig_hub_id": "H-KTN",
+      "promise_end": 629,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTN-1"
+    },
+    {
+      "id": "DLV-48246",
+      "lat": 3.7933439040808,
+      "lng": 103.355368306145,
+      "label": "SPXMY7101702",
+      "at_hub": false,
+      "hub_id": "H-KTN",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTN-1",
+      "orig_hub_id": "H-KTN",
+      "promise_end": 681,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTN-1"
+    },
+    {
+      "id": "DLV-48247",
+      "lat": 3.83083767850628,
+      "lng": 103.379529078727,
+      "label": "SPXMY7101739",
+      "at_hub": true,
+      "hub_id": "H-KTN",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTN-1",
+      "orig_hub_id": "H-KTN",
+      "promise_end": 704,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTN-1"
+    },
+    {
+      "id": "DLV-48248",
+      "lat": 3.81450890821236,
+      "lng": 103.372453902273,
+      "label": "SPXMY7101776",
+      "at_hub": true,
+      "hub_id": "H-KTN",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTN-1",
+      "orig_hub_id": "H-KTN",
+      "promise_end": 694,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTN-1"
+    },
+    {
+      "id": "DLV-48249",
+      "lat": 5.33923206153559,
+      "lng": 103.075083034458,
+      "label": "SPXMY7101813",
+      "at_hub": true,
+      "hub_id": "C-KTE",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTE-1",
+      "orig_hub_id": "C-KTE",
+      "promise_end": 685,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTE-1"
+    },
+    {
+      "id": "DLV-48250",
+      "lat": 5.28384792982422,
+      "lng": 103.206693722566,
+      "label": "SPXMY7101850",
+      "at_hub": true,
+      "hub_id": "C-KTE",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTE-1",
+      "orig_hub_id": "C-KTE",
+      "promise_end": 697,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTE-1"
+    },
+    {
+      "id": "DLV-48251",
+      "lat": 5.28349513329136,
+      "lng": 103.126985957589,
+      "label": "SPXMY7101887",
+      "at_hub": false,
+      "hub_id": "C-KTE",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTE-1",
+      "orig_hub_id": "C-KTE",
+      "promise_end": 664,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTE-1"
+    },
+    {
+      "id": "DLV-48252",
+      "lat": 5.30502742873011,
+      "lng": 103.113212307999,
+      "label": "SPXMY7101924",
+      "at_hub": false,
+      "hub_id": "C-KTE",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KTE-1",
+      "orig_hub_id": "C-KTE",
+      "promise_end": 653,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KTE-1"
+    },
+    {
+      "id": "DLV-48253",
+      "lat": 1.54638143243339,
+      "lng": 110.254261148309,
+      "label": "SPXMY7101961",
+      "at_hub": false,
+      "hub_id": "H-KCH",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KCH-1",
+      "orig_hub_id": "H-KCH",
+      "promise_end": 678,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KCH-1"
+    },
+    {
+      "id": "DLV-48254",
+      "lat": 1.61800543998426,
+      "lng": 110.322394445027,
+      "label": "SPXMY7101998",
+      "at_hub": true,
+      "hub_id": "H-KCH",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KCH-1",
+      "orig_hub_id": "H-KCH",
+      "promise_end": 717,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KCH-1"
+    },
+    {
+      "id": "DLV-48255",
+      "lat": 1.61353569577551,
+      "lng": 110.308153154729,
+      "label": "SPXMY7102035",
+      "at_hub": true,
+      "hub_id": "H-KCH",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KCH-1",
+      "orig_hub_id": "H-KCH",
+      "promise_end": 683,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KCH-1"
+    },
+    {
+      "id": "DLV-48256",
+      "lat": 1.54558289188321,
+      "lng": 110.303246794597,
+      "label": "SPXMY7102072",
+      "at_hub": false,
+      "hub_id": "H-KCH",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-KCH-1",
+      "orig_hub_id": "H-KCH",
+      "promise_end": 659,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 2,
+      "window_start": 540,
+      "orig_vehicle_id": "V-KCH-1"
+    },
+    {
+      "id": "DLV-48257",
+      "lat": 2.72711173337291,
+      "lng": 102.003986577126,
+      "label": "SPXMY7102109",
+      "at_hub": true,
+      "hub_id": "H-SBN",
+      "priority": 2,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-SBN-1",
+      "orig_hub_id": "H-SBN",
+      "promise_end": 726,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-SBN-1"
+    },
+    {
+      "id": "DLV-48258",
+      "lat": 2.70251025601424,
+      "lng": 102.039892054863,
+      "label": "SPXMY7102146",
+      "at_hub": true,
+      "hub_id": "H-SBN",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-SBN-1",
+      "orig_hub_id": "H-SBN",
+      "promise_end": 743,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-SBN-1"
+    },
+    {
+      "id": "DLV-48259",
+      "lat": 2.66317248602899,
+      "lng": 101.882136113985,
+      "label": "SPXMY7102183",
+      "at_hub": false,
+      "hub_id": "H-SBN",
+      "priority": 1,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-SBN-1",
+      "orig_hub_id": "H-SBN",
+      "promise_end": 681,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-SBN-1"
+    },
+    {
+      "id": "DLV-48260",
+      "lat": 2.72821304065886,
+      "lng": 101.90733799203,
+      "label": "SPXMY7102220",
+      "at_hub": false,
+      "hub_id": "H-SBN",
+      "priority": 3,
+      "ready_min": null,
+      "updated_at": "2026-12-03T03:54:22.993886+00:00",
+      "vehicle_id": "V-SBN-1",
+      "orig_hub_id": "H-SBN",
+      "promise_end": 631,
+      "service_min": 5,
+      "transfer_km": 0,
+      "parcel_units": 1,
+      "window_start": 540,
+      "orig_vehicle_id": "V-SBN-1"
+    }
+  ],
+  "latestPlan": {
+    "id": "cc8ab96d-0665-4bd9-b27d-9827dae32746",
+    "kind": "after_solution",
+    "plan": {
+      "V-IPH-1": [
+        "DLV-48230",
+        "DLV-48231",
+        "DLV-48229",
+        "DLV-48232"
+      ],
+      "V-IPH-2": [
+        "DLV-48233",
+        "DLV-48235",
+        "DLV-48234",
+        "DLV-48236"
+      ],
+      "V-JHB-1": [
+        "DLV-48238",
+        "DLV-48240",
+        "DLV-48237",
+        "DLV-48239"
+      ],
+      "V-JHB-2": [
+        "DLV-48242",
+        "DLV-48241",
+        "DLV-48244",
+        "DLV-48243"
+      ],
+      "V-KCH-1": [
+        "DLV-48256",
+        "DLV-48253",
+        "DLV-48255",
+        "DLV-48254"
+      ],
+      "V-KLG-1": [
+        "DLV-48204",
+        "DLV-48203",
+        "DLV-48201",
+        "DLV-48202"
+      ],
+      "V-KLG-2": [
+        "DLV-48207",
+        "DLV-48206",
+        "DLV-48208",
+        "DLV-48205"
+      ],
+      "V-KLG-3": [
+        "DLV-48211",
+        "DLV-48209",
+        "DLV-48212",
+        "DLV-48210"
+      ],
+      "V-KTE-1": [
+        "DLV-48252",
+        "DLV-48251",
+        "DLV-48249",
+        "DLV-48250"
+      ],
+      "V-KTN-1": [
+        "DLV-48245",
+        "DLV-48246",
+        "DLV-48248",
+        "DLV-48247"
+      ],
+      "V-PNG-1": [],
+      "V-PNG-2": [
+        "DLV-48221",
+        "DLV-48224",
+        "DLV-48223",
+        "DLV-48225",
+        "DLV-48227"
+      ],
+      "V-SBN-1": [
+        "DLV-48260",
+        "DLV-48259",
+        "DLV-48257",
+        "DLV-48258"
+      ],
+      "V-KLG2-1": [
+        "DLV-48213",
+        "DLV-48216",
+        "DLV-48214",
+        "DLV-48215"
+      ],
+      "V-KLG2-2": [
+        "DLV-48220",
+        "DLV-48218",
+        "DLV-48217",
+        "DLV-48219"
+      ]
+    },
+    "created_at": "2026-12-03T13:41:17.466676+00:00",
+    "solution_id": "704dea03-b2ba-48e5-aedf-404d745f1f9b"
+  },
+  "latestSolution": {
+    "id": "704dea03-b2ba-48e5-aedf-404d745f1f9b",
+    "preset": "balanced",
+    "saving": 175.5092654023722,
+    "solver": "ortools",
+    "status": "applied",
+    "options": [
+      {
+        "id": "none",
+        "note": "Keep the current plan and let the incident play out (baseline).",
+        "score": {
+          "C": 39.293388884712094,
+          "D": 360,
+          "G": 0,
+          "R": 0,
+          "n": 8,
+          "raw": 399.2933888847121,
+          "total": 399.2933888847121,
+          "failed": 4,
+          "onTime": 4
+        },
+        "title": "Do nothing",
+        "changes": [],
+        "savings": 0
+      },
+      {
+        "id": "resequence",
+        "note": "Working drivers keep their own stops; only the broken truck's stops are redistributed. Lowest disruption.",
+        "score": {
+          "C": 19.784123482339904,
+          "D": 180,
+          "G": 0,
+          "R": 24,
+          "n": 8,
+          "raw": 223.7841234823399,
+          "total": 223.7841234823399,
+          "failed": 3,
+          "onTime": 5
+        },
+        "title": "Re-sequence only",
+        "solver": "ortools",
+        "changes": [
+          {
+            "id": "DLV-48221",
+            "text": "driver V-PNG-1 → V-PNG-2"
+          },
+          {
+            "id": "DLV-48222",
+            "text": "left unassigned"
+          },
+          {
+            "id": "DLV-48223",
+            "text": "driver V-PNG-1 → V-PNG-2"
+          },
+          {
+            "id": "DLV-48224",
+            "text": "driver V-PNG-1 → V-PNG-2"
+          },
+          {
+            "id": "DLV-48226",
+            "text": "left unassigned"
+          },
+          {
+            "id": "DLV-48228",
+            "text": "left unassigned"
+          }
+        ],
+        "savings": 175.5092654023722
+      },
+      {
+        "id": "reassign",
+        "note": "Solver may also rebalance stops between working drivers, e.g. giving faster drivers more, when the saving beats the change cost (R).",
+        "score": {
+          "C": 19.784123482339904,
+          "D": 180,
+          "G": 0,
+          "R": 24,
+          "n": 8,
+          "raw": 223.7841234823399,
+          "total": 223.7841234823399,
+          "failed": 3,
+          "onTime": 5
+        },
+        "title": "Re-assign drivers",
+        "solver": "ortools",
+        "changes": [
+          {
+            "id": "DLV-48221",
+            "text": "driver V-PNG-1 → V-PNG-2"
+          },
+          {
+            "id": "DLV-48222",
+            "text": "left unassigned"
+          },
+          {
+            "id": "DLV-48223",
+            "text": "driver V-PNG-1 → V-PNG-2"
+          },
+          {
+            "id": "DLV-48224",
+            "text": "driver V-PNG-1 → V-PNG-2"
+          },
+          {
+            "id": "DLV-48226",
+            "text": "left unassigned"
+          },
+          {
+            "id": "DLV-48228",
+            "text": "left unassigned"
+          }
+        ],
+        "savings": 175.5092654023722
+      }
+    ],
+    "weights": {
+      "w1": 1,
+      "w2": 1,
+      "w3": 1,
+      "w4": 1,
+      "label": "Balanced"
+    },
+    "j_chosen": 223.7841234823399,
+    "created_at": "2026-12-03T13:41:16.960413+00:00",
+    "decided_at": "2026-12-03T13:41:16.35+00:00",
+    "decided_by": "dispatcher",
+    "j_baseline": 399.2933888847121,
+    "user_choice": "reassign",
+    "sap_write_back": [
+      "PATCH /sap/ewm/outbound-deliveries/DLV-48221  { driver V-PNG-1 → V-PNG-2 }  → 200 OK (mock)",
+      "PATCH /sap/ewm/outbound-deliveries/DLV-48222  { left unassigned }  → 200 OK (mock)",
+      "PATCH /sap/ewm/outbound-deliveries/DLV-48223  { driver V-PNG-1 → V-PNG-2 }  → 200 OK (mock)",
+      "PATCH /sap/ewm/outbound-deliveries/DLV-48224  { driver V-PNG-1 → V-PNG-2 }  → 200 OK (mock)",
+      "PATCH /sap/ewm/outbound-deliveries/DLV-48226  { left unassigned }  → 200 OK (mock)",
+      "PATCH /sap/ewm/outbound-deliveries/DLV-48228  { left unassigned }  → 200 OK (mock)"
+    ],
+    "policies_applied": [
+      {
+        "type": "forbid_move",
+        "priority": 3
+      },
+      {
+        "type": "exclude_vehicle",
+        "vehicleIds": [
+          "V-KLG-3"
+        ]
+      }
+    ],
+    "agent_explanation": "Re-sequence only is recommended, with J of 224 versus 399 for doing nothing and 5 of 8 parcels on time instead of 4 of 8. It ties re-assigning drivers: both have SLA delay of 180, transport cost of 20, hub congestion of 0, and change cost of 24. The policies constrain changes by keeping priority-3 parcels with their original driver unless that vehicle is down and excluding V-KLG-3.",
+    "recommended_option": "resequence",
+    "target_delivery_ids": [
+      "DLV-48221",
+      "DLV-48222",
+      "DLV-48223",
+      "DLV-48224"
+    ],
+    "followed_recommendation": false
+  },
+  "originalIssues": [
+    {
+      "id": "5e50e628-6711-4a39-b54d-52febb80c767",
+      "cause": "traffic_slowdown",
+      "status": "open",
+      "eta_min": 717.4524046598243,
+      "late_min": 7.45240465982431,
+      "severity": "critical",
+      "issue_type": "late",
+      "resolution": null,
+      "vehicle_id": "V-KLG2-1",
+      "delivery_id": "DLV-48215",
+      "detected_at": "2026-12-03T08:57:04.093423+00:00",
+      "incident_id": "315cac5a-a8be-4d86-9839-9af2c528bdf0",
+      "promise_end": 710,
+      "resolved_at": null,
+      "solution_id": null
+    }
+  ],
+  "originalIncidents": [
+    {
+      "id": "315cac5a-a8be-4d86-9839-9af2c528bdf0",
+      "label": "Stationary traffic",
+      "params": {
+        "zone": {
+          "lat": 2.97292631405,
+          "lng": 101.35960845304999,
+          "kind": "traffic",
+          "factor": 1,
+          "delayMin": 27.283333333333335,
+          "radiusKm": 5.995727056984667,
+          "incidentId": "tomtom:TTI-dd77d662-5283-4d1a-95de-6471ff41739f-TTL90264825708065000"
+        },
+        "source": "tomtom",
+        "sourceId": "TTI-dd77d662-5283-4d1a-95de-6471ff41739f-TTL90264825708065000",
+        "sourceData": {
+          "id": "TTI-dd77d662-5283-4d1a-95de-6471ff41739f-TTL90264825708065000",
+          "to": "Jalan Pelabuhan Utara",
+          "from": "Persiaran Orkid / Jalan Perigi Nanas 6/3",
+          "endTime": "2026-12-03T09:24:45Z",
+          "category": 6,
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                101.3179684992,
+                2.9561001523
+              ],
+              [
+                101.3187517043,
+                2.956059889
+              ],
+              [
+                101.3189206834,
+                2.956055871
+              ],
+              [
+                101.3192385252,
+                2.9560478351
+              ],
+              [
+                101.3192760761,
+                2.9560478351
+              ],
+              [
+                101.3195657547,
+                2.9560331026
+              ],
+              [
+                101.319724005,
+                2.9560250666
+              ],
+              [
+                101.3197950836,
+                2.9560210487
+              ],
+              [
+                101.3198876198,
+                2.95601837
+              ],
+              [
+                101.3199975903,
+                2.9560143521
+              ],
+              [
+                101.3201169486,
+                2.9560075718
+              ],
+              [
+                101.3201907094,
+                2.9560035538
+              ],
+              [
+                101.3202671523,
+                2.9559981965
+              ],
+              [
+                101.320314091,
+                2.9559955179
+              ],
+              [
+                101.3204052861,
+                2.9559914999
+              ],
+              [
+                101.3204763647,
+                2.9559888213
+              ],
+              [
+                101.320532691,
+                2.9559861426
+              ],
+              [
+                101.3207660432,
+                2.9559714101
+              ],
+              [
+                101.3208330985,
+                2.9559660528
+              ],
+              [
+                101.3211522813,
+                2.9559418614
+              ],
+              [
+                101.3214795108,
+                2.9559231109
+              ],
+              [
+                101.3216766532,
+                2.9559190929
+              ],
+              [
+                101.3218550201,
+                2.9559190929
+              ],
+              [
+                101.3220776434,
+                2.9559231109
+              ],
+              [
+                101.3221272643,
+                2.9559244502
+              ],
+              [
+                101.3222345527,
+                2.9559298075
+              ],
+              [
+                101.3224705871,
+                2.9559458793
+              ],
+              [
+                101.322623473,
+                2.9559580169
+              ],
+              [
+                101.322648954,
+                2.9559606956
+              ],
+              [
+                101.3227321024,
+                2.9559660528
+              ],
+              [
+                101.3230968829,
+                2.9560089948
+              ],
+              [
+                101.3231558915,
+                2.9560170307
+              ],
+              [
+                101.3232055123,
+                2.9560237273
+              ],
+              [
+                101.3233999725,
+                2.9560531924
+              ],
+              [
+                101.323586386,
+                2.9560840804
+              ],
+              [
+                101.3238251026,
+                2.956128278
+              ],
+              [
+                101.3240249272,
+                2.9561712199
+              ],
+              [
+                101.3240544315,
+                2.9561779165
+              ],
+              [
+                101.3242877837,
+                2.9562302337
+              ],
+              [
+                101.3245667334,
+                2.9563026407
+              ],
+              [
+                101.3247598524,
+                2.9563562972
+              ],
+              [
+                101.3249945457,
+                2.9564300435
+              ],
+              [
+                101.325176936,
+                2.9564917359
+              ],
+              [
+                101.3255028243,
+                2.9566057454
+              ],
+              [
+                101.3256758268,
+                2.9566754737
+              ],
+              [
+                101.3259453888,
+                2.9567921619
+              ],
+              [
+                101.3262216564,
+                2.956916886
+              ],
+              [
+                101.3265153583,
+                2.9570550033
+              ],
+              [
+                101.3266628797,
+                2.9571327675
+              ],
+              [
+                101.3268935497,
+                2.9572521342
+              ],
+              [
+                101.3270558234,
+                2.9573447146
+              ],
+              [
+                101.3274943645,
+                2.9575995199
+              ],
+              [
+                101.3277558799,
+                2.9577537089
+              ],
+              [
+                101.3281756456,
+                2.9579991389
+              ],
+              [
+                101.3284331377,
+                2.9581480543
+              ],
+              [
+                101.3287550028,
+                2.9583343868
+              ],
+              [
+                101.3292847391,
+                2.9586388303
+              ],
+              [
+                101.329695117,
+                2.9588789029
+              ],
+              [
+                101.3298117931,
+                2.9589459524
+              ],
+              [
+                101.3300116177,
+                2.9590666583
+              ],
+              [
+                101.3301081772,
+                2.9591243326
+              ],
+              [
+                101.3301779147,
+                2.9591645958
+              ],
+              [
+                101.3303026374,
+                2.9592343239
+              ],
+              [
+                101.3308954056,
+                2.9595816253
+              ],
+              [
+                101.3312910314,
+                2.9598150011
+              ],
+              [
+                101.3315699811,
+                2.9599813273
+              ],
+              [
+                101.3317711468,
+                2.9600980151
+              ],
+              [
+                101.3320621665,
+                2.9602669362
+              ],
+              [
+                101.3322204168,
+                2.960362195
+              ],
+              [
+                101.3323290463,
+                2.9604212086
+              ],
+              [
+                101.3325355764,
+                2.9605325391
+              ],
+              [
+                101.3328413482,
+                2.960688067
+              ],
+              [
+                101.3329432722,
+                2.9607390446
+              ],
+              [
+                101.3330103274,
+                2.9607738668
+              ],
+              [
+                101.3331806477,
+                2.9608530538
+              ],
+              [
+                101.3332839127,
+                2.9608999298
+              ],
+              [
+                101.3334005888,
+                2.9609468895
+              ],
+              [
+                101.3335038538,
+                2.960984474
+              ],
+              [
+                101.3336285766,
+                2.9610246534
+              ],
+              [
+                101.33382706,
+                2.9610876849
+              ],
+              [
+                101.333967876,
+                2.961127948
+              ],
+              [
+                101.3341207619,
+                2.9611615145
+              ],
+              [
+                101.3342253681,
+                2.9611829436
+              ],
+              [
+                101.334429216,
+                2.9612177657
+              ],
+              [
+                101.334493589,
+                2.9612299032
+              ],
+              [
+                101.3347430344,
+                2.9612580288
+              ],
+              [
+                101.3349951621,
+                2.961271422
+              ],
+              [
+                101.3351788934,
+                2.9612781185
+              ],
+              [
+                101.3352231498,
+                2.9612781185
+              ],
+              [
+                101.3354001756,
+                2.9612767792
+              ],
+              [
+                101.3355369683,
+                2.961267404
+              ],
+              [
+                101.3356308456,
+                2.9612580288
+              ],
+              [
+                101.3357354517,
+                2.9612526716
+              ],
+              [
+                101.33586688,
+                2.9612406178
+              ],
+              [
+                101.3359513696,
+                2.9612339212
+              ],
+              [
+                101.3362209316,
+                2.9612016939
+              ],
+              [
+                101.3362785991,
+                2.9611936581
+              ],
+              [
+                101.3364676948,
+                2.9611735684
+              ],
+              [
+                101.3367841955,
+                2.9611346445
+              ],
+              [
+                101.3371288593,
+                2.9610863455
+              ],
+              [
+                101.3380864079,
+                2.9609267998
+              ],
+              [
+                101.3386979516,
+                2.9608248445
+              ],
+              [
+                101.3392638977,
+                2.9607283301
+              ],
+              [
+                101.3398244794,
+                2.9606370893
+              ],
+              [
+                101.3400162573,
+                2.9606089637
+              ],
+              [
+                101.3402321752,
+                2.9605780758
+              ],
+              [
+                101.3407873924,
+                2.9604788828
+              ],
+              [
+                101.3419890221,
+                2.9602817524
+              ],
+              [
+                101.3422612663,
+                2.9602200602
+              ],
+              [
+                101.3424745019,
+                2.9601731005
+              ],
+              [
+                101.3426475044,
+                2.9601435518
+              ],
+              [
+                101.3427775915,
+                2.9601207835
+              ],
+              [
+                101.3430578824,
+                2.9600738237
+              ],
+              [
+                101.3432147916,
+                2.9600497161
+              ],
+              [
+                101.3440355475,
+                2.9599397248
+              ],
+              [
+                101.3442246433,
+                2.9599303496
+              ],
+              [
+                101.3445102985,
+                2.9599263317
+              ],
+              [
+                101.3445719893,
+                2.9599303496
+              ],
+              [
+                101.3446591611,
+                2.9599370462
+              ],
+              [
+                101.3448361869,
+                2.9599410641
+              ],
+              [
+                101.3449153121,
+                2.9599464214
+              ],
+              [
+                101.3450762446,
+                2.9599692735
+              ],
+              [
+                101.3451942618,
+                2.9599933811
+              ],
+              [
+                101.3452841158,
+                2.9600121315
+              ],
+              [
+                101.3457763012,
+                2.960106051
+              ],
+              [
+                101.3462336178,
+                2.9601958688
+              ],
+              [
+                101.3468867357,
+                2.9603219319
+              ],
+              [
+                101.3469993885,
+                2.9603501412
+              ],
+              [
+                101.3471495922,
+                2.9603729095
+              ],
+              [
+                101.3475774045,
+                2.9604708469
+              ],
+              [
+                101.3480615433,
+                2.9605646826
+              ],
+              [
+                101.3498519178,
+                2.9609147459
+              ],
+              [
+                101.3498586233,
+                2.9609147459
+              ],
+              [
+                101.3500557657,
+                2.9609468895
+              ],
+              [
+                101.3502502258,
+                2.9609911705
+              ],
+              [
+                101.3504259105,
+                2.9610259927
+              ],
+              [
+                101.3509154137,
+                2.9611185728
+              ],
+              [
+                101.3509824689,
+                2.9611306266
+              ],
+              [
+                101.3515926714,
+                2.9612540109
+              ],
+              [
+                101.3517267819,
+                2.9612834758
+              ],
+              [
+                101.3518340703,
+                2.9613063278
+              ],
+              [
+                101.3524751182,
+                2.9614243548
+              ],
+              [
+                101.3530705686,
+                2.9615571143
+              ],
+              [
+                101.3538028117,
+                2.9617193386
+              ],
+              [
+                101.3547576781,
+                2.9619312849
+              ],
+              [
+                101.3549051996,
+                2.9619647677
+              ],
+              [
+                101.3549977358,
+                2.9619969949
+              ],
+              [
+                101.3550942953,
+                2.9620385973
+              ],
+              [
+                101.3551868315,
+                2.962080116
+              ],
+              [
+                101.35526998,
+                2.9621163612
+              ],
+              [
+                101.3553330119,
+                2.9621458261
+              ],
+              [
+                101.3553906794,
+                2.9621753746
+              ],
+              [
+                101.3555516119,
+                2.9622625137
+              ],
+              [
+                101.3559029813,
+                2.9624771385
+              ],
+              [
+                101.3559995409,
+                2.9625388305
+              ],
+              [
+                101.3561698611,
+                2.9626514165
+              ],
+              [
+                101.3563509102,
+                2.962772122
+              ],
+              [
+                101.3568068858,
+                2.9630779036
+              ],
+              [
+                101.3571314331,
+                2.963285748
+              ],
+              [
+                101.3572105582,
+                2.9633353862
+              ],
+              [
+                101.357631665,
+                2.9636090242
+              ],
+              [
+                101.3577268835,
+                2.9636707162
+              ],
+              [
+                101.3579307313,
+                2.9637941002
+              ],
+              [
+                101.3580728884,
+                2.9638812391
+              ],
+              [
+                101.3587327118,
+                2.9643023684
+              ],
+              [
+                101.3589298542,
+                2.9644351275
+              ],
+              [
+                101.3591404076,
+                2.9645839583
+              ],
+              [
+                101.3592919524,
+                2.9646993064
+              ],
+              [
+                101.359415334,
+                2.964799922
+              ],
+              [
+                101.3594837304,
+                2.964857596
+              ],
+              [
+                101.3595548089,
+                2.964919288
+              ],
+              [
+                101.3596352752,
+                2.9649983909
+              ],
+              [
+                101.3598216887,
+                2.965184806
+              ],
+              [
+                101.3598860617,
+                2.9652531945
+              ],
+              [
+                101.3599987145,
+                2.9653819355
+              ],
+              [
+                101.3602441366,
+                2.9656810199
+              ],
+              [
+                101.3605244275,
+                2.9660390337
+              ],
+              [
+                101.3606652434,
+                2.9662174127
+              ],
+              [
+                101.3608248349,
+                2.9664240009
+              ],
+              [
+                101.3611158546,
+                2.9667928127
+              ],
+              [
+                101.3613223846,
+                2.9670569909
+              ],
+              [
+                101.3616549786,
+                2.967482137
+              ],
+              [
+                101.3617837246,
+                2.9676470391
+              ],
+              [
+                101.3619218584,
+                2.9678200607
+              ],
+              [
+                101.362328213,
+                2.9683390415
+              ],
+              [
+                101.3624234314,
+                2.9684584071
+              ],
+              [
+                101.3625870462,
+                2.9686636556
+              ],
+              [
+                101.3628069873,
+                2.9689425658
+              ],
+              [
+                101.3628619726,
+                2.9690122933
+              ],
+              [
+                101.3629638966,
+                2.9691450518
+              ],
+              [
+                101.3631288524,
+                2.9693556574
+              ],
+              [
+                101.3634453531,
+                2.9697512542
+              ],
+              [
+                101.3635405715,
+                2.9698786555
+              ],
+              [
+                101.3636143322,
+                2.9699739134
+              ],
+              [
+                101.3637256439,
+                2.9701187255
+              ],
+              [
+                101.3638302501,
+                2.9702407695
+              ],
+              [
+                101.3639335151,
+                2.9703802244
+              ],
+              [
+                101.364008617,
+                2.9704754823
+              ],
+              [
+                101.3641749139,
+                2.9706860039
+              ],
+              [
+                101.3644753213,
+                2.9710668679
+              ],
+              [
+                101.3649648245,
+                2.9716904802
+              ],
+              [
+                101.3655213829,
+                2.972399891
+              ],
+              [
+                101.3659746762,
+                2.9729793056
+              ],
+              [
+                101.3664869781,
+                2.9736323813
+              ],
+              [
+                101.3702849861,
+                2.9784737682
+              ],
+              [
+                101.3742399033,
+                2.9835110045
+              ],
+              [
+                101.3749989684,
+                2.9844805639
+              ],
+              [
+                101.3759591992,
+                2.9857076836
+              ],
+              [
+                101.3760222312,
+                2.9857895474
+              ],
+              [
+                101.3763360496,
+                2.9861891561
+              ],
+              [
+                101.3765492852,
+                2.9864627884
+              ],
+              [
+                101.3766565736,
+                2.9865942056
+              ],
+              [
+                101.3767558153,
+                2.9867122299
+              ],
+              [
+                101.3768429871,
+                2.9868181169
+              ],
+              [
+                101.3770508583,
+                2.9870501476
+              ],
+              [
+                101.3771205957,
+                2.987119874
+              ],
+              [
+                101.3771259602,
+                2.9871265704
+              ],
+              [
+                101.3772426363,
+                2.9872445947
+              ],
+              [
+                101.3773244436,
+                2.9873183389
+              ],
+              [
+                101.3775202449,
+                2.9874873396
+              ],
+              [
+                101.3777187284,
+                2.9876429474
+              ],
+              [
+                101.3778622265,
+                2.9877434772
+              ],
+              [
+                101.378047299,
+                2.9878641799
+              ],
+              [
+                101.3783155199,
+                2.9880345198
+              ],
+              [
+                101.3792529519,
+                2.9886273189
+              ],
+              [
+                101.37940852,
+                2.9887278487
+              ],
+              [
+                101.3801112588,
+                2.9891798557
+              ],
+              [
+                101.3804881092,
+                2.9894159037
+              ],
+              [
+                101.3805806454,
+                2.9894681356
+              ],
+              [
+                101.3806852515,
+                2.9895271476
+              ],
+              [
+                101.3808019276,
+                2.9895861596
+              ],
+              [
+                101.3808689828,
+                2.9896210646
+              ],
+              [
+                101.3809400614,
+                2.9896545466
+              ],
+              [
+                101.3809977289,
+                2.9896814159
+              ],
+              [
+                101.3810366209,
+                2.9896961479
+              ],
+              [
+                101.3811318393,
+                2.9897350707
+              ],
+              [
+                101.3812230344,
+                2.9897672134
+              ],
+              [
+                101.3813008185,
+                2.9897927435
+              ],
+              [
+                101.3813920136,
+                2.9898181898
+              ],
+              [
+                101.3815234418,
+                2.9898504162
+              ],
+              [
+                101.3817272897,
+                2.9898919338
+              ],
+              [
+                101.3819753941,
+                2.9899214816
+              ],
+              [
+                101.3823012825,
+                2.9899335352
+              ],
+              [
+                101.3826218064,
+                2.9899241602
+              ],
+              [
+                101.3829007562,
+                2.9899121067
+              ],
+              [
+                101.3834197636,
+                2.9898678268
+              ],
+              [
+                101.3835216876,
+                2.9898584518
+              ],
+              [
+                101.3836651857,
+                2.9898437198
+              ],
+              [
+                101.3838435526,
+                2.9898128326
+              ],
+              [
+                101.383899879,
+                2.9898007791
+              ],
+              [
+                101.3839629109,
+                2.9897820292
+              ],
+              [
+                101.3840742226,
+                2.9897484635
+              ],
+              [
+                101.384194922,
+                2.9897041836
+              ],
+              [
+                101.3842887993,
+                2.9896599874
+              ],
+              [
+                101.3844175454,
+                2.9895888382
+              ],
+              [
+                101.3845006939,
+                2.9895311655
+              ],
+              [
+                101.3846468742,
+                2.9894064451
+              ],
+              [
+                101.3847608681,
+                2.9892803854
+              ],
+              [
+                101.3849486228,
+                2.9890403195
+              ],
+              [
+                101.3850706633,
+                2.9888539084
+              ],
+              [
+                101.3851511295,
+                2.9887224916
+              ],
+              [
+                101.3853201087,
+                2.9884435864
+              ],
+              [
+                101.3854917701,
+                2.9881619189
+              ],
+              [
+                101.3855641897,
+                2.9880398769
+              ],
+              [
+                101.3856097873,
+                2.9879661327
+              ],
+              [
+                101.3857023235,
+                2.9878173051
+              ],
+              [
+                101.3860671039,
+                2.9872325411
+              ],
+              [
+                101.3862910684,
+                2.9868677541
+              ],
+              [
+                101.386838239,
+                2.9859973875
+              ],
+              [
+                101.3872110661,
+                2.9853871762
+              ],
+              [
+                101.3878078576,
+                2.9844108374
+              ],
+              [
+                101.3883738037,
+                2.9834533315
+              ],
+              [
+                101.3889209743,
+                2.9825587712
+              ],
+              [
+                101.3892495449,
+                2.9820451542
+              ],
+              [
+                101.3895499523,
+                2.9815368941
+              ],
+              [
+                101.3896304186,
+                2.9814001192
+              ],
+              [
+                101.3900367733,
+                2.9807389286
+              ],
+              [
+                101.3904122825,
+                2.9801005893
+              ],
+              [
+                101.390431058,
+                2.9800697019
+              ],
+              [
+                101.3905544396,
+                2.9798632
+              ],
+              [
+                101.3906992789,
+                2.9796351856
+              ],
+              [
+                101.3907931562,
+                2.9795037676
+              ],
+              [
+                101.3908655758,
+                2.9794031533
+              ],
+              [
+                101.3908830102,
+                2.979383064
+              ],
+              [
+                101.3910372372,
+                2.9792060263
+              ],
+              [
+                101.3910747881,
+                2.9791657639
+              ],
+              [
+                101.3911190446,
+                2.9791162101
+              ],
+              [
+                101.3911659833,
+                2.9790679118
+              ],
+              [
+                101.3912048753,
+                2.9790289887
+              ],
+              [
+                101.3912719305,
+                2.9789646189
+              ],
+              [
+                101.3912960704,
+                2.9789391724
+              ],
+              [
+                101.3913644667,
+                2.9788774812
+              ],
+              [
+                101.391444933,
+                2.9788090936
+              ],
+              [
+                101.3915549036,
+                2.9787178543
+              ],
+              [
+                101.391624641,
+                2.9786628596
+              ],
+              [
+                101.3917265649,
+                2.9785904541
+              ],
+              [
+                101.3917882557,
+                2.9785461737
+              ],
+              [
+                101.3918472643,
+                2.9785113521
+              ],
+              [
+                101.3921838816,
+                2.9783142249
+              ],
+              [
+                101.392368954,
+                2.9782216463
+              ],
+              [
+                101.3924306448,
+                2.9781908426
+              ],
+              [
+                101.3925057467,
+                2.978163973
+              ],
+              [
+                101.3926116939,
+                2.9781224549
+              ],
+              [
+                101.3927055712,
+                2.9780875496
+              ],
+              [
+                101.3929442878,
+                2.9780164833
+              ],
+              [
+                101.3931280192,
+                2.9779695243
+              ],
+              [
+                101.3933560069,
+                2.9779158689
+              ],
+              [
+                101.3936550732,
+                2.9778488205
+              ],
+              [
+                101.3939836438,
+                2.9777884686
+              ],
+              [
+                101.3942438181,
+                2.9777415933
+              ],
+              [
+                101.3943698819,
+                2.9777227595
+              ],
+              [
+                101.394550931,
+                2.9776946343
+              ],
+              [
+                101.3947185691,
+                2.9776731219
+              ],
+              [
+                101.394845974,
+                2.9776610683
+              ],
+              [
+                101.3949975188,
+                2.9776476753
+              ],
+              [
+                101.3950055655,
+                2.9776476753
+              ],
+              [
+                101.3954561766,
+                2.9776182109
+              ],
+              [
+                101.3955232318,
+                2.9776167879
+              ],
+              [
+                101.3958397325,
+                2.9776087521
+              ],
+              [
+                101.3963815387,
+                2.977623568
+              ],
+              [
+                101.396911275,
+                2.9776650862
+              ],
+              [
+                101.397206318,
+                2.9776999915
+              ],
+              [
+                101.3976126726,
+                2.977763022
+              ],
+              [
+                101.3978420015,
+                2.9778086417
+              ],
+              [
+                101.398104858,
+                2.977866315
+              ],
+              [
+                101.3982778605,
+                2.9779105117
+              ],
+              [
+                101.3987177427,
+                2.9780298763
+              ],
+              [
+                101.3990570422,
+                2.9781345085
+              ],
+              [
+                101.3992233391,
+                2.9781854854
+              ],
+              [
+                101.3994727846,
+                2.9782645874
+              ],
+              [
+                101.3996538337,
+                2.9783195821
+              ],
+              [
+                101.399786603,
+                2.9783652018
+              ],
+              [
+                101.4000266607,
+                2.9784456431
+              ],
+              [
+                101.4003659602,
+                2.9785569718
+              ],
+              [
+                101.4005161639,
+                2.978603847
+              ],
+              [
+                101.4006757553,
+                2.978650806
+              ],
+              [
+                101.4007642682,
+                2.9786776755
+              ],
+              [
+                101.4011934217,
+                2.9788090936
+              ],
+              [
+                101.4012484069,
+                2.9788265044
+              ]
+            ]
+          },
+          "fetchedAt": "2026-12-03T08:56:46.280Z",
+          "startTime": "2026-12-03T05:19:15Z",
+          "description": "Stationary traffic",
+          "roadNumbers": [
+            "181"
+          ],
+          "delaySeconds": 1637
+        }
+      },
+      "status": "active",
+      "category": "traffic",
+      "cleared_at": null,
+      "session_id": null,
+      "triggered_at": "2026-12-03T08:57:04.093423+00:00",
+      "triggered_by": "api",
+      "incident_type_id": null
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "startedAt": "2026-12-04T02:51:05.346Z",
+  "method": "Actual localhost site, actual configured model and hosted Supabase; no model or site mocks",
+  "acceptanceCompletedAt": "2026-12-04T03:15:26.650Z",
+  "finalStatus": "passed",
+  "finalAssertionsPassed": 30,
+  "actualChatRequests": 11,
+  "completedAssistantReplies": 10,
+  "interruptedChatRequests": 1,
+  "completedHeadingJobs": 4,
+  "model": "gpt-6.1-sol",
+  "mocksUsedForLiveAcceptance": false,
+  "resolvedDefects": [
+    {
+      "problem": "Layout-generated scroll events disabled following after admission replaced the displayed history window.",
+      "beforeBottomGapPx": 711.555419921875,
+      "verifiedBottomGapPx": -0.6669921875,
+      "verificationCase": "16b-concurrency-replay-follows-latest-answer"
+    }
+  ],
+  "supersededAttempts": [
+    {
+      "attempt": "19-small-screen-independent-history-scroll",
+      "resolvedBy": "19b-native-wheel-independent-history-scroll",
+      "resolution": "The higher-level wheel action did not move the emulated viewport list. Native CDP wheel input at the same 375px viewport moved the list while the conversation position stayed unchanged."
+    },
+    {
+      "attempt": "26-active-delete-opens-blank-keeps-copy",
+      "resolvedBy": "26b-active-delete-settled-cache-keeps-copy",
+      "resolution": "The initial assertion read the previous local cache after the blank UI rendered. Waiting for both UI and local-cache settlement confirmed the new blank conversation and preserved independent copy."
+    }
+  ],
+  "cases": [
+    {
+      "id": "01-first-real-persisted-reply",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 2,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 2,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nDLV-48215 is the one matching priority-3 parcel at risk. Its status is critical, with an ETA of 11:57 against an 11:50 promise—7 minutes late. It is assigned to vehicle V-KLG2-1 from hub H-KLG2.\n\nDelivery list\n\nShowing 1 of 1 matching deliveries.\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\nTool details\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "prompt": "Which priority-3 parcels are at risk right now?",
+        "completedReplies": 1,
+        "heading": "Which priority-3 parcels are currently at risk?",
+        "headingStatus": "complete",
+        "archivedMessages": 2,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/01-first-real-persisted-reply.png",
+      "at": "2026-12-04T02:51:05.798Z"
+    },
+    {
+      "id": "02-real-delivery-explanation",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 4,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 4,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nDLV-48215 is about 7 minutes late because stationary traffic adds 27.28 minutes to its modeled arrival. The current route model gives an ETA of 11:57 against an 11:50 promise. The disruption is an active, genuine TomTom traffic report. The delivery is still at hub H-KLG2 and has critical status.\n\nDelivery explanation\n\nStationary traffic adds a combined 27.28 min to its modeled arrival; it is about 7 min late\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\n\nAt hub · 1 units\n\nTool details\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "prompt": "Why is DLV-48215 late?",
+        "completedReplies": 2,
+        "heading": "Which priority-3 parcels are currently at risk?",
+        "headingStatus": "complete",
+        "archivedMessages": 4,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/02-real-delivery-explanation.png",
+      "at": "2026-12-04T02:51:50.347Z"
+    },
+    {
+      "id": "03-real-hub-loads",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 6,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 6,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nReported hub loads:\n- SPX Shah Alam Mega Hub: 80%\n- SPX Johor Bahru Hub: 60%\n- SPX Kuantan Hub: 55%\n- Kuala Terengganu Center: 50%\n\nNone of these hubs is down.\n\nFleet overview\nDeliveries\n60\nOn time\n59\nDelayed\n0\nCritical\n1\nSystem score J\n525\n\nVehicles down: None\n\nActive incidents\nStationary traffic · TomTom report\nBusiest hubs\nSPX Shah Alam Mega Hub (H-KLG): 80% load\nSPX Johor Bahru Hub (H-JHB): 60% load\nSPX Kuantan Hub (H-KTN): 55% load\nKuala Terengganu Center (C-KTE): 50% load\nActive saved policies\n\nNone\n\nTool details\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "prompt": "How loaded are the hubs?",
+        "completedReplies": 3,
+        "heading": "Which priority-3 parcels are currently at risk?",
+        "headingStatus": "complete",
+        "archivedMessages": 6,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/03-real-hub-loads.png",
+      "at": "2026-12-04T02:51:57.137Z"
+    },
+    {
+      "id": "04-real-active-policy-discovery",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 8,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 8,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nNo saved policies are currently active. There are also no one-off constraints or effective active constraints.\n\nFleet overview\nDeliveries\n60\nOn time\n59\nDelayed\n0\nCritical\n1\nSystem score J\n525\n\nVehicles down: None\n\nActive incidents\nStationary traffic · TomTom report\nBusiest hubs\nSPX Shah Alam Mega Hub (H-KLG): 80% load\nSPX Johor Bahru Hub (H-JHB): 60% load\nSPX Kuantan Hub (H-KTN): 55% load\nKuala Terengganu Center (C-KTE): 50% load\nActive saved policies\n\nNone\n\nTool details\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "prompt": "Which policies are active?",
+        "completedReplies": 4,
+        "heading": "Which priority-3 parcels are currently at risk?",
+        "headingStatus": "complete",
+        "archivedMessages": 8,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/04-real-active-policy-discovery.png",
+      "at": "2026-12-04T02:52:05.966Z"
+    },
+    {
+      "id": "05-heading-stable-before-reply-five",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "completedReplies": 4,
+        "heading": "Which priority-3 parcels are currently at risk?",
+        "initialHeading": "Which priority-3 parcels are currently at risk?"
+      },
+      "screenshot": "screenshots/05-heading-stable-before-reply-five.png",
+      "at": "2026-12-04T02:52:10.030Z"
+    },
+    {
+      "id": "06-fifth-real-breakdown-preview",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 10,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 10,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThis is a hypothetical, read-only preview of truck V-PNG-1 breaking down; nothing was applied.\n\nThe preview affects 5 deliveries: 2 P1, 2 P2 and 1 P3. All five sampled deliveries are critical.\n\nRecommended: Re-assign drivers, with cost RM340, 13/16 on time, 3 failed deliveries and 8 moves. Peak driver utilisation is 100%; peak hub utilisation is 50%, with no violations listed.\n\nAlternatives:\n• Do nothing: RM503, 11/16 on time, 4 failed, 0 moves.\n• Re-sequence only: RM726, 12/16 on time, 1 failed, 5 moves.\n\nWhat-if preview · no fleet changes\n\nTruck V-PNG-1 broke down\n\n5 affected deliveries · baseline score J 503\n\nPriority 1: 2 · Priority 2: 2 · Priority 3: 1\n\nSample: DLV-48215 (critical), DLV-48221 (critical), DLV-48222 (critical), DLV-48223 (critical), DLV-48224 (critical)\n\nVerified route option comparison\nOption\tScore J\tCost RM\tOn time\tFailed\tMoves\tPeak driver / hub\nDo nothing\t503\t503\t11/16\t4\t0\t83% / 50%\nRe-sequence only\t726\t726\t12/16\t1\t5\t100% / 50%\nRe-assign drivers\nRecommended\n\t340\t340\t13/16\t3\t8\t100% / 50%\nTool details\nConfirm incident simulation\n\nConfirmation changes the live simulated fleet.\n\nConfirm simulation\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "prompt": "What if truck V-PNG-1 breaks down?",
+        "completedReplies": 5,
+        "heading": "Which priority-3 parcels are currently at risk?",
+        "headingStatus": "running",
+        "archivedMessages": 10,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/06-fifth-real-breakdown-preview.png",
+      "at": "2026-12-04T02:53:29.790Z"
+    },
+    {
+      "id": "07-fifth-reply-heading-published",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "completedReplies": 5,
+        "heading": "Truck V-PNG-1 breakdown scenario and delivery reassignment options",
+        "headingStatus": "complete"
+      },
+      "screenshot": "screenshots/07-fifth-reply-heading-published.png",
+      "at": "2026-12-04T02:53:33.080Z"
+    },
+    {
+      "id": "08-reload-restores-safe-history",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 10,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 10,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\nHistorical · read-only\n\nThis is a hypothetical, read-only preview of truck V-PNG-1 breaking down; nothing was applied.\n\nThe preview affects 5 deliveries: 2 P1, 2 P2 and 1 P3. All five sampled deliveries are critical.\n\nRecommended: Re-assign drivers, with cost RM340, 13/16 on time, 3 failed deliveries and 8 moves. Peak driver utilisation is 100%; peak hub utilisation is 50%, with no violations listed.\n\nAlternatives:\n• Do nothing: RM503, 11/16 on time, 4 failed, 0 moves.\n• Re-sequence only: RM726, 12/16 on time, 1 failed, 5 moves.\n\nWhat-if preview · no fleet changes\n\nTruck V-PNG-1 broke down\n\n5 affected deliveries · baseline score J 503\n\nPriority 1: 2 · Priority 2: 2 · Priority 3: 1\n\nSample: DLV-48215 (critical), DLV-48221 (critical), DLV-48222 (critical), DLV-48223 (critical), DLV-48224 (critical)\n\nVerified route option comparison\nOption\tScore J\tCost RM\tOn time\tFailed\tMoves\tPeak driver / hub\nDo nothing\t503\t503\t11/16\t4\t0\t83% / 50%\nRe-sequence only\t726\t726\t12/16\t1\t5\t100% / 50%\nRe-assign drivers\nRecommended\n\t340\t340\t13/16\t3\t8\t100% / 50%\nTool details\nConfirm incident simulation\n\nHistorical preview only — not an executable approval.\n\nRequest a fresh verified preview before acting.\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "executableHistoricalButtons": []
+      },
+      "screenshot": "screenshots/08-reload-restores-safe-history.png",
+      "at": "2026-12-04T02:53:40.091Z"
+    },
+    {
+      "id": "09-heading-only-no-match",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "query": "FLEET",
+        "matches": 0
+      },
+      "screenshot": "screenshots/09-heading-only-no-match.png",
+      "at": "2026-12-04T02:54:39.904Z"
+    },
+    {
+      "id": "10-case-insensitive-heading-search",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "query": "tRuCk",
+        "matching": [
+          "Truck V-PNG-1 breakdown scenario and delivery reassignment options"
+        ]
+      },
+      "screenshot": "screenshots/10-case-insensitive-heading-search.png",
+      "at": "2026-12-04T02:54:41.192Z"
+    },
+    {
+      "id": "11-new-chat-preserves-archive",
+      "pass": true,
+      "observed": {
+        "blankThreadId": "24f4b78c-4bdb-42f9-b0e9-36e77af3d686",
+        "blankMessageCount": 0,
+        "originalThreadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "originalMessages": 10
+      },
+      "screenshot": "screenshots/11-new-chat-preserves-archive.png",
+      "at": "2026-12-04T02:54:42.414Z"
+    },
+    {
+      "id": "12-reopen-does-not-copy",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 10,
+        "persisted": true,
+        "messageCount": 10,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\nHistorical · read-only\n\nThis is a hypothetical, read-only preview of truck V-PNG-1 breaking down; nothing was applied.\n\nThe preview affects 5 deliveries: 2 P1, 2 P2 and 1 P3. All five sampled deliveries are critical.\n\nRecommended: Re-assign drivers, with cost RM340, 13/16 on time, 3 failed deliveries and 8 moves. Peak driver utilisation is 100%; peak hub utilisation is 50%, with no violations listed.\n\nAlternatives:\n• Do nothing: RM503, 11/16 on time, 4 failed, 0 moves.\n• Re-sequence only: RM726, 12/16 on time, 1 failed, 5 moves.\n\nWhat-if preview · no fleet changes\n\nTruck V-PNG-1 broke down\n\n5 affected deliveries · baseline score J 503\n\nPriority 1: 2 · Priority 2: 2 · Priority 3: 1\n\nSample: DLV-48215 (critical), DLV-48221 (critical), DLV-48222 (critical), DLV-48223 (critical), DLV-48224 (critical)\n\nVerified route option comparison\nOption\tScore J\tCost RM\tOn time\tFailed\tMoves\tPeak driver / hub\nDo nothing\t503\t503\t11/16\t4\t0\t83% / 50%\nRe-sequence only\t726\t726\t12/16\t1\t5\t100% / 50%\nRe-assign drivers\nRecommended\n\t340\t340\t13/16\t3\t8\t100% / 50%\nTool details\nConfirm incident simulation\n\nHistorical preview only — not an executable approval.\n\nRequest a fresh verified preview before acting.\nExecution progress",
+        "errors": [],
+        "clearChatButton": false
+      },
+      "screenshot": "screenshots/12-reopen-does-not-copy.png",
+      "at": "2026-12-04T02:54:43.521Z"
+    },
+    {
+      "id": "13-real-normal-resumed-reply",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 12,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThere is 1 critical delivery now.\n\nFleet overview\nDeliveries\n60\nOn time\n59\nDelayed\n0\nCritical\n1\nSystem score J\n525\n\nVehicles down: None\n\nActive incidents\nStationary traffic · TomTom report\nBusiest hubs\nSPX Shah Alam Mega Hub (H-KLG): 80% load\nSPX Johor Bahru Hub (H-JHB): 60% load\nSPX Kuantan Hub (H-KTN): 55% load\nKuala Terengganu Center (C-KTE): 50% load\nActive saved policies\n\nNone\n\nTool details\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "prompt": "How many deliveries are critical now?",
+        "completedReplies": 6,
+        "heading": "Truck V-PNG-1 breakdown scenario and delivery reassignment options",
+        "headingStatus": "complete",
+        "archivedMessages": 12,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/13-real-normal-resumed-reply.png",
+      "at": "2026-12-04T02:54:51.138Z"
+    },
+    {
+      "id": "14a-concurrent-first-keeps-original",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "revision": 14,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe resolve tool evaluated corrective options with “Do not use V-KLG-3” applied as a solver rule. It recommends reassigning DLV-48215 from V-KLG2-1 to V-KLG2-2: 8/8 on time, RM57 cost, 1 move, 0 failed deliveries, and no violations. Doing nothing or re-sequencing yields 7/8 on time at RM104. These results provide a recommendation, not confirmation that deliveries were resolved or a plan or policy was applied.\n\nResolve preview · not applied\n\n1 target deliveries · Balanced\n\nConstraints applied\nDo not use V-KLG-3\nProposed changes\nDLV-48215: driver V-KLG2-1 → V-KLG2-2\nVerified route option comparison\nOption\tScore J\tCost RM\tOn time\tFailed\tMoves\tPeak driver / hub\nDo nothing\t104\t104\t7/8\t0\t0\t67% / 45%\nRe-sequence only\t104\t104\t7/8\t0\t0\t67% / 45%\nRe-assign drivers\nRecommended\n\t57\t57\t8/8\t0\t1\t83% / 45%\nTool details\nReview in Resolve\n\nOpen Resolve to review and approve a route plan there.\n\nOpen in Resolve\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "completedReplies": 7
+      },
+      "screenshot": "screenshots/14a-concurrent-first-keeps-original.png",
+      "at": "2026-12-04T02:56:28.781Z"
+    },
+    {
+      "id": "14b-concurrent-second-forks-safely",
+      "pass": true,
+      "observed": {
+        "threadId": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+        "revision": 2,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nCurrent hub loads:\n- SPX Shah Alam Mega Hub: 80%\n- SPX Johor Bahru Hub: 60%\n- SPX Kuantan Hub: 55%\n- Kuala Terengganu Center: 50%\n\nNone of these hubs is down.\n\nFleet overview\nDeliveries\n60\nOn time\n59\nDelayed\n0\nCritical\n1\nSystem score J\n525\n\nVehicles down: None\n\nActive incidents\nStationary traffic · TomTom report\nBusiest hubs\nSPX Shah Alam Mega Hub (H-KLG): 80% load\nSPX Johor Bahru Hub (H-JHB): 60% load\nSPX Kuantan Hub (H-KTN): 55% load\nKuala Terengganu Center (C-KTE): 50% load\nActive saved policies\n\nNone\n\nTool details\nExecution progress",
+        "errors": [],
+        "forkNotice": "Another participant was responding in that chat. Your question continues in a separate saved conversation from the last completed exchange.",
+        "clearChatButton": false,
+        "parentId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "completedReplies": 1,
+        "containsOtherPendingQuestion": false,
+        "archiveHasToken": false
+      },
+      "screenshot": "screenshots/14b-concurrent-second-forks-safely.png",
+      "at": "2026-12-04T02:56:29.224Z"
+    },
+    {
+      "id": "15-new-chat-saves-interruption",
+      "pass": true,
+      "observed": {
+        "threadId": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+        "newBlankId": "bda6919b-059e-4594-b2d9-4ccf05c6b8f6",
+        "completedReplies": 7,
+        "lastStatus": "interrupted",
+        "retainedProgress": [
+          "Interpreting your request — running"
+        ]
+      },
+      "screenshot": "screenshots/15-new-chat-saves-interruption.png",
+      "at": "2026-12-04T02:58:14.979Z"
+    },
+    {
+      "id": "16a-concurrency-replay-original",
+      "pass": true,
+      "observed": {
+        "threadId": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+        "revision": 4,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe resolve tool evaluated 1 target using Balanced, with “Do not use V-KLG-3” applied as a constraint. It recommends “Re-assign drivers”: RM57 cost, 8/8 on time, 0 failed, 1 move, and no violations. The listed change is DLV-48215 from V-KLG2-1 to V-KLG2-2. Doing nothing or re-sequencing costs RM104, with 7/8 on time. These results provide corrective options only; applying a plan or creating a saved policy is not supported by the results.\n\nResolve preview · not applied\n\n1 target deliveries · Balanced\n\nConstraints applied\nDo not use V-KLG-3\nProposed changes\nDLV-48215: driver V-KLG2-1 → V-KLG2-2\nVerified route option comparison\nOption\tScore J\tCost RM\tOn time\tFailed\tMoves\tPeak driver / hub\nDo nothing\t104\t104\t7/8\t0\t0\t67% / 45%\nRe-sequence only\t104\t104\t7/8\t0\t0\t67% / 45%\nRe-assign drivers\nRecommended\n\t57\t57\t8/8\t0\t1\t83% / 45%\nTool details\nReview in Resolve\n\nOpen Resolve to review and approve a route plan there.\n\nOpen in Resolve\nExecution progress",
+        "errors": [],
+        "clearChatButton": false
+      },
+      "screenshot": "screenshots/16a-concurrency-replay-original.png",
+      "at": "2026-12-04T03:04:01.999Z"
+    },
+    {
+      "id": "16b-concurrency-replay-follows-latest-answer",
+      "pass": true,
+      "observed": {
+        "threadId": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+        "revision": 2,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nDLV-48215 is the one priority-3 parcel at risk, with status critical. Its ETA is 11:57 against an 11:50 promise—7 minutes late. Assigned vehicle: V-KLG2-1; hub: H-KLG2.\n\nDelivery list\n\nShowing 1 of 1 matching deliveries.\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\nTool details\nExecution progress",
+        "errors": [],
+        "forkNotice": "Another participant was responding in that chat. Your question continues in a separate saved conversation from the last completed exchange.",
+        "clearChatButton": false,
+        "bottomGap": -0.6669921875,
+        "clientHeight": 398
+      },
+      "screenshot": "screenshots/16b-concurrency-replay-follows-latest-answer.png",
+      "at": "2026-12-04T03:04:02.351Z"
+    },
+    {
+      "id": "17-older-message-page-restored",
+      "pass": true,
+      "observed": {
+        "threadId": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+        "revision": 2,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 16,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nDLV-48215 is the one priority-3 parcel at risk, with status critical. Its ETA is 11:57 against an 11:50 promise—7 minutes late. Assigned vehicle: V-KLG2-1; hub: H-KLG2.\n\nDelivery list\n\nShowing 1 of 1 matching deliveries.\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\nTool details\nExecution progress",
+        "errors": [],
+        "forkNotice": "Another participant was responding in that chat. Your question continues in a separate saved conversation from the last completed exchange.",
+        "clearChatButton": false,
+        "storedMessages": 16
+      },
+      "screenshot": "screenshots/17-older-message-page-restored.png",
+      "at": "2026-12-04T03:05:46.229Z"
+    },
+    {
+      "id": "18-narrow-history-layout",
+      "pass": true,
+      "observed": {
+        "viewportWidth": 417,
+        "drawerLeft": 15.995370864868164,
+        "drawerRight": 384.00464820861816,
+        "drawerWidth": 368.00927734375,
+        "listHeight": 187,
+        "listScrollHeight": 385,
+        "horizontalOverflow": false
+      },
+      "screenshot": "screenshots/18-narrow-history-layout.png",
+      "at": "2026-12-04T03:05:47.791Z"
+    },
+    {
+      "id": "19-small-screen-independent-history-scroll",
+      "pass": false,
+      "observed": {
+        "before": {
+          "logTop": 1006.666748046875,
+          "listTop": 0
+        },
+        "viewportWidth": 375,
+        "listTop": 0,
+        "logTop": 1006.666748046875,
+        "listScrollHeight": 405,
+        "listHeight": 167,
+        "drawerLeft": 15.995370864868164,
+        "drawerRight": 341.7824192047119,
+        "horizontalOverflow": false
+      },
+      "screenshot": "screenshots/19-small-screen-independent-history-scroll.png",
+      "at": "2026-12-04T03:07:42.079Z"
+    },
+    {
+      "id": "19b-native-wheel-independent-history-scroll",
+      "pass": true,
+      "observed": {
+        "before": {
+          "logTop": 1006.666748046875,
+          "listTop": 0,
+          "x": 178.88889694213867,
+          "y": 429.8090362548828,
+          "width": 375
+        },
+        "viewportWidth": 375,
+        "listTop": 237.77780151367188,
+        "logTop": 1006.666748046875,
+        "listScrollHeight": 405,
+        "listHeight": 167,
+        "drawerLeft": 15.995370864868164,
+        "drawerRight": 341.7824192047119,
+        "horizontalOverflow": false
+      },
+      "screenshot": "screenshots/19b-native-wheel-independent-history-scroll.png",
+      "at": "2026-12-04T03:09:37.963Z"
+    },
+    {
+      "id": "20-keyboard-close-restores-focus",
+      "pass": true,
+      "observed": {
+        "viewportWidth": 375,
+        "focus": "History"
+      },
+      "screenshot": "screenshots/20-keyboard-close-restores-focus.png",
+      "at": "2026-12-04T03:10:13.463Z"
+    },
+    {
+      "id": "21-light-mode-history",
+      "pass": true,
+      "observed": {
+        "themeControl": "Dark mode",
+        "entries": 3
+      },
+      "screenshot": "screenshots/21-light-mode-history.png",
+      "at": "2026-12-04T03:10:15.755Z"
+    },
+    {
+      "id": "22-permanent-delete-confirmation",
+      "pass": true,
+      "observed": {
+        "dialog": "Permanently delete this conversation?\n\nTruck V-PNG-1 breakdown scenario and delivery reassignment options\n\nThis permanently removes its transcript and heading jobs. It cannot be undone. Activated policies, applied recoveries and other operational changes are not undone.\n\nCancel\nDelete permanently",
+        "initialFocus": "Cancel",
+        "storedMessages": 16
+      },
+      "screenshot": "screenshots/22-permanent-delete-confirmation.png",
+      "at": "2026-12-04T03:12:59.209Z"
+    },
+    {
+      "id": "23-delete-cancel-keeps-history",
+      "pass": true,
+      "observed": {
+        "entries": 3,
+        "focus": "Delete Truck V-PNG-1 breakdown scenario and delivery reassignment options"
+      },
+      "screenshot": "screenshots/23-delete-cancel-keeps-history.png",
+      "at": "2026-12-04T03:13:00.380Z"
+    },
+    {
+      "id": "24-delete-escape-keeps-history",
+      "pass": true,
+      "observed": {
+        "entries": 3,
+        "focus": "Delete Truck V-PNG-1 breakdown scenario and delivery reassignment options"
+      },
+      "screenshot": "screenshots/24-delete-escape-keeps-history.png",
+      "at": "2026-12-04T03:13:02.327Z"
+    },
+    {
+      "id": "25-inactive-delete-preserves-independent-copies",
+      "pass": true,
+      "observed": {
+        "threadId": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+        "revision": 4,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe resolve tool evaluated 1 target using Balanced, with “Do not use V-KLG-3” applied as a constraint. It recommends “Re-assign drivers”: RM57 cost, 8/8 on time, 0 failed, 1 move, and no violations. The listed change is DLV-48215 from V-KLG2-1 to V-KLG2-2. Doing nothing or re-sequencing costs RM104, with 7/8 on time. These results provide corrective options only; applying a plan or creating a saved policy is not supported by the results.\n\nResolve preview · not applied\n\n1 target deliveries · Balanced\n\nConstraints applied\nDo not use V-KLG-3\nProposed changes\nDLV-48215: driver V-KLG2-1 → V-KLG2-2\nVerified route option comparison\nOption\tScore J\tCost RM\tOn time\tFailed\tMoves\tPeak driver / hub\nDo nothing\t104\t104\t7/8\t0\t0\t67% / 45%\nRe-sequence only\t104\t104\t7/8\t0\t0\t67% / 45%\nRe-assign drivers\nRecommended\n\t57\t57\t8/8\t0\t1\t83% / 45%\nTool details\nReview in Resolve\n\nOpen Resolve to review and approve a route plan there.\n\nOpen in Resolve\nExecution progress",
+        "errors": [],
+        "clearChatButton": false,
+        "deletedStatus": 404,
+        "remainingCopyId": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+        "remainingCopyMessages": 16
+      },
+      "screenshot": "screenshots/25-inactive-delete-preserves-independent-copies.png",
+      "at": "2026-12-04T03:13:03.798Z"
+    },
+    {
+      "id": "26-active-delete-opens-blank-keeps-copy",
+      "pass": false,
+      "observed": {
+        "blankThreadId": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+        "revision": 4,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 12,
+        "model": "gpt-6.1-sol",
+        "errors": [],
+        "clearChatButton": false,
+        "deletedThreadId": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+        "independentCopyId": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+        "independentCopyMessages": 16
+      },
+      "screenshot": "screenshots/26-active-delete-opens-blank-keeps-copy.png",
+      "at": "2026-12-04T03:13:50.095Z"
+    },
+    {
+      "id": "26b-active-delete-settled-cache-keeps-copy",
+      "pass": true,
+      "observed": {
+        "blankThreadId": "8c9775af-0a70-4276-a8be-ef16126ae014",
+        "revision": 0,
+        "persisted": false,
+        "messageCount": 0,
+        "errors": [],
+        "clearChatButton": false,
+        "deletedThreadId": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+        "independentCopyId": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+        "independentCopyMessages": 16
+      },
+      "screenshot": "screenshots/26b-active-delete-settled-cache-keeps-copy.png",
+      "at": "2026-12-04T03:15:20.240Z"
+    },
+    {
+      "id": "27-independent-copy-reloads-after-parent-deletion",
+      "pass": true,
+      "observed": {
+        "threadId": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+        "revision": 2,
+        "persisted": true,
+        "unsaved": false,
+        "messageCount": 16,
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\nHistorical · read-only\n\nDLV-48215 is the one priority-3 parcel at risk, with status critical. Its ETA is 11:57 against an 11:50 promise—7 minutes late. Assigned vehicle: V-KLG2-1; hub: H-KLG2.\n\nDelivery list\n\nShowing 1 of 1 matching deliveries.\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\nTool details\nExecution progress",
+        "errors": [],
+        "clearChatButton": false
+      },
+      "screenshot": "screenshots/27-independent-copy-reloads-after-parent-deletion.png",
+      "at": "2026-12-04T03:15:24.002Z"
+    },
+    {
+      "id": "28-final-active-delete-cleans-shared-history",
+      "pass": true,
+      "observed": {
+        "blankThreadId": "20ba814f-4044-49d2-8e33-20aad15b630f",
+        "revision": 0,
+        "persisted": false,
+        "messageCount": 0,
+        "errors": [],
+        "clearChatButton": false,
+        "deletedStatus": 404,
+        "entries": 0
+      },
+      "screenshot": "screenshots/28-final-active-delete-cleans-shared-history.png",
+      "at": "2026-12-04T03:15:26.650Z"
+    }
+  ],
+  "createdThreads": [
+    "09667095-0e03-46c8-8ada-c3d55a2b4127",
+    "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+    "d978d525-d1dc-4f05-ae8e-59d8dcf4138a"
+  ]
+}

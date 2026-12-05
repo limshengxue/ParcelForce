@@ -1,0 +1,23 @@
+{
+  "pdf": "tests/artifacts/agent-live-acceptance-report.pdf",
+  "bytes": 4128049,
+  "pages": 68,
+  "embeddedImageResources": 55,
+  "screenshotReferences": 57,
+  "observedChecks": 40,
+  "liveChatRequests": 23,
+  "sha256": "a3c63d6e7684a109524c96fa6eebe574e9f224c865c9421442a47ab8cde0a218",
+  "verifiedAt": "2026-12-03T14:18:07.903Z",
+  "finalBaselineVerification": {
+    "verifiedAt": "2026-12-03T14:15:52.177Z",
+    "checks": {
+      "deliveriesRestored": true,
+      "hubsRestored": true,
+      "routePlanRestored": true,
+      "originalIncidentOnly": true,
+      "policiesRestored": true
+    },
+    "method": "Read-only transaction against the configured project database",
+    "lateHttpProbe": "The post-report HTTP verification request exceeded 15 seconds; the full baseline was independently verified by SQL instead."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "flood",
+  "type": "flood",
+  "templateId": "FLD-1",
+  "label": "Flash flood in Klang, hub access road under water",
+  "hubId": "H-KLG2",
+  "capacityFactor": 0.5,
+  "zone": {
+    "kind": "flood",
+    "lat": 3.0449,
+    "lng": 101.4455,
+    "radiusKm": 15,
+    "factor": 3.5
+  }
+}

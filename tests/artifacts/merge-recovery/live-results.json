@@ -1,0 +1,70 @@
+{
+  "expected": {
+    "totalHubs": 10,
+    "totalVehicles": 15,
+    "scheduledDeliveries": 1
+  },
+  "deliveryId": "DLV-48201",
+  "cases": [
+    {
+      "question": "How many hubs/centres and vehicles are in the fleet, and how many deliveries are scheduled or held out of current dispatch?",
+      "answer": "The fleet has 10 hubs/centres and 15 vehicles. There is 1 scheduled delivery. A separate count of deliveries held out of current dispatch is not reported.",
+      "meta": "AI tower",
+      "raw": "{\n  \"scope\": \"shared\",\n  \"totalHubs\": 10,\n  \"totalVehicles\": 15,\n  \"deliveries\": 60,\n  \"scheduledDeliveries\": 1,\n  \"ok\": 59,\n  \"delayed\": 0,\n  \"critical\": 0,\n  \"vehiclesDown\": [],\n  \"incidents\": [],\n  \"busiestHubs\": [\n    {\n      \"id\": \"H-KLG\",\n      \"name\": \"SPX Shah Alam Mega Hub\",\n      \"loadPct\": 80,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-JHB\",\n      \"name\": \"SPX Johor Bahru Hub\",\n      \"loadPct\": 60,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-KTN\",\n      \"name\": \"SPX Kuantan Hub\",\n      \"loadPct\": 55,\n      \"down\": false\n    },\n    {\n      \"id\": \"C-KTE\",\n      \"name\": \"Kuala Terengganu Center\",\n      \"loadPct\": 50,\n      \"down\": false\n    }\n  ],\n  \"activePolicies\": [],\n  \"oneOffConstraints\": [],\n  \"activeConstraints\": [],\n  \"systemJ\": 460\n}",
+      "threadId": "dc61e483-391e-40b3-bf7e-38109573555e",
+      "screenshot": "C:/Users/Sheng Xue/Documents/UltimateParcelLastSeen/tests/artifacts/merge-recovery/merged-fleet-summary.png",
+      "pass": false,
+      "id": "combined-fleet-summary",
+      "attempt": 1,
+      "issue": "Correct verified counts, but narration treated scheduledDeliveries as future-only instead of the combined scheduled/held count. Field semantics added to the narrator contract."
+    },
+    {
+      "id": "combined-fleet-summary",
+      "attempt": 2,
+      "question": "How many hubs/centres and vehicles are in the fleet, and how many deliveries are scheduled or held out of current dispatch?",
+      "answer": "The fleet has 10 hubs/centres and 15 vehicles. There is 1 delivery scheduled or held out of current dispatch.",
+      "meta": "AI tower",
+      "raw": "{\n  \"scope\": \"shared\",\n  \"totalHubs\": 10,\n  \"totalVehicles\": 15,\n  \"deliveries\": 60,\n  \"scheduledDeliveries\": 1,\n  \"ok\": 59,\n  \"delayed\": 0,\n  \"critical\": 0,\n  \"vehiclesDown\": [],\n  \"incidents\": [],\n  \"busiestHubs\": [\n    {\n      \"id\": \"H-KLG\",\n      \"name\": \"SPX Shah Alam Mega Hub\",\n      \"loadPct\": 80,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-JHB\",\n      \"name\": \"SPX Johor Bahru Hub\",\n      \"loadPct\": 60,\n      \"down\": false\n    },\n    {\n      \"id\": \"H-KTN\",\n      \"name\": \"SPX Kuantan Hub\",\n      \"loadPct\": 55,\n      \"down\": false\n    },\n    {\n      \"id\": \"C-KTE\",\n      \"name\": \"Kuala Terengganu Center\",\n      \"loadPct\": 50,\n      \"down\": false\n    }\n  ],\n  \"activePolicies\": [],\n  \"oneOffConstraints\": [],\n  \"activeConstraints\": [],\n  \"systemJ\": 460\n}",
+      "screenshot": "C:/Users/Sheng Xue/Documents/UltimateParcelLastSeen/tests/artifacts/merge-recovery/merged-fleet-summary-retry.png",
+      "verifiedCounts": true,
+      "pass": true
+    },
+    {
+      "id": "scheduled-parcel-tag",
+      "attempt": 1,
+      "request": "Selected current parcel @DLV-48201",
+      "answer": "DLV-48201 (SPXMY7100037): The read-only snapshot shows 1 unit, priority 1, at hub H-KLG and assigned to vehicle V-KLG-1. It is scheduled for 2026-12-05 and excluded from dispatch on the simulation date, 2026-12-04. Service time is 5 minutes.",
+      "meta": "AI tower",
+      "raw": "{\n  \"scope\": \"selected\",\n  \"entities\": [\n    {\n      \"ref\": {\n        \"kind\": \"delivery\",\n        \"id\": \"DLV-48201\",\n        \"label\": \"SPXMY7100037\"\n      },\n      \"record\": {\n        \"id\": \"DLV-48201\",\n        \"label\": \"SPXMY7100037\",\n        \"priority\": 1,\n        \"units\": 1,\n        \"vehicleId\": \"V-KLG-1\",\n        \"origVehicleId\": \"V-KLG-1\",\n        \"hubId\": \"H-KLG\",\n        \"origHubId\": \"H-KLG\",\n        \"atHub\": true,\n        \"windowStart\": 540,\n        \"promiseEnd\": 683,\n        \"serviceMin\": 5,\n        \"simulationDate\": \"2026-12-04\",\n        \"scheduledDate\": \"2026-12-05\",\n        \"excludedFromToday\": true,\n        \"custodyType\": \"hub\",\n        \"custodyId\": \"H-KLG\",\n        \"returnToHubId\": null\n      },\n      \"relatedDeliveryIds\": [\n        \"DLV-48201\"\n      ],\n      \"relatedDeliveryCount\": 1\n    }\n  ]\n}",
+      "screenshot": "C:/Users/Sheng Xue/Documents/UltimateParcelLastSeen/tests/artifacts/merge-recovery/scheduled-parcel-tag.png",
+      "pass": true
+    }
+  ],
+  "recoveryParcel": {
+    "id": "DLV-48201",
+    "date": "2026-12-05",
+    "excluded": true,
+    "custody": {
+      "holderType": "hub",
+      "holderId": "H-KLG"
+    }
+  },
+  "checks": {
+    "typecheck": "passed",
+    "focusedTypeScriptAndRecovery": 63,
+    "mentionIntegration": 13,
+    "fleetChatIntegration": 1,
+    "pythonAgents": 52
+  },
+  "cleanup": {
+    "ownedThreadId": "dc61e483-391e-40b3-bf7e-38109573555e",
+    "deletedThroughConfirmationUI": true,
+    "historyReadStatus": 404
+  },
+  "finalCases": {
+    "passed": 2,
+    "failed": 0,
+    "initialNarrationFailureRetained": true
+  },
+  "verifiedAt": "2026-12-04T09:19:33.603Z"
+}

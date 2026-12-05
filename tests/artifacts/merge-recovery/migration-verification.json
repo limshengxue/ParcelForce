@@ -1,0 +1,26 @@
+{
+  "appliedAt": "2026-12-04T09:11:58.780Z",
+  "migration": "20261204090354_ai_tower_recovery_mentions.sql",
+  "sha256": "240ee03a839afe81fba6ce9c28403a549fc9a0b55078e667491213e676f9d8e0",
+  "projectIdentityVerified": true,
+  "permissions": {
+    "security_definer": false,
+    "volatility": "s",
+    "anon_execute": false,
+    "authenticated_execute": false,
+    "service_execute": true
+  },
+  "has_recovery": true,
+  "revision_matches": true,
+  "operationalStateUnchanged": true,
+  "before": {
+    "fleet": "2f520c6b0edb561ca2c3cfbdf342e52b",
+    "policies": "d751713988987e9331980363e24189ce",
+    "recovery": "47e415e069bb7d92be0563c2a2bc4e38"
+  },
+  "after": {
+    "fleet": "2f520c6b0edb561ca2c3cfbdf342e52b",
+    "policies": "d751713988987e9331980363e24189ce",
+    "recovery": "47e415e069bb7d92be0563c2a2bc4e38"
+  }
+}

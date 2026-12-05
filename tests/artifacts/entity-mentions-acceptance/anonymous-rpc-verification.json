@@ -1,0 +1,17 @@
+[
+  {
+    "rpc": "mention_search",
+    "status": 401,
+    "denied": true
+  },
+  {
+    "rpc": "mention_context_snapshot",
+    "status": 401,
+    "denied": true
+  },
+  {
+    "rpc": "chat_history_replay",
+    "status": 401,
+    "denied": true
+  }
+]

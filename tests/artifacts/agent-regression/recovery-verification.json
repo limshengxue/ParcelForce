@@ -1,0 +1,24 @@
+{
+  "solutionId": "af1eafff-0210-48b3-9fc2-d094170bef37",
+  "planSolutionId": "af1eafff-0210-48b3-9fc2-d094170bef37",
+  "changedDeliveries": [
+    {
+      "id": "DLV-48221",
+      "vehicle": "V-PNG-2",
+      "hub": "H-PNG"
+    },
+    {
+      "id": "DLV-48222",
+      "vehicle": "V-PNG-2",
+      "hub": "H-PNG"
+    },
+    {
+      "id": "DLV-48224",
+      "vehicle": "V-PNG-2",
+      "hub": "H-PNG"
+    }
+  ],
+  "healthyOriginalPriority3Unchanged": true,
+  "noChangedAssignmentToExcludedVehicle": true,
+  "oneOwnedPlan": true
+}

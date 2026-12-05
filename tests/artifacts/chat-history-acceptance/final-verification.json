@@ -1,0 +1,34 @@
+{
+  "verifiedAt": "2026-12-04T03:17:54.584Z",
+  "pass": true,
+  "operationalFingerprintMatches": {
+    "hubs": true,
+    "policies": true,
+    "vehicles": true,
+    "deliveries": true,
+    "latestPlan": true,
+    "openIssues": true,
+    "activeIncidents": true
+  },
+  "fingerprint": {
+    "hubs": "7c21d37826f3baf0012f6a0a5afef404",
+    "policies": "d751713988987e9331980363e24189ce",
+    "vehicles": "1c0c3883d2861832a9b9a94e4ff81e0f",
+    "deliveries": "89a9c3c82962041e592154456efb0dab",
+    "latestPlan": "977538ce2d9d804fee5a74ceed9eae7e",
+    "openIssues": "cff7e2e923424ac5348f257325655fee",
+    "activeIncidents": "7d563190f0383b22d4cb96884cf1341a"
+  },
+  "ownedThreadIds": [
+    "09667095-0e03-46c8-8ada-c3d55a2b4127",
+    "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+    "d978d525-d1dc-4f05-ae8e-59d8dcf4138a"
+  ],
+  "remainingOwnedRows": {
+    "threads": 0,
+    "messages": 0,
+    "runs": 0,
+    "heading_jobs": 0
+  },
+  "cleanup": "Only acceptance-owned conversations were permanently deleted through the real UI. Minimal revocation IDs and independent operational/audit records are intentionally retained."
+}

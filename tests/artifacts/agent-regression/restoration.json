@@ -1,0 +1,25 @@
+{
+  "finishedAt": "2026-12-03T15:51:49.199Z",
+  "restoredDeliveryIds": [
+    "DLV-48215",
+    "DLV-48221",
+    "DLV-48222",
+    "DLV-48224"
+  ],
+  "restoredHubIds": [],
+  "restoredOriginalIncidentIds": [
+    "315cac5a-a8be-4d86-9839-9af2c528bdf0"
+  ],
+  "restoredOriginalIssueIds": [
+    "5e50e628-6711-4a39-b54d-52febb80c767"
+  ],
+  "removedOwnedPlanIds": [
+    "049dafb2-2ab9-453d-976a-09fc17e72c88",
+    "62ebf9a2-c49f-41db-ad58-f4de15d5a168"
+  ],
+  "retainedRecoveryAuditIds": [
+    "af1eafff-0210-48b3-9fc2-d094170bef37",
+    "1d04b59e-5f79-43f8-a4d5-fac296d5354c"
+  ],
+  "concurrencyGuardPassed": true
+}

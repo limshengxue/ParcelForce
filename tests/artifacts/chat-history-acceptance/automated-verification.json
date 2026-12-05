@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "typescript": {
+    "command": "npm run check",
+    "result": "passed after the final production UI edit"
+  },
+  "node": {
+    "uniqueTestsPassing": 87,
+    "initialCombinedRun": {
+      "command": "npm run test:tower",
+      "passed": 85,
+      "failed": 2
+    },
+    "finalScopedRuns": [
+      {
+        "command": "node --import tsx --test --test-concurrency=1 tests/chat.integration.test.ts tests/history.integration.test.ts",
+        "passed": 33,
+        "failed": 0
+      },
+      {
+        "command": "node --import tsx --test tests/chat-client.test.ts tests/history-client.test.ts",
+        "passed": 21,
+        "failed": 0,
+        "note": "Repeated after the auto-follow behavior fix. The subsequent equivalent key-comparison refactor is covered by the final typecheck."
+      }
+    ],
+    "otherUnchangedCasesPassing": 33,
+    "note": "The two combined-run failures were fixed and their complete integration files re-run. Counts are unique tests across the scoped runs, not a claim that the initial combined run passed."
+  },
+  "python": {
+    "command": "services/optimizer/.venv/Scripts/python.exe -B -m pytest -q services/optimizer/tests/test_agents.py services/optimizer/tests/test_headings.py",
+    "passed": 60,
+    "failed": 0,
+    "warnings": "Three pre-existing SWIG deprecation warnings."
+  },
+  "totalUniqueAutomatedTestsPassing": 147,
+  "hostedSecurity": {
+    "managementAdvisorAvailable": false,
+    "limitation": "Supabase CLI security advisors require a Management API token, which is not configured.",
+    "verifiedInstead": "Targeted hosted catalog checks: five private RLS tables and twenty invoker RPCs restricted to service_role. Isolated integration tests also exercise nonprivileged access denial.",
+    "evidence": "migration-verification.json"
+  }
+}

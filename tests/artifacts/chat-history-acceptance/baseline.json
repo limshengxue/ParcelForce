@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-04T02:42:25.077Z",
+  "projectIdentityVerified": true,
+  "fingerprint": {
+    "hubs": "7c21d37826f3baf0012f6a0a5afef404",
+    "policies": "d751713988987e9331980363e24189ce",
+    "vehicles": "1c0c3883d2861832a9b9a94e4ff81e0f",
+    "deliveries": "89a9c3c82962041e592154456efb0dab",
+    "latestPlan": "977538ce2d9d804fee5a74ceed9eae7e",
+    "openIssues": "cff7e2e923424ac5348f257325655fee",
+    "activeIncidents": "7d563190f0383b22d4cb96884cf1341a"
+  },
+  "history_table": null,
+  "migration_table": null
+}

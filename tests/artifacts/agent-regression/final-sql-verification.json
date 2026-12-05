@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-03T16:11:29.690Z",
+  "method": "Authoritative read-only transaction after the final exact-context replay",
+  "checks": {
+    "deliveriesRestored": true,
+    "hubsRestored": true,
+    "routePlanRestored": true,
+    "policiesRestored": true,
+    "originalIncidentRecordsRestored": true,
+    "originalIssueRecordsRestored": true,
+    "noActiveOwnedIncidents": true,
+    "recoveryAuditsRetained": true,
+    "noOwnedPlanSnapshots": true
+  },
+  "retainedRecoveryAudits": 2
+}

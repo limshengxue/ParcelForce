@@ -1,0 +1,22 @@
+{
+  "scope": "mention-qa-d5c5123c",
+  "hub": "H-MEN-d5c5123c",
+  "removableHub": "H-MEN-DELETE-d5c5123c",
+  "vehicles": [
+    "V-MEN-d5c5123c-1",
+    "V-MEN-d5c5123c-2"
+  ],
+  "delivery": "DLV-MEN-d5c5123c",
+  "driver": "Mention QA 同名司机",
+  "newDriver": "Mention QA replacement 司机",
+  "label": "Mention QA 100%_ parcel d5c5123c",
+  "hubName": "Mention QA 100%_ hub 司机 d5c5123c",
+  "incidents": {
+    "manual": "0a7e75dd-d459-46c2-8490-45f66b7ad03b",
+    "tomtom": "cbdc7512-04a5-4dec-b113-3c6f3ae953b8",
+    "resolved": "de678477-2a51-40e9-aaca-c17dff2a847a",
+    "down": "0c9f3f9e-3830-4664-9da6-e2b6f02df73a"
+  },
+  "baseline": "558edfda1a724f6f8a1cb7dd2e6c8777",
+  "sourceNote": "Existing live TomTom traffic was tested first. Additional QA-only TomTom-shaped data is explicitly seeded and is not represented as a live scan."
+}

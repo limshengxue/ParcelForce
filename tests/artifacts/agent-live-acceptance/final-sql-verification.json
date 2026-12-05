@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-03T14:15:52.177Z",
+  "checks": {
+    "deliveriesRestored": true,
+    "hubsRestored": true,
+    "routePlanRestored": true,
+    "originalIncidentOnly": true,
+    "policiesRestored": true
+  },
+  "method": "Read-only transaction against the configured project database",
+  "lateHttpProbe": "The post-report HTTP verification request exceeded 15 seconds; the full baseline was independently verified by SQL instead."
+}

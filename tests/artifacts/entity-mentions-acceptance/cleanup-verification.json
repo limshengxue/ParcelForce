@@ -1,0 +1,13 @@
+{
+  "cleanedAt": "2026-12-04T08:05:25.784Z",
+  "scope": "mention-qa-d5c5123c",
+  "onlyOwnedIdsDeleted": true,
+  "ownedRowsRemaining": 0,
+  "unrelatedStatePreserved": true,
+  "nonownedBefore": "ed4bd87c060717e979e70f13a9ce4c1a1d87af7f1a57b363d261327b67cc6b77",
+  "nonownedAfter": "ed4bd87c060717e979e70f13a9ce4c1a1d87af7f1a57b363d261327b67cc6b77",
+  "initialFullBaseline": "558edfda1a724f6f8a1cb7dd2e6c8777",
+  "currentFullHash": "0671ca0cbc86031934265edd50414569",
+  "sharedChangesSinceInitialBaseline": true,
+  "unrelatedChangesNotRestored": true
+}

@@ -1,0 +1,52 @@
+{
+  "priority3AtRisk": [
+    {
+      "id": "DLV-48215",
+      "eta": 717.4524046598243,
+      "late": 7.45240465982431
+    }
+  ],
+  "systemJ": 525,
+  "hubs": [
+    {
+      "id": "C-KTE",
+      "loadPct": 50
+    },
+    {
+      "id": "H-BKI",
+      "loadPct": 30
+    },
+    {
+      "id": "H-IPH",
+      "loadPct": 40
+    },
+    {
+      "id": "H-JHB",
+      "loadPct": 60
+    },
+    {
+      "id": "H-KCH",
+      "loadPct": 30
+    },
+    {
+      "id": "H-KLG",
+      "loadPct": 80
+    },
+    {
+      "id": "H-KLG2",
+      "loadPct": 45
+    },
+    {
+      "id": "H-KTN",
+      "loadPct": 55
+    },
+    {
+      "id": "H-PNG",
+      "loadPct": 50
+    },
+    {
+      "id": "H-SBN",
+      "loadPct": 40
+    }
+  ]
+}

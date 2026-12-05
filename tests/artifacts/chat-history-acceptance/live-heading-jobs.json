@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-04T03:11:59.718Z",
+  "pass": true,
+  "counts": {
+    "09667095-0e03-46c8-8ada-c3d55a2b4127": 2,
+    "2cbf639f-eff3-4298-b5f5-14c63f981be1": 1,
+    "d978d525-d1dc-4f05-ae8e-59d8dcf4138a": 1
+  },
+  "groups": [
+    {
+      "thread_id": "09667095-0e03-46c8-8ada-c3d55a2b4127",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "thread_id": "2cbf639f-eff3-4298-b5f5-14c63f981be1",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "thread_id": "d978d525-d1dc-4f05-ae8e-59d8dcf4138a",
+      "status": "complete",
+      "count": 1
+    }
+  ]
+}

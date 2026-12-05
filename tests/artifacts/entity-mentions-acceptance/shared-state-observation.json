@@ -1,0 +1,6 @@
+{
+  "observedAt": "2026-12-04T06:58:50.911Z",
+  "observation": "All active incidents, including pre-existing incidents and the three new QA incidents, had changed to resolved outside this test’s scoped insert operations. No local incident triggers or pg_cron extension exist. Source not identified. Other project agent confirmed no mutations and agreed to hold.",
+  "onlyOwnedIncidentIdsReactivated": 3,
+  "unrelatedStatePreserved": true
+}

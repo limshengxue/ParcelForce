@@ -1,0 +1,2583 @@
+{
+  "startedAt": "2026-12-04T05:53:48.230Z",
+  "method": "Actual localhost app, hosted Supabase and configured native model. No mocked site or model responses in live acceptance.",
+  "cases": [
+    {
+      "id": "01-literal-email-keeps-picker-closed",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 0,
+        "persisted": false,
+        "draft": "qa@example.com",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/01-literal-email-keeps-picker-closed.png",
+      "at": "2026-12-04T05:53:48.491Z"
+    },
+    {
+      "id": "02-live-all-category-picker",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/02-live-all-category-picker.png",
+      "at": "2026-12-04T05:54:45.215Z"
+    },
+    {
+      "id": "03-case-insensitive-keyboard-pick-does-not-send",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1
+      },
+      "screenshot": "screenshots/03-case-insensitive-keyboard-pick-does-not-send.png",
+      "at": "2026-12-04T05:54:48.161Z"
+    },
+    {
+      "id": "04-edit-around-atomic-tag",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Why is @delivery:DLV-48215 (SPXMY7100555) at risk?",
+        "draftParts": [
+          {
+            "type": "text",
+            "text": "Why is "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " at risk?"
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1
+      },
+      "screenshot": "screenshots/04-edit-around-atomic-tag.png",
+      "at": "2026-12-04T05:54:49.493Z"
+    },
+    {
+      "id": "05-undo-redo-keeps-reference",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Why is @delivery:DLV-48215 (SPXMY7100555) at risk?",
+        "draftParts": [
+          {
+            "type": "text",
+            "text": "Why is "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " at risk?"
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1
+      },
+      "screenshot": "screenshots/05-undo-redo-keeps-reference.png",
+      "at": "2026-12-04T05:56:21.396Z"
+    },
+    {
+      "id": "06-reload-keeps-unsent-chip",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Why is @delivery:DLV-48215 (SPXMY7100555) at risk?",
+        "draftParts": [
+          {
+            "type": "text",
+            "text": "Why is "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " at risk?"
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1
+      },
+      "screenshot": "screenshots/06-reload-keeps-unsent-chip.png",
+      "at": "2026-12-04T05:56:25.431Z"
+    },
+    {
+      "id": "07-real-tagged-delivery-question",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nDLV-48215 is critical because active TomTom-reported stationary traffic adds 27.28 minutes to its modeled arrival. Its ETA is 11:57 against an 11:50 promise—7 minutes late. The delivery is still at hub H-KLG2 and assigned to vehicle V-KLG2-1. The delay attribution comes from the current route model.\n\nDelivery explanation\n\nStationary traffic adds a combined 27.28 min to its modeled arrival; it is about 7 min late\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\n\nAt hub · 1 units\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/07-real-tagged-delivery-question.png",
+      "at": "2026-12-04T05:56:47.535Z"
+    },
+    {
+      "id": "08-real-follow-up-keeps-target-context",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 4,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 4,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe active TomTom incident “Stationary traffic” (315cac5a-a8be-4d86-9839-9af2c528bdf0) causes the modeled delay for DLV-48215. The current route model attributes 27.28 minutes of added travel time to it. The delivery’s ETA is 11:57 against an 11:50 promise, making it 7 minutes late.\n\nDelivery explanation\n\nStationary traffic adds a combined 27.28 min to its modeled arrival; it is about 7 min late\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\n\nAt hub · 1 units\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/08-real-follow-up-keeps-target-context.png",
+      "at": "2026-12-04T05:57:46.138Z"
+    },
+    {
+      "id": "09-shared-history-restores-readable-tag",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "71baf24a-980d-4181-a335-27a7ed46e7b5",
+        "revision": 4,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 4,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\nHistorical · read-only\n\nThe active TomTom incident “Stationary traffic” (315cac5a-a8be-4d86-9839-9af2c528bdf0) causes the modeled delay for DLV-48215. The current route model attributes 27.28 minutes of added travel time to it. The delivery’s ETA is 11:57 against an 11:50 promise, making it 7 minutes late.\n\nDelivery explanation\n\nStationary traffic adds a combined 27.28 min to its modeled arrival; it is about 7 min late\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nDLV-48215\t3\tcritical\tV-KLG2-1\nH-KLG2\t11:57\n11:50\t7 min\n\nAt hub · 1 units\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "savedTag": "Delivery / parcel\nSPXMY7100555\nDLV-48215"
+      },
+      "screenshot": "screenshots/09-shared-history-restores-readable-tag.png",
+      "at": "2026-12-04T05:57:56.229Z"
+    },
+    {
+      "id": "10-new-chat-clears-tags-not-history",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "8028a84c-a59b-4f25-9bb1-a4027ffee008",
+        "revision": 0,
+        "persisted": false,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/10-new-chat-clears-tags-not-history.png",
+      "at": "2026-12-04T05:57:57.321Z"
+    },
+    {
+      "id": "11-mixed-tag-insertion-interrupted",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "8028a84c-a59b-4f25-9bb1-a4027ffee008",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@incident:315cac5a-a8be-4d86-9839-9af2c528bdf0 (Stationary traffic) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "incident",
+              "id": "315cac5a-a8be-4d86-9839-9af2c528bdf0",
+              "label": "Stationary traffic"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 2
+      },
+      "screenshot": "screenshots/11-mixed-tag-insertion-interrupted.png",
+      "at": "2026-12-04T06:00:16.247Z"
+    },
+    {
+      "id": "11-mixed-tag-insertion-interrupted",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "8028a84c-a59b-4f25-9bb1-a4027ffee008",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@incident:315cac5a-a8be-4d86-9839-9af2c528bdf0 (Stationary traffic) @delivery:DLV-48215 (SPXMY7100555) @driver:V-KLG2-1 (Henry Koh) @hub:H-KLG2 (SPX Klang Hub) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "incident",
+              "id": "315cac5a-a8be-4d86-9839-9af2c528bdf0",
+              "label": "Stationary traffic"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "driver",
+              "id": "V-KLG2-1",
+              "label": "Henry Koh",
+              "assignment": "Henry Koh"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "hub",
+              "id": "H-KLG2",
+              "label": "SPX Klang Hub"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 4
+      },
+      "screenshot": "screenshots/11-mixed-tag-insertion-interrupted-retry-2.png",
+      "at": "2026-12-04T06:04:25.225Z"
+    },
+    {
+      "id": "12-real-four-category-read-only-overview",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "8028a84c-a59b-4f25-9bb1-a4027ffee008",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nRead-only snapshot of the selected entities:\n- Incident 315cac5a-a8be-4d86-9839-9af2c528bdf0 (Stationary traffic): active TomTom traffic report with 1 related delivery, DLV-48215.\n- Delivery DLV-48215 (SPXMY7100555): at hub H-KLG2, assigned to vehicle V-KLG2-1; priority 3, 1 unit.\n- Vehicle assignment V-KLG2-1 (Henry Koh): plate NRG-3324, based at H-KLG2, capacity 8, not broken; 4 related deliveries.\n- Hub H-KLG2 (SPX Klang Hub): not down; capacity 20, recorded load 0.45; 8 related deliveries.\n\nSelected entities · verified at request time\nIncident · Stationary traffic\n\nID: 315cac5a-a8be-4d86-9839-9af2c528bdf0\n\nid\n315cac5a-a8be-4d86-9839-9af2c528bdf0\nfleet Incident Id\ntomtom:TTI-dd77d662-5283-4d1a-95de-6471ff41739f-TTL90264825708065000\ntype\ntraffic\nlabel\nStationary traffic\nsource\ntomtom\nlifecycle\nactive\n\nRelated deliveries: 1 · DLV-48215\n\nDelivery / parcel · SPXMY7100555\n\nID: DLV-48215\n\nid\nDLV-48215\nlabel\nSPXMY7100555\npriority\n3\nunits\n1\nvehicle Id\nV-KLG2-1\norig Vehicle Id\nV-KLG2-1\nhub Id\nH-KLG2\norig Hub Id\nH-KLG2\nat Hub\nYes\nwindow Start\n540\npromise End\n710\nservice Min\n5\n\nRelated deliveries: 1 · DLV-48215\n\nDriver · Henry Koh\n\nID: V-KLG2-1 · Driver–vehicle assignment: Henry Koh\n\nid\nV-KLG2-1\ndriver\nHenry Koh\nplate\nNRG-3324\nhub Id\nH-KLG2\ncapacity\n8\nspeed Factor\n1\nbroken\nNo\n\nRelated deliveries: 4 · DLV-48213, DLV-48214, DLV-48215, DLV-48216\n\nHub / centre · SPX Klang Hub\n\nID: H-KLG2\n\nid\nH-KLG2\nname\nSPX Klang Hub\ntype\nhub\ncapacity\n20\nload\n0.45\ndown\nNo\n\nRelated deliveries: 8 · DLV-48213, DLV-48214, DLV-48215, DLV-48216, DLV-48217, DLV-48218, DLV-48219, DLV-48220\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "selectedIds": [
+          "315cac5a-a8be-4d86-9839-9af2c528bdf0",
+          "DLV-48215",
+          "V-KLG2-1",
+          "H-KLG2"
+        ],
+        "actionCount": 0
+      },
+      "screenshot": "screenshots/12-real-four-category-read-only-overview.png",
+      "at": "2026-12-04T06:04:35.835Z"
+    },
+    {
+      "id": "13-native-copy-paste-keeps-linked-identity",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 2
+      },
+      "screenshot": "screenshots/13-native-copy-paste-keeps-linked-identity.png",
+      "at": "2026-12-04T06:06:35.799Z"
+    },
+    {
+      "id": "13b-repeated-native-copy-paste",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555)  @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": "  "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 8
+      },
+      "screenshot": "screenshots/13b-repeated-native-copy-paste.png",
+      "at": "2026-12-04T06:08:35.126Z"
+    },
+    {
+      "id": "13b-repeated-native-copy-paste",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 8,
+        "automationNote": "Use native focus and wait for actual native selection collapse before pasting; a broad centre click can hit a nested remove button."
+      },
+      "screenshot": "screenshots/13b-repeated-native-copy-paste-retry-2.png",
+      "at": "2026-12-04T06:13:46.645Z"
+    },
+    {
+      "id": "14-ten-repeated-tags-allowed",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 10
+      },
+      "screenshot": "screenshots/14-ten-repeated-tags-allowed.png",
+      "at": "2026-12-04T06:13:58.615Z"
+    },
+    {
+      "id": "15-eleventh-tag-blocked-with-draft-kept",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @DLV-48215",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " @DLV-48215"
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Use at most 10 tags per message. Remove a tag before adding another."
+        ],
+        "pickerOpen": true,
+        "tagCount": 10
+      },
+      "screenshot": "screenshots/15-eleventh-tag-blocked-with-draft-kept.png",
+      "at": "2026-12-04T06:14:02.219Z"
+    },
+    {
+      "id": "16-remove-undo-redo-is-atomic",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @DLV-48215",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " @DLV-48215"
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Use at most 10 tags per message. Remove a tag before adding another."
+        ],
+        "pickerOpen": false,
+        "tagCount": 10,
+        "failure": "Undo did not change the accepted draft after inserting search results."
+      },
+      "screenshot": "screenshots/16-remove-undo-redo-is-atomic.png",
+      "at": "2026-12-04T06:16:44.523Z"
+    },
+    {
+      "id": "16-remove-undo-redo-is-atomic",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1,
+        "fixedCause": "Canonical node reference order prevents false external reset and preserves insertion/deletion history."
+      },
+      "screenshot": "screenshots/16-remove-undo-redo-is-atomic-retry-2.png",
+      "at": "2026-12-04T06:21:25.563Z"
+    },
+    {
+      "id": "17-no-results-enter-never-sends",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@no-such-entity-zzz-2026",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/17-no-results-enter-never-sends.png",
+      "at": "2026-12-04T06:26:02.467Z"
+    },
+    {
+      "id": "18-escape-closes-with-draft-kept",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@no-such-entity-zzz-2026",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/18-escape-closes-with-draft-kept.png",
+      "at": "2026-12-04T06:26:04.135Z"
+    },
+    {
+      "id": "01-literal-email-keeps-picker-closed",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "qa@example.com",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/01-literal-email-keeps-picker-closed-retry-2.png",
+      "at": "2026-12-04T06:26:08.172Z"
+    },
+    {
+      "id": "19-literal-url-keeps-picker-closed",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "https://example.com/@traffic",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/19-literal-url-keeps-picker-closed.png",
+      "at": "2026-12-04T06:26:15.935Z"
+    },
+    {
+      "id": "20-shift-enter-keeps-unsent-newline",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Read-only question\nsecond line",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/20-shift-enter-keeps-unsent-newline.png",
+      "at": "2026-12-04T06:26:25.358Z"
+    },
+    {
+      "id": "13b-repeated-native-copy-paste",
+      "attempt": 3,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 8
+      },
+      "screenshot": "screenshots/13b-repeated-native-copy-paste-retry-3.png",
+      "at": "2026-12-04T06:29:08.543Z"
+    },
+    {
+      "id": "14-ten-repeated-tags-allowed",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 10
+      },
+      "screenshot": "screenshots/14-ten-repeated-tags-allowed-retry-2.png",
+      "at": "2026-12-04T06:29:17.270Z"
+    },
+    {
+      "id": "15-eleventh-tag-blocked-with-draft-kept",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @delivery:DLV-48215 (SPXMY7100555) @DLV-48215",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-48215",
+              "label": "SPXMY7100555"
+            }
+          },
+          {
+            "type": "text",
+            "text": " @DLV-48215"
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Use at most 10 tags per message. Remove a tag before adding another."
+        ],
+        "pickerOpen": true,
+        "tagCount": 10
+      },
+      "screenshot": "screenshots/15-eleventh-tag-blocked-with-draft-kept-retry-2.png",
+      "at": "2026-12-04T06:29:20.094Z"
+    },
+    {
+      "id": "21-native-ime-enter-never-sends",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "测试司机",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/21-native-ime-enter-never-sends.png",
+      "at": "2026-12-04T06:33:23.223Z"
+    },
+    {
+      "id": "22-external-paste-stays-literal-plain-text",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "External <b>copied</b> text.",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "richMarkupInserted": false
+      },
+      "screenshot": "screenshots/22-external-paste-stays-literal-plain-text.png",
+      "at": "2026-12-04T06:33:40.659Z"
+    },
+    {
+      "id": "23-only-active-manual-and-tomtom-records",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@d5c5123c",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "rows": [],
+        "seededTomTom": true
+      },
+      "screenshot": "screenshots/23-only-active-manual-and-tomtom-records.png",
+      "at": "2026-12-04T06:36:50.192Z"
+    },
+    {
+      "id": "40-four-thousand-user-characters-accepted",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "draftLength": 4000
+      },
+      "screenshot": "screenshots/40-four-thousand-user-characters-accepted.png",
+      "at": "2026-12-04T06:44:32.945Z"
+    },
+    {
+      "id": "40b-over-budget-edit-rejected-atomically",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "The message contains an invalid tag."
+        ],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "draftLength": 4000,
+        "editorLength": 4001
+      },
+      "screenshot": "screenshots/40b-over-budget-edit-rejected-atomically.png",
+      "at": "2026-12-04T06:49:51.448Z"
+    },
+    {
+      "id": "40b-over-budget-edit-rejected-atomically",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Your message must be at most 4000 characters. Your draft has been kept."
+        ],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "draftLength": 4000,
+        "editorLength": 4000
+      },
+      "screenshot": "screenshots/40b-over-budget-edit-rejected-atomically-retry-2.png",
+      "at": "2026-12-04T06:55:14.147Z"
+    },
+    {
+      "id": "41-mobile-dark-picker",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@H-KLG2",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "viewportWidth": 375,
+        "viewportHeight": 800,
+        "documentWidth": 375,
+        "clientWidth": 375,
+        "menu": {
+          "left": 30.729167938232422,
+          "top": 502.8472595214844,
+          "right": 296.09955978393555,
+          "bottom": 719.8032836914062
+        },
+        "theme": "dark"
+      },
+      "screenshot": "screenshots/41-mobile-dark-picker.png",
+      "at": "2026-12-04T06:57:58.923Z"
+    },
+    {
+      "id": "42-mobile-light-picker",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@H-KLG2",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "viewportWidth": 375,
+        "viewportHeight": 800,
+        "documentWidth": 375,
+        "clientWidth": 375,
+        "menu": {
+          "left": 30.729167938232422,
+          "top": 502.8472595214844,
+          "right": 296.09955978393555,
+          "bottom": 719.8032836914062
+        },
+        "theme": "light"
+      },
+      "screenshot": "screenshots/42-mobile-light-picker.png",
+      "at": "2026-12-04T06:59:00.346Z"
+    },
+    {
+      "id": "43-reduced-motion-picker",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@H-KLG2",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "prefersReducedMotion": true,
+        "menuAnimation": "none"
+      },
+      "screenshot": "screenshots/43-reduced-motion-picker.png",
+      "at": "2026-12-04T06:59:01.092Z"
+    },
+    {
+      "id": "23-only-active-manual-and-tomtom-records",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@d5c5123c",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "rows": [
+          "Incident Mention QA hub down d5c5123chub_down · manual · 0c9f3f9e-3830-4664-9da6-e2b6f02df73a",
+          "Incident Mention QA manual d5c5123cbreakdown · manual · 0a7e75dd-d459-46c2-8490-45f66b7ad03b",
+          "Incident Mention QA TomTom d5c5123ctraffic · tomtom · cbdc7512-04a5-4dec-b113-3c6f3ae953b8"
+        ],
+        "seededTomTom": true
+      },
+      "screenshot": "screenshots/23-only-active-manual-and-tomtom-records-retry-2.png",
+      "at": "2026-12-04T07:01:48.706Z"
+    },
+    {
+      "id": "24-bounded-live-pagination",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "firstCount": 20,
+        "nextCount": 20,
+        "overlap": 3,
+        "previousRestored": true
+      },
+      "screenshot": "screenshots/24-bounded-live-pagination.png",
+      "at": "2026-12-04T07:02:03.452Z"
+    },
+    {
+      "id": "24-bounded-live-pagination",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "980de93e-ad45-40cf-8151-d3b37e96139c",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "firstCount": 20,
+        "nextCount": 20,
+        "overlap": 0,
+        "previousRestored": true,
+        "automationNote": "Wait for the expected live page, not only an idle flag from the preceding page."
+      },
+      "screenshot": "screenshots/24-bounded-live-pagination-retry-2.png",
+      "at": "2026-12-04T07:05:18.655Z"
+    },
+    {
+      "id": "45-new-chat-cannot-undo-old-thread-tags",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 0,
+        "persisted": false,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0
+      },
+      "screenshot": "screenshots/45-new-chat-cannot-undo-old-thread-tags.png",
+      "at": "2026-12-04T07:11:45.230Z"
+    },
+    {
+      "id": "25-literal-punctuation-and-unicode-search",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@100%_",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "rows": [
+          "Hub / centre Mention QA 100%_ hub 司机 d5c5123cH-MEN-d5c5123c · Hub"
+        ]
+      },
+      "screenshot": "screenshots/25-literal-punctuation-and-unicode-search.png",
+      "at": "2026-12-04T07:11:48.722Z"
+    },
+    {
+      "id": "26-duplicate-driver-names-show-id-and-plate",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Compare these driver assignments: @Mention QA 同名司机",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": true,
+        "tagCount": 0,
+        "rows": [
+          "Driver Mention QA 同名司机V-MEN-d5c5123c-1 · MEN-d5c5123c-0",
+          "Driver Mention QA 同名司机V-MEN-d5c5123c-2 · MEN-d5c5123c-1"
+        ]
+      },
+      "screenshot": "screenshots/26-duplicate-driver-names-show-id-and-plate.png",
+      "at": "2026-12-04T07:11:58.855Z"
+    },
+    {
+      "id": "27-unicode-driver-keyboard-selection",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Compare these driver assignments: @driver:V-MEN-d5c5123c-1 (Mention QA 同名司机) ",
+        "draftParts": [
+          {
+            "type": "text",
+            "text": "Compare these driver assignments: "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "driver",
+              "id": "V-MEN-d5c5123c-1",
+              "label": "Mention QA 同名司机",
+              "assignment": "Mention QA 同名司机"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1
+      },
+      "screenshot": "screenshots/27-unicode-driver-keyboard-selection.png",
+      "at": "2026-12-04T07:12:01.464Z"
+    },
+    {
+      "id": "28-real-duplicate-name-driver-comparison",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe selected read-only snapshot shows two distinct vehicle assignments sharing the driver label “Mention QA 同名司机”:\n\n• V-MEN-d5c5123c-1: plate MEN-d5c5123c-0; marked broken; 1 related delivery, DLV-MEN-d5c5123c.\n• V-MEN-d5c5123c-2: plate MEN-d5c5123c-1; not marked broken; 0 related deliveries.\n\nBoth have hub H-MEN-d5c5123c, capacity 6, and speedFactor 1. These references identify vehicle assignments, not individual people.\n\nSelected entities · verified at request time\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-1 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-1\ndriver\nMention QA 同名司机\nplate\nMEN-d5c5123c-0\nhub Id\nH-MEN-d5c5123c\ncapacity\n6\nspeed Factor\n1\nbroken\nYes\n\nRelated deliveries: 1 · DLV-MEN-d5c5123c\n\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-2 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-2\ndriver\nMention QA 同名司机\nplate\nMEN-d5c5123c-1\nhub Id\nH-MEN-d5c5123c\ncapacity\n6\nspeed Factor\n1\nbroken\nNo\n\nRelated deliveries: 0\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "actionCount": 0,
+        "tools": [
+          "entity_summary"
+        ]
+      },
+      "screenshot": "screenshots/28-real-duplicate-name-driver-comparison.png",
+      "at": "2026-12-04T07:12:32.745Z"
+    },
+    {
+      "id": "29-status-change-uses-fresh-data-and-allows-down-hub",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "639a9c11-c9c9-4729-ad2a-b8abf0c1e53c",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nRead-only snapshot: Hub H-MEN-d5c5123c (Mention QA 100%_ hub 司机 d5c5123c) is marked down, with capacity 10 and load 0.75. It has 1 related delivery: DLV-MEN-d5c5123c.\n\nSelected entities · verified at request time\nHub / centre · Mention QA 100%_ hub 司机 d5c5123c\n\nID: H-MEN-d5c5123c\n\nid\nH-MEN-d5c5123c\nname\nMention QA 100%_ hub 司机 d5c5123c\ntype\nhub\ncapacity\n10\nload\n0.75\ndown\nYes\n\nRelated deliveries: 1 · DLV-MEN-d5c5123c\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "selectedId": "H-MEN-d5c5123c",
+        "verifiedRecord": {
+          "id": "H-MEN-d5c5123c",
+          "name": "Mention QA 100%_ hub 司机 d5c5123c",
+          "type": "hub",
+          "capacity": 10,
+          "load": 0.75,
+          "down": true
+        }
+      },
+      "screenshot": "screenshots/29-status-change-uses-fresh-data-and-allows-down-hub.png",
+      "at": "2026-12-04T07:18:20.568Z"
+    },
+    {
+      "id": "30-changed-driver-blocked",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "bd17ad84-ebfa-499f-84eb-ce2564f61ee3",
+        "revision": 0,
+        "persisted": false,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "running",
+        "answer": "",
+        "alerts": [
+          "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "Some tagged entities need attention. Remove or replace the marked tags."
+        ],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "chipReason": "The driver assigned to this vehicle changed. Remove this tag and select the current driver assignment.",
+        "sharedThreadCreated": false
+      },
+      "screenshot": "screenshots/30-changed-driver-blocked.png",
+      "at": "2026-12-04T07:18:31.771Z"
+    },
+    {
+      "id": "30-changed-driver-blocked",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "bd17ad84-ebfa-499f-84eb-ce2564f61ee3",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@driver:V-MEN-d5c5123c-1 (Mention QA 同名司机) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "driver",
+              "id": "V-MEN-d5c5123c-1",
+              "label": "Mention QA 同名司机",
+              "assignment": "Mention QA 同名司机"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "Some tagged entities need attention. Remove or replace the marked tags."
+        ],
+        "pickerOpen": false,
+        "tagCount": 1,
+        "chipReason": "The driver assigned to this vehicle changed. Remove this tag and select the current driver assignment.",
+        "sharedThreadCreated": false,
+        "apiStatus": 422,
+        "apiError": {
+          "error": "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "mentionIssues": [
+            {
+              "index": 0,
+              "kind": "driver",
+              "id": "V-MEN-d5c5123c-1",
+              "reason": "The driver assigned to this vehicle changed. Remove this tag and select the current driver assignment."
+            }
+          ]
+        },
+        "apiThreadCreated": false,
+        "evidenceNote": "UI draft and parts verified after persistence settles; real browser-origin API request verifies HTTP status because browser resource timings are suppressed."
+      },
+      "screenshot": "screenshots/30-changed-driver-blocked-retry-2.png",
+      "at": "2026-12-04T07:26:54.613Z"
+    },
+    {
+      "id": "34-explicit-replacement-can-be-sent",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "bd17ad84-ebfa-499f-84eb-ce2564f61ee3",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nRead-only snapshot: Vehicle assignment “Mention QA replacement 司机” (ref.id: V-MEN-d5c5123c-1), plate MEN-d5c5123c-0, is marked broken. Hub: H-MEN-d5c5123c. Capacity: 6; speed factor: 1. It has 1 related delivery: DLV-MEN-d5c5123c.\n\nSelected entities · verified at request time\nDriver · Mention QA replacement 司机\n\nID: V-MEN-d5c5123c-1 · Driver–vehicle assignment: Mention QA replacement 司机\n\nid\nV-MEN-d5c5123c-1\ndriver\nMention QA replacement 司机\nplate\nMEN-d5c5123c-0\nhub Id\nH-MEN-d5c5123c\ncapacity\n6\nspeed Factor\n1\nbroken\nYes\n\nRelated deliveries: 1 · DLV-MEN-d5c5123c\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "verifiedDriver": "Mention QA replacement 司机"
+      },
+      "screenshot": "screenshots/34-explicit-replacement-can-be-sent.png",
+      "at": "2026-12-04T07:27:14.929Z"
+    },
+    {
+      "id": "31-resolved-incident-blocked",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "344e1d5b-b472-4636-be33-d11f2596f8fc",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@incident:0a7e75dd-d459-46c2-8490-45f66b7ad03b (Mention QA manual d5c5123c) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "incident",
+              "id": "0a7e75dd-d459-46c2-8490-45f66b7ad03b",
+              "label": "Mention QA manual d5c5123c"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "Some tagged entities need attention. Remove or replace the marked tags."
+        ],
+        "pickerOpen": false,
+        "tagCount": 1,
+        "chipReason": "This recorded incident was resolved, cleared, or deleted. Remove it and select an active incident.",
+        "sharedThreadCreated": false,
+        "apiStatus": 422,
+        "apiError": {
+          "error": "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "mentionIssues": [
+            {
+              "index": 0,
+              "kind": "incident",
+              "id": "0a7e75dd-d459-46c2-8490-45f66b7ad03b",
+              "reason": "This recorded incident was resolved, cleared, or deleted. Remove it and select an active incident."
+            }
+          ]
+        },
+        "apiThreadCreated": false
+      },
+      "screenshot": "screenshots/31-resolved-incident-blocked.png",
+      "at": "2026-12-04T07:27:30.492Z"
+    },
+    {
+      "id": "32-deleted-hub-blocked",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "fc673b9d-2e17-434b-9944-b6af7a3f4960",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@hub:H-MEN-DELETE-d5c5123c (Mention QA removable d5c5123c) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "hub",
+              "id": "H-MEN-DELETE-d5c5123c",
+              "label": "Mention QA removable d5c5123c"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "Some tagged entities need attention. Remove or replace the marked tags."
+        ],
+        "pickerOpen": false,
+        "tagCount": 1,
+        "chipReason": "This record was deleted or is no longer available. Remove this tag and select a current record.",
+        "sharedThreadCreated": false,
+        "apiStatus": 422,
+        "apiError": {
+          "error": "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "mentionIssues": [
+            {
+              "index": 0,
+              "kind": "hub",
+              "id": "H-MEN-DELETE-d5c5123c",
+              "reason": "This record was deleted or is no longer available. Remove this tag and select a current record."
+            }
+          ]
+        },
+        "apiThreadCreated": false
+      },
+      "screenshot": "screenshots/32-deleted-hub-blocked.png",
+      "at": "2026-12-04T07:27:43.075Z"
+    },
+    {
+      "id": "33-deleted-delivery-blocked",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "8c03346a-7427-48c8-9bcd-418caace736f",
+        "revision": 0,
+        "persisted": false,
+        "draft": "@delivery:DLV-MEN-d5c5123c (Mention QA 100%_ parcel d5c5123c) ",
+        "draftParts": [
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "delivery",
+              "id": "DLV-MEN-d5c5123c",
+              "label": "Mention QA 100%_ parcel d5c5123c"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "Some tagged entities need attention. Remove or replace the marked tags."
+        ],
+        "pickerOpen": false,
+        "tagCount": 1,
+        "chipReason": "This record was deleted or is no longer available. Remove this tag and select a current record.",
+        "sharedThreadCreated": false,
+        "apiStatus": 422,
+        "apiError": {
+          "error": "Some selected records changed. Replace the identified tags and send again. Your draft has been kept.",
+          "mentionIssues": [
+            {
+              "index": 0,
+              "kind": "delivery",
+              "id": "DLV-MEN-d5c5123c",
+              "reason": "This record was deleted or is no longer available. Remove this tag and select a current record."
+            }
+          ]
+        },
+        "apiThreadCreated": false
+      },
+      "screenshot": "screenshots/33-deleted-delivery-blocked.png",
+      "at": "2026-12-04T07:27:57.523Z"
+    },
+    {
+      "id": "40c-rejected-edit-does-not-pollute-undo-redo",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "661b5166-ced8-4a4d-afea-706c69d50f0a",
+        "revision": 0,
+        "persisted": false,
+        "draft": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [
+          "Your message must be at most 4000 characters. Your draft has been kept."
+        ],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "draftLength": 4000
+      },
+      "screenshot": "screenshots/40c-rejected-edit-does-not-pollute-undo-redo.png",
+      "at": "2026-12-04T07:34:02.335Z"
+    },
+    {
+      "id": "40c-rejected-edit-does-not-pollute-undo-redo",
+      "attempt": 2,
+      "pass": true,
+      "observed": {
+        "threadId": "bbd8b836-90fb-4b2a-be4c-b2909f1a008f",
+        "revision": 0,
+        "persisted": false,
+        "draft": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "draftParts": [],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "draftLength": 4000
+      },
+      "screenshot": "screenshots/40c-rejected-edit-does-not-pollute-undo-redo-retry-2.png",
+      "at": "2026-12-04T07:42:25.049Z"
+    },
+    {
+      "id": "39-keyboard-category-focus-and-return",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "3c607c9d-019c-44ff-ab97-2e138cb664c7",
+        "revision": 0,
+        "persisted": false,
+        "draft": "Compare the current condition of @hub:H-MEN-d5c5123c (Mention QA 100%_ hub 司机 d5c5123c) ",
+        "draftParts": [
+          {
+            "type": "text",
+            "text": "Compare the current condition of "
+          },
+          {
+            "type": "mention",
+            "ref": {
+              "kind": "hub",
+              "id": "H-MEN-d5c5123c",
+              "label": "Mention QA 100%_ hub 司机 d5c5123c"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          }
+        ],
+        "messageCount": 0,
+        "answer": "",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 1
+      },
+      "screenshot": "screenshots/39-keyboard-category-focus-and-return.png",
+      "at": "2026-12-04T07:44:52.295Z"
+    },
+    {
+      "id": "35-real-mixed-category-comparison",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "3c607c9d-019c-44ff-ab97-2e138cb664c7",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe read-only snapshot shows:\n• Hub H-MEN-d5c5123c: marked down, with capacity 10, load 0.75, and 0 related deliveries.\n• Vehicle assignment V-MEN-d5c5123c-2 (Mention QA 同名司机), plate MEN-d5c5123c-1: not marked broken, assigned to H-MEN-d5c5123c, with capacity 6, speed factor 1, and 0 related deliveries.\nIn comparison, the hub is down while the assigned vehicle is not marked broken.\n\nSelected entities · verified at request time\nHub / centre · Mention QA 100%_ hub 司机 d5c5123c\n\nID: H-MEN-d5c5123c\n\nid\nH-MEN-d5c5123c\nname\nMention QA 100%_ hub 司机 d5c5123c\ntype\nhub\ncapacity\n10\nload\n0.75\ndown\nYes\n\nRelated deliveries: 0\n\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-2 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-2\ndriver\nMention QA 同名司机\nplate\nMEN-d5c5123c-1\nhub Id\nH-MEN-d5c5123c\ncapacity\n6\nspeed Factor\n1\nbroken\nNo\n\nRelated deliveries: 0\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "actionCount": 0
+      },
+      "screenshot": "screenshots/35-real-mixed-category-comparison.png",
+      "at": "2026-12-04T07:45:11.147Z"
+    },
+    {
+      "id": "36-real-incident-question",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "5dd26ab4-1557-42b3-a45b-58c804e815dd",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nIncident cbdc7512-04a5-4dec-b113-3c6f3ae953b8 (“Mention QA TomTom d5c5123c”) is an active traffic incident sourced from TomTom—a genuine TomTom record, not a simulation. Its fleet incident ID is tomtom:mention-qa-d5c5123c-tomtom. The read-only snapshot verified at request time shows 0 related deliveries. No cause or impact details were provided.\n\nSelected entities · verified at request time\nIncident · Mention QA TomTom d5c5123c\n\nID: cbdc7512-04a5-4dec-b113-3c6f3ae953b8\n\nid\ncbdc7512-04a5-4dec-b113-3c6f3ae953b8\nfleet Incident Id\ntomtom:mention-qa-d5c5123c-tomtom\ntype\ntraffic\nlabel\nMention QA TomTom d5c5123c\nsource\ntomtom\nlifecycle\nactive\n\nRelated deliveries: 0\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "seededTomTom": true,
+        "actionCount": 0
+      },
+      "screenshot": "screenshots/36-real-incident-question.png",
+      "at": "2026-12-04T07:45:33.570Z"
+    },
+    {
+      "id": "37-real-normal-untagged-question",
+      "attempt": 1,
+      "pass": false,
+      "observed": {
+        "threadId": "ca9a5423-14e3-4ae7-b0ac-84f0d4d84d4f",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nThe result lists four busiest hubs but does not provide the total number of hubs or vehicles in the current fleet. Fleet totals therefore cannot be verified from this result.\n\nFleet overview\nDeliveries\n60\nOn time\n59\nDelayed\n0\nCritical\n1\nSystem score J\n520\n\nVehicles down: None\n\nActive incidents\nMention QA TomTom d5c5123c · TomTom report\nMention QA hub down d5c5123c · Confirmed simulation\nBusiest hubs\nSPX Shah Alam Mega Hub (H-KLG): 80% load\nMention QA 100%_ hub 司机 d5c5123c (H-MEN-d5c5123c): 75% load · offline\nSPX Johor Bahru Hub (H-JHB): 60% load\nSPX Kuantan Hub (H-KTN): 55% load\nActive saved policies\n\nNone\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "expectedHubs": 11,
+        "expectedVehicles": 17,
+        "actionCount": 0
+      },
+      "screenshot": "screenshots/37-real-normal-untagged-question.png",
+      "at": "2026-12-04T07:46:10.401Z"
+    },
+    {
+      "id": "37b-real-supported-untagged-question",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "04a201a2-89b1-4977-9852-07617f557333",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\n\nNo priority-3 parcels were found to be at risk right now; the delivery query returned 0 matches.\n\nDelivery list\n\nShowing 0 of 0 matching deliveries.\n\nVerified delivery results\nDelivery\tPriority\tStatus\tVehicle / hub\tETA / promise\tLate\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "actionCount": 0,
+        "tools": [
+          "list_deliveries"
+        ]
+      },
+      "screenshot": "screenshots/37b-real-supported-untagged-question.png",
+      "at": "2026-12-04T07:53:04.235Z"
+    },
+    {
+      "id": "38-second-tab-keeps-original-saved-labels",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\nHistorical · read-only\n\nThe selected read-only snapshot shows two distinct vehicle assignments sharing the driver label “Mention QA 同名司机”:\n\n• V-MEN-d5c5123c-1: plate MEN-d5c5123c-0; marked broken; 1 related delivery, DLV-MEN-d5c5123c.\n• V-MEN-d5c5123c-2: plate MEN-d5c5123c-1; not marked broken; 0 related deliveries.\n\nBoth have hub H-MEN-d5c5123c, capacity 6, and speedFactor 1. These references identify vehicle assignments, not individual people.\n\nSelected entities · verified at request time\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-1 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-1\nhub Id\nH-MEN-d5c5123c\nplate\nMEN-d5c5123c-0\nbroken\nYes\ndriver\nMention QA 同名司机\ncapacity\n6\nspeed Factor\n1\n\nRelated deliveries: 1 · DLV-MEN-d5c5123c\n\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-2 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-2\nhub Id\nH-MEN-d5c5123c\nplate\nMEN-d5c5123c-1\nbroken\nNo\ndriver\nMention QA 同名司机\ncapacity\n6\nspeed Factor\n1\n\nRelated deliveries: 0\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "historicalLabels": [
+          "DriverMention QA 同名司机V-MEN-d5c5123c-1",
+          "DriverMention QA 同名司机V-MEN-d5c5123c-2"
+        ],
+        "savedReferences": [
+          {
+            "id": "V-MEN-d5c5123c-1",
+            "kind": "driver",
+            "label": "Mention QA 同名司机",
+            "assignment": "Mention QA 同名司机"
+          },
+          {
+            "id": "V-MEN-d5c5123c-2",
+            "kind": "driver",
+            "label": "Mention QA 同名司机",
+            "assignment": "Mention QA 同名司机"
+          }
+        ],
+        "historicalReadOnly": true
+      },
+      "screenshot": "screenshots/38-second-tab-keeps-original-saved-labels.png",
+      "at": "2026-12-04T08:03:58.974Z"
+    },
+    {
+      "id": "38b-shared-history-reload-does-not-retarget-tags",
+      "attempt": 1,
+      "pass": true,
+      "observed": {
+        "threadId": "88666db8-6f1c-4035-837e-1b55b516bd0d",
+        "revision": 2,
+        "persisted": true,
+        "draft": "",
+        "draftParts": [],
+        "messageCount": 2,
+        "lastStatus": "complete",
+        "model": "gpt-6.1-sol",
+        "answer": "AI tower\nHistorical · read-only\n\nThe selected read-only snapshot shows two distinct vehicle assignments sharing the driver label “Mention QA 同名司机”:\n\n• V-MEN-d5c5123c-1: plate MEN-d5c5123c-0; marked broken; 1 related delivery, DLV-MEN-d5c5123c.\n• V-MEN-d5c5123c-2: plate MEN-d5c5123c-1; not marked broken; 0 related deliveries.\n\nBoth have hub H-MEN-d5c5123c, capacity 6, and speedFactor 1. These references identify vehicle assignments, not individual people.\n\nSelected entities · verified at request time\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-1 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-1\nhub Id\nH-MEN-d5c5123c\nplate\nMEN-d5c5123c-0\nbroken\nYes\ndriver\nMention QA 同名司机\ncapacity\n6\nspeed Factor\n1\n\nRelated deliveries: 1 · DLV-MEN-d5c5123c\n\nDriver · Mention QA 同名司机\n\nID: V-MEN-d5c5123c-2 · Driver–vehicle assignment: Mention QA 同名司机\n\nid\nV-MEN-d5c5123c-2\nhub Id\nH-MEN-d5c5123c\nplate\nMEN-d5c5123c-1\nbroken\nNo\ndriver\nMention QA 同名司机\ncapacity\n6\nspeed Factor\n1\n\nRelated deliveries: 0\n\nTool details\nExecution progress",
+        "alerts": [],
+        "pickerOpen": false,
+        "tagCount": 0,
+        "historicalLabels": [
+          "DriverMention QA 同名司机V-MEN-d5c5123c-1",
+          "DriverMention QA 同名司机V-MEN-d5c5123c-2"
+        ],
+        "savedReferences": [
+          {
+            "id": "V-MEN-d5c5123c-1",
+            "kind": "driver",
+            "label": "Mention QA 同名司机",
+            "assignment": "Mention QA 同名司机"
+          },
+          {
+            "id": "V-MEN-d5c5123c-2",
+            "kind": "driver",
+            "label": "Mention QA 同名司机",
+            "assignment": "Mention QA 同名司机"
+          }
+        ],
+        "historicalReadOnly": true
+      },
+      "screenshot": "screenshots/38b-shared-history-reload-does-not-retarget-tags.png",
+      "at": "2026-12-04T08:04:04.138Z"
+    }
+  ],
+  "createdThreads": [
+    "71baf24a-980d-4181-a335-27a7ed46e7b5",
+    "8028a84c-a59b-4f25-9bb1-a4027ffee008",
+    "88666db8-6f1c-4035-837e-1b55b516bd0d",
+    "639a9c11-c9c9-4729-ad2a-b8abf0c1e53c",
+    "bd17ad84-ebfa-499f-84eb-ce2564f61ee3",
+    "3c607c9d-019c-44ff-ab97-2e138cb664c7",
+    "5dd26ab4-1557-42b3-a45b-58c804e815dd",
+    "ca9a5423-14e3-4ae7-b0ac-84f0d4d84d4f",
+    "04a201a2-89b1-4977-9852-07617f557333"
+  ]
+}

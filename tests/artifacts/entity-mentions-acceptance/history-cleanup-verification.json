@@ -1,0 +1,22 @@
+{
+  "cleanedAt": "2026-12-04T08:05:24.730Z",
+  "method": "Existing chat_history_delete RPC, with owned-ID/revision/active-run checks under row locks. No other conversation IDs passed to deletion.",
+  "ownedConversationIds": [
+    "71baf24a-980d-4181-a335-27a7ed46e7b5",
+    "8028a84c-a59b-4f25-9bb1-a4027ffee008",
+    "88666db8-6f1c-4035-837e-1b55b516bd0d",
+    "639a9c11-c9c9-4729-ad2a-b8abf0c1e53c",
+    "bd17ad84-ebfa-499f-84eb-ce2564f61ee3",
+    "3c607c9d-019c-44ff-ab97-2e138cb664c7",
+    "5dd26ab4-1557-42b3-a45b-58c804e815dd",
+    "ca9a5423-14e3-4ae7-b0ac-84f0d4d84d4f",
+    "04a201a2-89b1-4977-9852-07617f557333"
+  ],
+  "conversationsDeleted": 9,
+  "messagesRemoved": 20,
+  "remaining": {
+    "threads": 0,
+    "messages": 0,
+    "readable_run_content": 0
+  }
+}
