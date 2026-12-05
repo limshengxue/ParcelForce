@@ -394,4 +394,41 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--info); }
   .demo-tools-trigger { padding: 8px 12px; }
 }
 .scene-tooltip { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 400 13px/20px var(--font); box-shadow: var(--shadow); }
+.road-panel { position: absolute; top: 70px; right: 12px; z-index: 500; width: 260px; max-width: calc(100% - 76px); max-height: calc(100% - 110px); overflow: auto; overscroll-behavior: contain; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 13px; line-height: 20px; }
+.road-panel-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.road-panel > .road-panel-toggle { color: var(--text-secondary); font-size: 12px; padding-top: 0; }
+.road-panel:not([open]) { width: auto; }
+.road-panel button, .road-comparison-status button { min-height: 44px; padding: 6px 10px; }
+.road-panel p { margin: 6px 0; }
+.road-panel .road-summary { font-size: 20px; line-height: 28px; font-weight: 650; }
+.road-summary span { color: var(--text-muted); }
+.road-panel details { margin: 8px 0; border-top: 1px solid var(--border); padding-top: 6px; }
+.road-panel summary { cursor: pointer; min-height: 32px; padding: 6px 0; font-weight: 600; }
+.road-panel ol { padding-left: 24px; margin: 8px 0; overflow-wrap: anywhere; }
+.road-panel li + li { margin-top: 8px; }
+.road-directions { max-height: 180px; overflow: auto; padding-right: 6px; }
+.road-directions small { display: block; color: var(--text-secondary); }
+.road-warning { color: var(--warning); }
+.sea-map-marker { display: grid; place-items: center; width: 36px; height: 36px; padding: 4px; border: 2px solid #0E7490; border-radius: 50%; background: var(--surface); color: #0E7490; box-shadow: var(--shadow); }
+.sea-map-marker svg { display: block; width: 24px; height: 24px; flex-shrink: 0; }
+.globe-sea-marker { pointer-events: auto; cursor: pointer; }
+.port-map-marker { width: 30px; height: 30px; border-radius: 6px; padding: 3px; }
+.port-map-marker svg { width: 20px; height: 20px; }
+.sea-map-marker:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.map-key.link.sea { border-color: #0E7490; border-top-style: dashed; }
+.map-key.port { width: 12px; height: 12px; border: 2px solid #0E7490; border-radius: 3px; background: var(--surface); }
+.road-errors { margin: 8px 0; padding-left: 18px; }
+.road-errors b, .road-errors span { display: block; overflow-wrap: anywhere; }
+.road-errors span { margin-top: 3px; color: var(--text-secondary); }
+.road-stop-marker { border: 0; background: transparent; }
+.road-stop-marker span { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid white; border-radius: 50%; background: #047857; color: white; font: 700 12px/20px var(--font); box-shadow: 0 1px 5px #0005; }
+.map-key.link.navigation { border-color: var(--success); border-top-width: 4px; }
+.road-comparison-status { position: absolute; top: 12px; right: 12px; left: 54px; z-index: 500; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; pointer-events: none; font-size: 12px; }
+.road-comparison-status > * { pointer-events: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.road-panel :is(button, summary):focus-visible, .road-comparison-status button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .road-panel { top: 66px; width: 220px; max-height: 220px; padding: 8px 10px; }
+  .road-panel summary { min-height: 44px; }
+  .mapbox:has(.road-panel) { min-height: 600px; }
+}
 .demo-result:has(input:checked) { border-color: var(--info); background: var(--info-soft); }

@@ -9,6 +9,7 @@ import InfoButton from "@/shared/components/InfoButton";
 import { FleetInfo } from "@/modules/routing/components/infoContent";
 import DemoTools from "./DemoTools";
 import type { MapIncident } from "../types";
+import { navigationStops } from "@/modules/navigation/planStops";
 
 const GlobeView = dynamic(() => import("./GlobeView"), { ssr: false });
 const LeafletView = dynamic(() => import("./LeafletView"), { ssr: false });
@@ -22,7 +23,7 @@ const STATUS_TOKEN = {
 export default function FleetDashboard() {
   const { base, view, inject, injectRandom, clear, dbWarning, operationError } = useCT();
   // View state lives here so the 3D/2D toggle keeps selection, layers and filters.
-  const [mode, setMode] = useState<"3d" | "2d">("3d");
+  const [mode, setMode] = useState<"3d" | "2d">("2d");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [onlyAffected, setOnlyAffected] = useState(true);
   const [layers, setLayers] = useState({ lanes: true, vehicles: true });
@@ -44,7 +45,9 @@ export default function FleetDashboard() {
   const rows = base.deliveries.filter((d) => !onlyAffected || del[d.id] === "delayed" || del[d.id] === "critical").sort((a, b) => (a.recovery?.excluded ? 3 : rank[del[a.id]]) - (b.recovery?.excluded ? 3 : rank[del[b.id]]) || b.priority - a.priority);
   const nV = (s: string) => vehicles.filter((v) => v.status === s).length, nD = (s: string) => Object.values(del).filter((x) => x === s).length;
   const selD = base.deliveries.find((d) => d.id === selectedId), selV = vehicles.find((v) => v.id === selectedId), selH = hubs.find((h) => h.id === selectedId), selI = incidents.find((incident) => incident.id === selectedId);
-  const props = { hubs, lanes, vehicles, parcels, incidents, selectedId, selectedLocation: selD ?? selV ?? selH ?? selI, onSelect: setSelectedId, showLanes: layers.lanes, showVehicles: layers.vehicles };
+  const routeVehicle = selV ?? (selD && !selD.recovery?.excluded ? vehicles.find((v) => (base.plan[v.id] ?? []).includes(selD.id)) : undefined);
+  const navigation = routeVehicle ? { vehicle: routeVehicle, stops: navigationStops(routeVehicle, base.plan, base.deliveries, base.routeTasks) } : undefined;
+  const props = { hubs, lanes, vehicles, parcels, incidents, selectedId, selectedLocation: selD ?? selV ?? selH ?? selI, onSelect: setSelectedId, showLanes: layers.lanes, showVehicles: layers.vehicles, navigation };
 
   return (<>
     <div className="fleet-heading"><h2>Live fleet</h2><DemoTools /></div>
@@ -95,8 +98,11 @@ export default function FleetDashboard() {
               <li><i aria-hidden="true" className="map-key status" style={{ background: STATUS_TOKEN.idle }} />Idle vehicle</li>
             </ul>
             <ul className="map-legend-links">
-              <li><i aria-hidden="true" className="map-key link" />Hub link</li>
-              <li><i aria-hidden="true" className="map-key link rerouted" />Rerouted link</li>
+              <li><i aria-hidden="true" className="map-key link" />Hub road connection</li>
+              <li><i aria-hidden="true" className="map-key link sea" />Sea transfer</li>
+              <li><i aria-hidden="true" className="map-key port" />Freight port</li>
+              <li><i aria-hidden="true" className="map-key link rerouted" />Disrupted hub connection</li>
+              <li><i aria-hidden="true" className="map-key link navigation" />Selected vehicle route</li>
               <li><i aria-hidden="true" className="map-key influence" />Estimated influence</li>
             </ul>
           </details>

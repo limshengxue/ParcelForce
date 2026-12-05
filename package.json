@@ -7,6 +7,7 @@
     "start": "next start",
     "seed:sql": "tsx --tsconfig tsconfig.json scripts/generate-seed-sql.ts",
     "check": "tsc --noEmit",
+    "test:roads": "tsx --test tests/road-routing.test.ts tests/road-routing.live.test.ts",
     "test:demo": "tsx --test tests/demo-tools.test.ts tests/demo-tools.integration.test.ts tests/demo-tools.optimizer.test.ts",
     "demo:test-app": "tsx tests/support/serve-demo.ts",
     "test:tower": "tsx --test --test-concurrency=1 tests/policy-intent.test.ts tests/ground.test.ts tests/tower-tools.test.ts tests/chat-client.test.ts tests/history-client.test.ts tests/chat.integration.test.ts tests/history.integration.test.ts tests/mentions.integration.test.ts",

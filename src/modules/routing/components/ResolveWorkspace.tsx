@@ -173,8 +173,9 @@ export default function ResolveWorkspace() {
           <AgentTrace trace={res.trace ?? []} title="Agent trace for this decision" />
           <div className="mapbox" style={{ minHeight: 380 }}>
             <div style={{ position: "absolute", bottom: 12, left: 12, zIndex: 500, display: "flex", gap: 12, flexWrap: "wrap", padding: "6px 10px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: 13, lineHeight: "20px", pointerEvents: "none" }}><span>Solid: proposed routes</span><span>Dashed: prior plan</span></div>
-            <RouteMap vehicles={view.eff.vehicles} deliveries={(chosen ?? res.options[0]).deliveries} before={base.plan} after={(chosen ?? res.options[0]).plan} focus={new Set(res.ids)} />
+            <RouteMap vehicles={view.eff.vehicles} deliveries={(chosen ?? res.options[0]).deliveries} beforeDeliveries={base.deliveries} before={base.plan} after={(chosen ?? res.options[0]).plan} beforeTasks={base.routeTasks} afterTasks={(chosen ?? res.options[0]).routeTasks} focus={new Set(res.ids)} />
           </div>
+          <small style={{ color: "var(--text-muted)" }}>Road routes follow the displayed stop order. Road driving times exclude service stops; scores and delivery ETAs use the simulation model.</small>
         </>}
         {log.length > 0 && <div className="panel"><b style={{ fontSize: 16, lineHeight: "24px" }}>SAP write-back log</b><InfoButton title="Reading the write-back log"><WriteBackInfo changes={base.deliveries.length ? log.slice(0, 1).map((l) => { const m = l.match(/(DLV-\d+)\s+\{ (.*) \}/); return m ? { id: m[1], text: m[2] } : { id: "", text: l }; }) : []} /></InfoButton>{log.slice(0, 8).map((l, i) => <code key={i} style={{ display: "block", fontSize: 13, lineHeight: "20px", color: "var(--text-muted)", marginTop: 4 }}>{l}</code>)}</div>}
       </div>
