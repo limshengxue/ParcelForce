@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import BotIcon from "@/shared/components/BotIcon";
 import InfoButton from "@/shared/components/InfoButton";
 import { useCT } from "@/shared/store/ControlTower";
 import { AgentsInfo } from "@/modules/routing/components/infoContent";
@@ -505,7 +506,7 @@ export default function TowerWorkspace() {
           {olderCursor !== null && <button type="button" disabled={olderLoading || historyLoading} onClick={() => void loadOlder()}>{olderLoading ? "Loading older messages…" : "Load older messages"}</button>}
           {!session?.messages.length && <div className="tower-welcome"><b>What do you need to check?</b><p>Ask about the fleet or enter a business rule. Review the results. Confirm each change separately.</p></div>}
           {session?.messages.map((message) => <article className={`tower-message tower-message-${message.role}`} key={message.id} aria-label={message.role === "user" ? "User message" : "Tower reply"}>
-            <div className="tower-message-meta"><b>{message.role === "user" ? "User" : "Flow Bot"}</b>{message.historical && <span>Historical · read-only</span>}{message.status === "running" && <span>Working…</span>}{message.status === "interrupted" && <span>Interrupted — not resumed</span>}{message.status === "failed" && <span>{message.result?.results.length ? "Summary failed · verified results retained" : "Request failed"}</span>}</div>
+            <div className="tower-message-meta">{message.role === "user" ? <b>User</b> : <BotIcon label="Flow Bot" />}{message.historical && <span>Historical · read-only</span>}{message.status === "running" && <span>Working…</span>}{message.status === "interrupted" && <span>Interrupted — not resumed</span>}{message.status === "failed" && <span>{message.result?.results.length ? "Summary failed · verified results retained" : "Request failed"}</span>}</div>
             {message.result?.policy?.status !== "ready" && !!(message.result?.answer || message.content) && <p className="tower-message-text">{message.parts ? <MessageParts parts={message.parts} /> : message.result?.answer || message.content}</p>}
             {message.status === "interrupted" && <p className="tower-muted">The request stopped. Completed results remain below. Request a new preview before you act.</p>}
             {message.result?.policy && <section className="tower-result" aria-label="Policy interpretation"><h4>{message.result.policy.status === "ready" ? "Policy preview · not activated" : "No policy created"}</h4>{!!message.result.policy.descriptions.length && <ul>{message.result.policy.descriptions.map((description, i) => <li key={i}>{description}</li>)}</ul>}{message.result.policy.status !== "ready" && <p>Existing saved policies are unchanged.</p>}</section>}
@@ -520,7 +521,6 @@ export default function TowerWorkspace() {
                 {actionMessages[action.id] && <p>{actionMessages[action.id]}</p>}
               </div>;
             })}</div>}
-            {!!message.progress?.length && (message.status === "running" ? <p className="tower-progress">{message.progress[message.progress.length - 1]}</p> : <details className="tower-details"><summary>Execution progress</summary><ul>{message.progress.map((step, i) => <li key={i}>{step}</li>)}</ul></details>)}
             {!!message.result?.details.length && <details className="tower-details"><summary>Details</summary><ul>{message.result.details.map((detail, i) => <li key={i}>{detail}</li>)}</ul>{message.result.policy && <pre className="raw">{JSON.stringify(message.result.policy, null, 2).slice(0, 24000)}</pre>}</details>}
           </article>)}
         </div>

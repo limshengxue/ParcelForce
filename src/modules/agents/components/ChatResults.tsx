@@ -13,7 +13,7 @@ interface ToolOutput extends DeliveryRow {
   busiestHubs?: { id: string; name: string; loadPct: number; down: boolean }[];
   matching?: number; shown?: number; incident?: string; affected?: number;
   affectedByPriority?: { p1: number; p2: number; p3: number };
-  sample?: { id: string; status: string }[]; baselineJ?: number; recommended?: OptionRow | null;
+  sample?: { id: string; status: string }[]; recommended?: OptionRow | null;
   options?: OptionRow[]; targets?: number; preset?: string; rulesApplied?: string[];
   recommendedId?: string | null; topChanges?: { id: string; text: string }[];
   entities?: ResolvedMention[];
@@ -24,8 +24,17 @@ function DeliveryTable({ rows }: { rows: DeliveryRow[] }) {
   return <div className="tower-table-scroll" tabIndex={0} role="region" aria-label="Delivery results"><table><caption className="tower-sr-only">Verified delivery results</caption><thead><tr><th>Delivery</th><th>Priority</th><th>Status</th><th>Vehicle / hub</th><th>ETA / promise</th><th>Late</th></tr></thead><tbody>{rows.slice(0, 30).map((row) => <tr key={row.id}><th scope="row">{row.id}</th><td>{row.priority ?? "—"}</td><td>{row.status ?? "—"}</td><td>{row.vehicle ?? "—"}<br />{row.hub}</td><td>{row.eta ?? "—"}<br />{row.promise}</td><td>{row.lateMin === undefined ? "—" : `${row.lateMin} min`}</td></tr>)}</tbody></table></div>;
 }
 
-function OptionTable({ rows, recommendedId }: { rows: OptionRow[]; recommendedId?: string }) {
-  return <div className="tower-table-scroll" tabIndex={0} role="region" aria-label="Route option results"><table><caption className="tower-sr-only">Verified route option comparison</caption><thead><tr><th>Option</th><th>Score J</th><th>Cost estimate · RM</th><th>On time</th><th>Not served</th><th>Changes</th><th>Peak driver / hub</th></tr></thead><tbody>{rows.slice(0, 8).map((row) => <tr key={row.id}><th scope="row">{row.title}{row.id === recommendedId && <small>Recommended plan</small>}{!!row.violations?.length && <small>{row.violations.slice(0, 8).join("; ")}</small>}</th><td>{row.J}</td><td>{row.realCostRM}</td><td>{row.onTime}</td><td>{row.failed}</td><td>{row.moves}</td><td>{row.peakDriverPct}% / {row.peakHubPct}%</td></tr>)}</tbody></table></div>;
+function OptionTable({ rows, recommendedId, showScoreAndCapacity }: { rows: OptionRow[]; recommendedId?: string; showScoreAndCapacity: boolean }) {
+  return <div className="tower-table-scroll" tabIndex={0} role="region" aria-label="Route option results"><table>
+    <caption className="tower-sr-only">Verified route option comparison</caption>
+    <thead><tr>
+      <th>Option</th>{showScoreAndCapacity && <th>Score J</th>}<th>Cost estimate · RM</th><th>On time</th><th>Not served</th><th>Changes</th>{showScoreAndCapacity && <th>Peak driver / hub</th>}
+    </tr></thead>
+    <tbody>{rows.slice(0, 8).map((row) => <tr key={row.id}>
+      <th scope="row">{row.title}{row.id === recommendedId && <small>Recommended plan</small>}{!!row.violations?.length && <small>{row.violations.slice(0, 8).join("; ")}</small>}</th>
+      {showScoreAndCapacity && <td>{row.J}</td>}<td>{row.realCostRM}</td><td>{row.onTime}</td><td>{row.failed}</td><td>{row.moves}</td>{showScoreAndCapacity && <td>{row.peakDriverPct}% / {row.peakHubPct}%</td>}
+    </tr>)}</tbody>
+  </table></div>;
 }
 
 export default function ChatResults({ results }: { results: ChatToolResult[] }) {
@@ -53,8 +62,11 @@ export default function ChatResults({ results }: { results: ChatToolResult[] }) 
         {tool.tool === "list_deliveries" && <><p>Showing {result.shown ?? 0} of {result.matching ?? 0} matching deliveries.</p>{Array.isArray(result.deliveries) && <DeliveryTable rows={result.deliveries} />}</>}
         {tool.tool === "explain_delivery" && <><p>{result.why}</p><DeliveryTable rows={[result]} /><p>{result.atHub ? "At hub" : "On route"}{result.units !== undefined ? ` · ${result.units} units` : ""}</p></>}
         {tool.tool === "what_if" && <>
-          <p><b>{result.incident}</b></p><p>{result.affected ?? 0} affected deliveries{result.baselineJ !== undefined ? ` · baseline score J ${result.baselineJ}` : ""}</p>
-          {result.affectedByPriority && <p>Priority 1: {result.affectedByPriority.p1} · Priority 2: {result.affectedByPriority.p2} · Priority 3: {result.affectedByPriority.p3}</p>}
+          <p><b>{result.incident}</b></p><p>{result.affected ?? 0} affected deliveries</p>
+          {!!result.affected && result.affectedByPriority && <p>{([1, 2, 3] as const).flatMap((priority) => {
+            const count = result.affectedByPriority?.[`p${priority}`];
+            return count ? [`Priority ${priority}: ${count}`] : [];
+          }).join(" · ")}</p>}
           {!!result.sample?.length && <p>Sample: {result.sample.slice(0, 6).map((d) => `${d.id} (${d.status})`).join(", ")}</p>}
         </>}
         {tool.tool === "resolve" && <>
@@ -62,9 +74,8 @@ export default function ChatResults({ results }: { results: ChatToolResult[] }) 
           {!!result.rulesApplied?.length && <><b>Active rules</b><ul>{result.rulesApplied.slice(0, 24).map((rule, i) => <li key={i}>{rule}</li>)}</ul></>}
           {!!result.topChanges?.length && <><b>Proposed changes</b><ul>{result.topChanges.slice(0, 6).map((change, i) => <li key={`${change.id}-${i}`}><b>{change.id}:</b> {change.text}</li>)}</ul></>}
         </>}
-        {!!result.options?.length && <OptionTable rows={result.options} recommendedId={result.recommendedId ?? result.recommended?.id} />}
+        {!!result.options?.length && <OptionTable rows={result.options} recommendedId={result.recommendedId ?? result.recommended?.id} showScoreAndCapacity={tool.tool !== "what_if"} />}
       </>}
-      <details className="tower-details"><summary>Tool details</summary><pre className="raw">{JSON.stringify(tool.result, null, 2)?.slice(0, 24000)}</pre></details>
     </section>;
   })}</div>;
 }

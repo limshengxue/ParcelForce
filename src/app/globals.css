@@ -334,7 +334,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--info); }
 .tower-welcome b { color: var(--text); }
 .tower-message { width: min(100%, 980px); padding: 14px; margin: 0 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-subtle); overflow-wrap: anywhere; }
 .tower-message-user { margin-left: auto; width: fit-content; max-width: min(88%, 780px); background: var(--ai-soft); }
-.tower-message-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+.tower-message-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); }
 .tower-message-meta b { color: var(--text); }
 .tower-message-text { white-space: pre-wrap; margin: 8px 0; line-height: 1.6; }
 .tower-results { display: grid; gap: 10px; margin-top: 12px; min-width: 0; }
@@ -356,7 +356,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--info); }
 .tower-action button { max-width: 100%; white-space: normal; text-align: left; }
 .tower-details { margin-top: 10px; color: var(--text-secondary); }
 .tower-details summary { cursor: pointer; padding: 6px 0; width: fit-content; }
-.tower-progress { color: var(--ai); font-size: 13px; margin: 10px 0 0; }
 .tower-clarification { border-left: 3px solid var(--ai); background: var(--ai-soft); padding: 12px; margin: 12px 0; }
 .tower-clarification p { margin: 6px 0; }
 .tower-clarification small { display: block; color: var(--text-secondary); }

@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import parcelForceIcon from "@/assets/icon.png";
+import BotIcon from "@/shared/components/BotIcon";
 import { useRecovery } from "./client";
 import DriverPicker from "./components/DriverPicker";
 import { botReplyText } from "./botReply";
@@ -17,10 +16,6 @@ import "./simulator.css";
 type Mutate = (action: RecoveryAction) => Promise<RecoveryPage>;
 interface Draft { text: string; requestId: string; operationId: string }
 const requestLabels = { interpreting: "Reading request · not approved", clarification: "More information needed", manual_review: "Manual review needed", ready: "Waiting for dispatcher review", approved: "Approved and saved", rejected: "Rejected", superseded: "Replaced" };
-
-function BotIcon({ label = "AI Bot" }: { label?: string }) {
-  return <Image src={parcelForceIcon} alt={label} width={24} height={24} />;
-}
 
 function RouteStops({ stops, removed, deliveries }: { stops: DriverStop[]; removed?: string[]; deliveries?: Delivery[] }) {
   const unknownEta = stops.filter(stop => stop.eta === null).length;
