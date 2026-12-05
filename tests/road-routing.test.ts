@@ -132,7 +132,49 @@ test("provider timeouts explain the problem and a retry makes a fresh request", 
     assert.match(first.error ?? "", /too long/);
     assert.match(retry.error ?? "", /Retry/);
     assert.notEqual(retry.retryable, false);
+    assert.equal(upstream.mock.callCount(), 4);
+  } finally {
+    if (previous === undefined) delete process.env.ROAD_ROUTING_PROVIDER;
+    else process.env.ROAD_ROUTING_PROVIDER = previous;
+    upstream.mock.restore();
+  }
+});
+
+test("a temporary provider timeout retries automatically and caches the recovered road geometry", async (t) => {
+  const previous = process.env.ROAD_ROUTING_PROVIDER;
+  process.env.ROAD_ROUTING_PROVIDER = "osrm";
+  const points = [{ lat: 1.5535, lng: 110.3593 }, { lat: 5.9804, lng: 116.0735 }];
+  const geometry = [[110.3593, 1.5535], [113, 3], [116.0735, 5.9804]];
+  let calls = 0;
+  const upstream = t.mock.method(globalThis, "fetch", async () => {
+    if (++calls === 1) throw new DOMException("Request timed out", "TimeoutError");
+    return Response.json({ code: "Ok", routes: [{ distance: 1151835, duration: 60000, geometry: { coordinates: geometry }, legs: [{ steps: [] }] }], waypoints: points.map((point) => ({ location: [point.lng, point.lat] })) });
+  });
+  try {
+    const recovered = await roadRoute(points);
+    assert.ok(recovered.route, recovered.error);
+    assert.deepEqual(recovered.route.positions, geometry.map(([lng, lat]) => [lat, lng]));
     assert.equal(upstream.mock.callCount(), 2);
+    assert.deepEqual(await roadRoute(points), recovered);
+    assert.equal(upstream.mock.callCount(), 2);
+  } finally {
+    if (previous === undefined) delete process.env.ROAD_ROUTING_PROVIDER;
+    else process.env.ROAD_ROUTING_PROVIDER = previous;
+    upstream.mock.restore();
+  }
+});
+
+test("a permanent no-route response is not retried and stays cached", async (t) => {
+  const previous = process.env.ROAD_ROUTING_PROVIDER;
+  process.env.ROAD_ROUTING_PROVIDER = "osrm";
+  const upstream = t.mock.method(globalThis, "fetch", async () => Response.json({ code: "NoRoute" }, { status: 400 }));
+  const points = [{ lat: 3.5, lng: 101.7 }, { lat: 5.9, lng: 116 }];
+  try {
+    const result = await roadRoute(points);
+    assert.equal(result.route, undefined);
+    assert.equal(result.retryable, false);
+    assert.deepEqual(await roadRoute(points), result);
+    assert.equal(upstream.mock.callCount(), 1);
   } finally {
     if (previous === undefined) delete process.env.ROAD_ROUTING_PROVIDER;
     else process.env.ROAD_ROUTING_PROVIDER = previous;

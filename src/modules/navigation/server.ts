@@ -70,10 +70,30 @@ const pending = new Map<string, Promise<RoadResult>>();
 // Serialize and pace upstream requests, including requests from different map components.
 let tail: Promise<unknown> = Promise.resolve();
 let nextRequest = 0;
-async function fetchRoute(points: MapPoint[], provider: "tomtom" | "osrm"): Promise<RoadResult> {
-  const delay = Math.max(0, nextRequest - Date.now());
-  if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
-  nextRequest = Date.now() + (provider === "osrm" ? 1100 : 100);
+// Include queue time in the budget so retries finish before the browser's 55-second timeout.
+const REQUEST_BUDGET_MS = 45_000;
+async function fetchRoadResponse(url: URL, provider: "tomtom" | "osrm", deadline: number): Promise<Response> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const delay = Math.max(0, nextRequest - Date.now());
+    if (Date.now() + delay >= deadline) throw new DOMException("Road request deadline exceeded", "TimeoutError");
+    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+    nextRequest = Date.now() + (provider === "osrm" ? 1100 : 100);
+    try {
+      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(Math.max(1, Math.min(30_000, deadline - Date.now()))) });
+      // Retry temporary upstream failures once. Authentication and invalid routes need a different fix.
+      if (attempt === 0 && (response.status === 429 || response.status >= 500) && deadline - Date.now() > 1100) {
+        await response.body?.cancel();
+        continue;
+      }
+      return response;
+    } catch (error) {
+      if (attempt > 0 || deadline - Date.now() <= 1100 || !(error instanceof Error) || !["TimeoutError", "AbortError", "TypeError"].includes(error.name)) throw error;
+    }
+  }
+  throw new DOMException("Road request deadline exceeded", "TimeoutError");
+}
+async function fetchRoute(points: MapPoint[], provider: "tomtom" | "osrm", deadline: number): Promise<RoadResult> {
+  if (Date.now() >= deadline) return { error: "The road routing service is busy. Retry shortly." };
   const key = process.env.TOMTOM_ROUTING_API_KEY || process.env.TOMTOMAPI_KEY;
   const url = provider === "tomtom"
     ? new URL(`https://api.tomtom.com/routing/1/calculateRoute/${points.map((p) => `${p.lat},${p.lng}`).join(":")}/json`)
@@ -85,7 +105,7 @@ async function fetchRoute(points: MapPoint[], provider: "tomtom" | "osrm"): Prom
     for (const [name, value] of Object.entries({ geometries: "geojson", overview: "full", steps: "true", alternatives: "false", radiuses: points.map(() => String(MAX_ROAD_SNAP_METERS)).join(";") })) url.searchParams.set(name, value);
   }
   try {
-    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(25_000) });
+    const response = await fetchRoadResponse(url, provider, deadline);
     if (!response.ok) {
       if (response.status === 401 || response.status === 403) return { error: provider === "tomtom" ? "The TomTom key cannot access Routing API. Enable routing access or configure OSRM." : "The configured OSRM service denied access." };
       if (response.status === 429) return { error: "The road routing service is busy. Retry shortly." };
@@ -133,7 +153,8 @@ export async function roadRoute(points: MapPoint[]): Promise<RoadResult> {
   const running = pending.get(id);
   if (running) return running;
   if (pending.size >= 32) return { error: "The road routing service is busy. Retry shortly." };
-  const task = tail.then(() => fetchRoute(points, provider));
+  const deadline = Date.now() + REQUEST_BUDGET_MS;
+  const task = tail.then(() => fetchRoute(points, provider, deadline));
   tail = task.catch(() => undefined);
   pending.set(id, task);
   try {
