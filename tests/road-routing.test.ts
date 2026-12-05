@@ -134,6 +134,32 @@ test("missing routes and malformed geometry never produce a direct-line substitu
   assert.throws(() => osrmRoute({ code: "Ok", routes: [{ distance: 20, duration: 10, geometry: { coordinates: [[101, 3], [101, 95]] }, legs: [] }] }));
 });
 
+test("auto-selected TomTom accepts the traffic-free road preview request", async (t) => {
+  const previous = { provider: process.env.ROAD_ROUTING_PROVIDER, key: process.env.TOMTOM_ROUTING_API_KEY };
+  delete process.env.ROAD_ROUTING_PROVIDER;
+  process.env.TOMTOM_ROUTING_API_KEY = "routing-contract-test-key";
+  const points = [{ lat: 3.0733, lng: 101.5185 }, { lat: 3.0449, lng: 101.4455 }];
+  const upstream = t.mock.method(globalThis, "fetch", async (input: Parameters<typeof fetch>[0]) => {
+    const url = new URL(String(input));
+    if (url.searchParams.get("traffic") === "false" && url.searchParams.get("departAt") === "any") {
+      return Response.json({ detailedError: { code: "BAD_INPUT", message: "Invalid request: traffic=false not allowed in combination with departAt=any" } }, { status: 400 });
+    }
+    return Response.json({ routes: [{ summary: { lengthInMeters: 12539, travelTimeInSeconds: 900 }, legs: [{ points: points.map((p) => ({ latitude: p.lat, longitude: p.lng })) }] }] });
+  });
+  try {
+    const result = await roadRoute(points);
+    assert.ok(result.route, result.error);
+    assert.equal(result.route.provider, "TomTom");
+    assert.equal(upstream.mock.callCount(), 1);
+  } finally {
+    if (previous.provider === undefined) delete process.env.ROAD_ROUTING_PROVIDER;
+    else process.env.ROAD_ROUTING_PROVIDER = previous.provider;
+    if (previous.key === undefined) delete process.env.TOMTOM_ROUTING_API_KEY;
+    else process.env.TOMTOM_ROUTING_API_KEY = previous.key;
+    upstream.mock.restore();
+  }
+});
+
 test("navigation keeps intermediate deliveries and omits future dispatch", () => {
   const vehicle = mockVehicles[0], ids = mockPlan[vehicle.id];
   const deliveries = mockDeliveries.map((d) => d.id === ids[1] ? { ...d, recovery: { date: "2026-12-06", excluded: true } } : d);

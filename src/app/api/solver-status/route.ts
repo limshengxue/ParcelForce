@@ -6,8 +6,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const r = await fetch(`${OPTIMIZER_URL}/health`, { signal: AbortSignal.timeout(2500), cache: "no-store" });
-    return NextResponse.json({ online: r.ok, url: OPTIMIZER_URL, ...(await r.json()) });
+    const status = await r.json();
+    return NextResponse.json({ online: r.ok, ok: status.ok === true, solver: status.solver, agents: status.agents });
   } catch (e: any) {
-    return NextResponse.json({ online: false, url: OPTIMIZER_URL, error: String(e?.cause?.code ?? e?.message ?? e) });
+    return NextResponse.json({ online: false, error: "The optimizer service could not be reached." });
   }
 }

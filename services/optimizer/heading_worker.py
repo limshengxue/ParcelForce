@@ -83,6 +83,7 @@ class HeadingWorker:
         self.idle_seconds = idle_seconds
         self.worker_id = str(uuid4())
         self._wake = asyncio.Event()
+        self._drain_lock = asyncio.Lock()
         self._task: asyncio.Task | None = None
 
     def start(self) -> None:
@@ -103,7 +104,7 @@ class HeadingWorker:
         while True:
             self._wake.clear()
             try:
-                await self._drain()
+                await self.drain_pending()
             except HeadingRPCError:
                 logger.warning("Heading storage unavailable; queued work awaits a later wake")
             try:
@@ -112,6 +113,11 @@ class HeadingWorker:
                 # This only claims never-attempted queued jobs. SQL expires abandoned
                 # running attempts as failures, never as automatic generation retries.
                 pass
+
+    async def drain_pending(self) -> None:
+        # Coalesce concurrent serverless wake requests within this instance.
+        async with self._drain_lock:
+            await self._drain()
 
     async def _drain(self) -> None:
         while (job := await self.rpc.claim(self.worker_id)) is not None:
