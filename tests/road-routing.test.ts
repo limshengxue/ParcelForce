@@ -84,6 +84,38 @@ test("TomTom geometry retains bends, all legs, and provider guidance", () => {
   assert.equal(route.steps[0].distanceFromStart, 500);
 });
 
+test("TomTom preview loads with live traffic disabled and compatible departure settings", async (t) => {
+  const previous = process.env.ROAD_ROUTING_PROVIDER, previousKey = process.env.TOMTOM_ROUTING_API_KEY;
+  process.env.ROAD_ROUTING_PROVIDER = "tomtom";
+  process.env.TOMTOM_ROUTING_API_KEY = "test-routing-key";
+  const points = [{ lat: 3.041, lng: 101.44 }, { lat: 3.05, lng: 101.45 }];
+  const upstream = t.mock.method(globalThis, "fetch", async (input: string | URL | Request) => {
+    const url = new URL(String(input));
+    assert.equal(url.searchParams.get("traffic"), "false");
+    if (url.searchParams.get("departAt") === "any") return Response.json({
+      error: { code: "BAD_INPUT", message: "Invalid request: traffic=false not allowed in combination with departAt=any" },
+    }, { status: 400 });
+    return Response.json({ routes: [{
+      summary: { lengthInMeters: 1600, travelTimeInSeconds: 240 },
+      legs: [{ points: points.map(({ lat, lng }) => ({ latitude: lat, longitude: lng })) }],
+      guidance: { instructions: [{ message: "Arrive at destination", routeOffsetInMeters: 1600, point: { latitude: points[1].lat, longitude: points[1].lng } }] },
+    }] });
+  });
+  try {
+    const result = await roadRoute(points);
+    assert.ok(result.route, result.error);
+    assert.deepEqual(result.route.positions, points.map(({ lat, lng }) => [lat, lng]));
+    assert.equal(result.route.steps[0].instruction, "Arrive at destination");
+    assert.equal(upstream.mock.callCount(), 1);
+  } finally {
+    if (previous === undefined) delete process.env.ROAD_ROUTING_PROVIDER;
+    else process.env.ROAD_ROUTING_PROVIDER = previous;
+    if (previousKey === undefined) delete process.env.TOMTOM_ROUTING_API_KEY;
+    else process.env.TOMTOM_ROUTING_API_KEY = previousKey;
+    upstream.mock.restore();
+  }
+});
+
 test("OSRM coordinates use Leaflet order and directions span consecutive legs", () => {
   const step = (type: string, lat: number, distance: number, modifier?: string) => ({ name: "Jalan Klang", distance, maneuver: { type, modifier, location: [101, lat] } });
   const route = osrmRoute({ code: "Ok", routes: [{ distance: 900, duration: 150, geometry: { coordinates: [[101, 3], [101.01, 3.02], [101, 3.03]] }, legs: [

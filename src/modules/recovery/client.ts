@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import type { RealtimeChannel } from "@supabase/supabase-js";
-import type { Participant, RecoveryAction, RecoveryMessage, RecoveryPage, RecoverySnapshot } from "./types";
+import type { Participant, RecoveryAction, SavedRecoveryMessage, RecoveryPage, RecoverySnapshot } from "./types";
+import { mergeRecoveryMessages } from "./messageHistory";
 
 interface View {
   key: string;
   snapshot: RecoverySnapshot | null;
-  messages: RecoveryMessage[];
+  messages: SavedRecoveryMessage[];
   nextCursor: string | null;
   error: string | null;
   loading: boolean;
@@ -29,18 +30,16 @@ async function requestPage(url: string, init?: RequestInit): Promise<RecoveryPag
   if (!body || typeof body !== "object" || !("snapshot" in body) || !body.snapshot || typeof body.snapshot !== "object" || !("state" in body.snapshot) || !("fleet" in body.snapshot) || !("requests" in body.snapshot) || !Array.isArray(body.snapshot.requests) || !("messages" in body) || !Array.isArray(body.messages) || !("nextCursor" in body) || !(body.nextCursor === null || typeof body.nextCursor === "string")) {
     throw new Error("Recovery returned an incompatible response. No save has been confirmed in this view.");
   }
+  if (body.messages.some(message => !message || typeof message !== "object" || !Number.isSafeInteger(message.sequence))) {
+    throw new Error("Saved message order is unavailable. Apply the latest recovery message-order migration and refresh.");
+  }
   return body as RecoveryPage;
-}
-function mergeMessages(previous: RecoveryMessage[], incoming: RecoveryMessage[]): RecoveryMessage[] {
-  const messages = new Map(previous.map((message) => [message.id, message]));
-  for (const message of incoming) messages.set(message.id, message);
-  return [...messages.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 }
 
 /** The server owns all operational state; realtime rows are invalidation metadata only. */
 export function useRecovery(participant?: Participant): {
   snapshot: RecoverySnapshot | null;
-  messages: RecoveryMessage[];
+  messages: SavedRecoveryMessage[];
   nextCursor: string | null;
   error: string | null;
   loading: boolean;
@@ -97,7 +96,7 @@ export function useRecovery(participant?: Participant): {
       return {
         key,
         snapshot,
-        messages: mergeMessages(disjoint || reset ? [] : current.messages, messages),
+        messages: mergeRecoveryMessages(disjoint || reset ? [] : current.messages, messages),
         nextCursor: cursor.current,
         error: null,
         loading: false,

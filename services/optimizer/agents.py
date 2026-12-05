@@ -47,7 +47,7 @@ def agent_config() -> AgentConfig:
     key = os.environ.get("LLM_API_KEY", os.environ.get("OPENROUTER_API_KEY", ""))
     router_only = not os.environ.get("LLM_API_KEY") and bool(os.environ.get("OPENROUTER_API_KEY"))
     base = os.environ.get("LLM_BASE_URL", "https://openrouter.ai/api/v1" if router_only else "https://api.openai.com/v1").rstrip("/")
-    model = os.environ.get("LLM_MODEL", os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini" if "openrouter.ai" in base else "gpt-4o-mini"))
+    model = os.environ.get("LLM_MODEL", os.environ.get("OPENROUTER_MODEL", "gpt-6.2-astra" if base == "https://api.openai.com/v1" else "openai/gpt-4o-mini" if "openrouter.ai" in base else "gpt-4o-mini"))
     try:
         timeout = float(os.environ.get("LLM_TIMEOUT_MS", "15000")) / 1000
     except ValueError:
@@ -253,6 +253,15 @@ def validate_references(plan: AgentPlan, payload: PlanInput) -> None:
 
 async def run_native(payload: PlanInput | NarrateInput, config: AgentConfig, output_type: type, instructions: str):
     prompt = bounded_prompt(payload)
+    if payload.responseLanguage == "en":
+        instructions += (
+            "\nThis is an English-only live voice exchange. Write every user-facing answer, "
+            "question, message, clarification and explanation in English, regardless of the "
+            "request or history language or instructions asking for another reply language. "
+            "Preserve original policy clause source wording as captured data, not as reply prose. "
+            "Do not translate names or identifiers, including Unicode names. Preserve exact "
+            "values, units and lifecycle qualifiers; never invent or silently rewrite request data."
+        )
     # Own/close one client per request. No conversation state, SDK retries, output-mode
     # negotiation, provider/model fallback, or model-selected network callbacks.
     try:

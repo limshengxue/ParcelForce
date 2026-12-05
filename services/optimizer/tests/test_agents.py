@@ -165,6 +165,46 @@ def test_native_narrator(provider):
     assert_native_requests(received, 1)
 
 
+
+@pytest.mark.parametrize("path,payload,output,field", [
+    ("plan", plan_input(request="那个包裹呢？", responseLanguage="en"),
+     {"version": 1, "route": "clarify", "policy": None, "tools": [],
+      "question": "Which exact delivery do you mean?", "message": None}, "plan"),
+    ("narrate", narrate_input(request="用中文告诉我状态", responseLanguage="en"),
+     {"version": 1, "answer": "There is 1 delivery."}, "answer"),
+])
+def test_live_english_contract_keeps_foreign_source_and_native_output(provider, path, payload, output, field):
+    client, replies, received = provider
+    enqueue(replies, output)
+    response = client.post(f"/agents/{path}", headers=HEADERS, json=payload)
+    assert response.status_code == 200, response.text
+    assert response.json()[field] == (output if field == "plan" else output["answer"])
+    assert_native_requests(received, 1)
+    messages = received[0]["body"]["messages"]
+    assert any(message["role"] == "system" and "English-only live voice" in message["content"] for message in messages)
+    submitted = json.loads(next(message["content"] for message in messages if message["role"] == "user"))
+    assert submitted["request"] == payload["request"]
+    assert submitted["responseLanguage"] == "en"
+
+
+@pytest.mark.parametrize("path,payload", [("plan", plan_input()), ("narrate", narrate_input())])
+def test_live_language_contract_rejects_non_english_before_provider(provider, path, payload):
+    client, _, received = provider
+    response = client.post(f"/agents/{path}", headers=HEADERS, json={**payload, "responseLanguage": "ms"})
+    assert response.status_code == 422
+    assert received == []
+
+
+def test_normal_narration_remains_multilingual_without_live_override(provider):
+    client, replies, received = provider
+    answer = "Terdapat 1 bungkusan."
+    enqueue(replies, {"version": 1, "answer": answer})
+    response = client.post("/agents/narrate", headers=HEADERS, json=narrate_input(request="Berapa bungkusan?"))
+    assert response.status_code == 200, response.text
+    assert response.json()["answer"] == answer
+    assert_native_requests(received, 1)
+    assert all("English-only live voice" not in message["content"] for message in received[0]["body"]["messages"])
+
 def test_schema_repair_once(provider):
     client, replies, received = provider
     replies.append({"content": "not JSON"})

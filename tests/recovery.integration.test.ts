@@ -82,10 +82,13 @@ test("unavailable/invalid interpretation preserves original and manual review; d
 });
 
 test("dispatcher can resolve interrupted interpretation and a late model result cannot overwrite that outcome", async () => {
+  const participant: Participant = { role: "customer", id: "D1" };
+  const initial = await send(participant, "Please move my delivery date", { status: "clarification", language: "en", english: "Missing date", missing: "date" });
+  const requestId = initial.snapshot.requests[0].id;
   const reached = Promise.withResolvers<void>(), release = Promise.withResolvers<void>();
   interpretationGate = release.promise; onInterpretation = reached.resolve;
   upstream = { status: "ready", language: "en", english: "Concrete future date", intent: { type: "reschedule", date: await future() } };
-  const pending = action({ action: "message", operationId: randomUUID(), participant: { role: "customer", id: "D1" }, text: "Please move my delivery date" });
+  const pending = action({ action: "message", operationId: randomUUID(), participant, text: "Two days later", requestId });
   await reached.promise;
   try {
     const saved = (await page()).snapshot.requests[0]; assert.equal(saved.status, "interpreting");
@@ -191,9 +194,16 @@ test("clock, policy and request changes invalidate exact preview authority; alte
 test("approved repair estimate restores availability only at current estimate and never auto-activates routes", async () => {
   const date = (await page()).snapshot.state.clock.date;
   const first = await ready({ role: "driver", id: "V1" }, { type: "breakdown", until: { date, minute: 1320 } });
-  const initial = await approve(await preview([first.id], ["D1", "D2", "D3"])); assert.equal(initial.status, 200, initial.body.error);
+  const proposal = await preview([first.id], ["D1", "D2", "D3"]);
+  assert.equal(proposal.playback.before.vehicles.find((v) => v.id === "V1")?.availableMin, undefined);
+  assert.equal(proposal.playback.proposedVehicles.find((v) => v.id === "V1")?.availableMin, 1320);
+  assert.equal((await page()).snapshot.fleet.vehicles.find((v) => v.id === "V1")?.availableMin, undefined, "Playback inputs must not accept the proposed availability");
+  const initial = await approve(proposal); assert.equal(initial.status, 200, initial.body.error);
   const revised = await ready({ role: "driver", id: "V1" }, { type: "breakdown", until: { date, minute: 1380 } });
-  const saved = await approve(await preview([revised.id])); assert.equal(saved.status, 200, saved.body.error); const before = await counts();
+  const revisedProposal = await preview([revised.id]);
+  assert.equal(revisedProposal.playback.before.vehicles.find((v) => v.id === "V1")?.availableMin, 1320);
+  assert.equal(revisedProposal.playback.proposedVehicles.find((v) => v.id === "V1")?.availableMin, 1380);
+  const saved = await approve(revisedProposal); assert.equal(saved.status, 200, saved.body.error); const before = await counts();
   for (const minute of [1319, 1320, 1379, 1380]) {
     const current = await page(); const advanced = await action({ action: "clock", operationId: randomUUID(), date, minute, revision: current.snapshot.state.revision }); assert.equal(advanced.status, 200);
     assert.equal(advanced.body.snapshot.state.availability.some(a => a.vehicleId === "V1"), minute < 1380); assert.deepEqual(await counts(), before);

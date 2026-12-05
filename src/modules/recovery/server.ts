@@ -15,6 +15,7 @@ import { interpretRequest, localized, receipt, timeKey, validDate, validMinute }
 import { approvalMessages, deliverOperation, message } from "./messaging";
 import { commitRecovery, loadRecoveryContext, notificationStatus, priorOperation, readMessages, readRequests, recoveryRpc, RecoveryError, type RecoveryContext } from "./persistence";
 import type { Language, Participant, RecoveryAction, RecoveryApproval, RecoveryMessage, RecoveryPage, RecoveryPlan, RecoveryPreview, RecoveryRequest, RecoverySnapshot, RecoveryState } from "./types";
+import { informationQuestion, persistParticipantExchange, prepareParticipantDetails } from "./participantAssistant";
 
 export { RecoveryError } from "./persistence";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -54,15 +55,14 @@ export function parseRecoveryAction(value: unknown): RecoveryAction {
   if (a.action === "confirm_task") check(typeof a.taskId === "string" && a.taskId.length <= 200, "Invalid task identity.");
   return a as unknown as RecoveryAction;
 }
-async function finishInterpretation(request: RecoveryRequest) {
+async function finishInterpretation(request: RecoveryRequest, prepared?: RecoveryRequest) {
   if (request.status !== "interpreting") return;
-  const exchange = await recoveryRpc<string[]>("recovery_clarification_context", { p_request_id: request.id });
-  const interpreted = await interpretRequest(request, exchange);
+  const interpreted = prepared ? { ...prepared, id: request.id, version: request.version + 1 } : await interpretRequest(request, await recoveryRpc<string[]>("recovery_clarification_context", { p_request_id: request.id }));
   const replies = [message(request.participant, { clock: request.simulationAt } as RecoveryState, "receipt", receipt(interpreted.language), interpreted.language, { requestId: request.id })];
   if (interpreted.question) replies.push(message(request.participant, { clock: request.simulationAt } as RecoveryState, "clarification", interpreted.question, interpreted.language, { requestId: request.id }));
   await recoveryRpc("recovery_interpret", { p_request: interpreted, p_version: request.version, p_messages: replies });
 }
-export async function postRecoveryAction(input: RecoveryAction): Promise<RecoveryPage> {
+export async function postRecoveryAction(input: RecoveryAction, confirmation?: { fingerprint: string; readback: string; responseLanguage?: "en" }): Promise<RecoveryPage> {
   const action = parseRecoveryAction(input);
   if (action.action === "reset") {
     try { await resetDemoData(action.operationId, action.revision); }
@@ -77,7 +77,8 @@ export async function postRecoveryAction(input: RecoveryAction): Promise<Recover
     await deliverOperation(action.operationId);
     return getRecoveryPage();
   }
-  const prior = await priorOperation(action.operationId, action);
+  const operationFingerprint = confirmation ? { ...action, confirmation } : action;
+  const prior = await priorOperation(action.operationId, operationFingerprint);
   const participant = "participant" in action ? action.participant : undefined;
   if (prior) {
     if (action.action === "message" && prior.requestId) await finishInterpretation(await requestById(prior.requestId));
@@ -87,16 +88,35 @@ export async function postRecoveryAction(input: RecoveryAction): Promise<Recover
   if (participant) participantValid(participant, ctx);
   if (action.action === "message") {
     const continuationId = action.requestId ?? await recoveryRpc<string | null>("recovery_open_clarification", { p_role: action.participant.role, p_participant: action.participant.id });
-    let request: RecoveryRequest;
-    if (continuationId) {
-      const old = await requestById(continuationId);
+    let request: RecoveryRequest, prepared: RecoveryRequest | undefined;
+    if (!action.requestId || confirmation || informationQuestion(action.text)) {
+      const preparation = await prepareParticipantDetails(action.participant, action.text, continuationId ?? undefined, ctx, confirmation?.responseLanguage);
+      if (confirmation) check(preparation.result.kind === "request" && preparation.result.fingerprint === confirmation.fingerprint && preparation.result.readback === confirmation.readback, "The report or selected participant context changed. Listen to a fresh read-back before confirming.", 409);
+      if ("kind" in preparation.interpreted) {
+        await persistParticipantExchange(action.participant, action.text, preparation.interpreted.answer, action.operationId, preparation.interpreted.language, operationFingerprint, ctx);
+        return getRecoveryPage(action.participant);
+      }
+      prepared = preparation.interpreted;
+      request = preparation.request;
+    } else {
+      const old = await requestById(action.requestId);
       check(old.participant.role === action.participant.role && old.participant.id === action.participant.id, "The clarification belongs to another participant.", 409);
       check(old.status === "clarification", "This request is not awaiting clarification. Send a new report.", 409);
       request = { ...old, version: old.version + 1, status: "interpreting", intent: undefined, question: undefined, error: undefined };
-    } else request = { id: randomUUID(), version: 1, participant: action.participant, originalText: action.text.trim(), english: "Awaiting model interpretation", language: "en", status: "interpreting", simulationAt: { date: ctx.state.clock.date, minute: ctx.state.clock.minute }, createdAt: new Date().toISOString() };
+    }
     const inbound = message(action.participant, ctx.state, "message", action.text.trim(), request.language, { direction: "inbound", requestId: request.id });
-    const saved = await commitRecovery(action.operationId, action, ctx, { requests: [request], messages: [inbound], receipt: { requestId: request.id } });
-    await finishInterpretation(saved.requestId === request.id ? request : await requestById(saved.requestId!));
+    // Classification must not lose a new report because unrelated work completed while the model ran.
+    // Keep the original simulation anchor, but compare the write against the latest shared snapshot.
+    const expected = !confirmation && prepared && !continuationId ? await loadRecoveryContext() : ctx;
+    participantValid(action.participant, expected);
+    if (confirmation && prepared) {
+      const replies = [message(action.participant, ctx.state, "receipt", receipt(prepared.language), prepared.language, { requestId: request.id })];
+      if (prepared.question) replies.push(message(action.participant, ctx.state, "clarification", prepared.question, prepared.language, { requestId: request.id }));
+      await commitRecovery(action.operationId, operationFingerprint, ctx, { requests: [request, prepared], messages: [inbound, ...replies], receipt: { requestId: request.id } });
+    } else {
+      const saved = await commitRecovery(action.operationId, operationFingerprint, expected, { requests: [request], messages: [inbound], receipt: { requestId: request.id } });
+      await finishInterpretation(saved.requestId === request.id ? request : await requestById(saved.requestId!), prepared);
+    }
   } else if (action.action === "reject" || action.action === "clarify") {
     const request = await requestById(action.requestId);
     check(request.version === action.version && ["interpreting", "ready", "manual_review", "clarification"].includes(request.status), "The request changed or was already decided. Refresh before reviewing.", 409);
@@ -170,7 +190,9 @@ export async function previewRecovery(value: unknown): Promise<RecoveryPreview> 
   catch (error) { throw new RecoveryError(error instanceof Error ? error.message : "The selected constraints cannot be planned.", 422); }
   const [explanation, critic] = await Promise.all([explain(plan.options, plan.recommendedId, fleet.incidents, allRules), critique(plan.options, plan.recommendedId, allRules, fleet.incidents)]);
   const approvalToken = pack({ version: 1, expires: Date.now() + 15 * 60 * 1000, context: ctx, plan, requests, targets, weights: weights as unknown as Weights, rules: allRules, preset, explanation: explanation.text });
-  return { options: plan.options, recommendedId: plan.recommendedId, ids: plan.ids, approvalToken, explanation: explanation.text, explanationMeta: { source: explanation.source, model: explanation.model, error: explanation.error, grounded: explanation.grounded }, critic };
+  return { options: plan.options, recommendedId: plan.recommendedId, ids: plan.ids, approvalToken,
+    playback: { before: fleet, proposedVehicles: projectFleet(fleet, plan.state).vehicles },
+    explanation: explanation.text, explanationMeta: { source: explanation.source, model: explanation.model, error: explanation.error, grounded: explanation.grounded }, critic };
 }
 export async function approveRecovery(value: unknown): Promise<RecoveryApproval> {
   check(object(value) && Object.keys(value).every(k => ["approvalToken", "optionId", "operationId"].includes(k)) && typeof value.approvalToken === "string" && typeof value.optionId === "string" && typeof value.operationId === "string" && UUID.test(value.operationId), "Approve a server-issued proposal, selected option and operation identity.");

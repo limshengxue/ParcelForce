@@ -30,6 +30,12 @@
 .recovery-demo-tools .recovery-reset { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
 .recovery-demo-tools .recovery-reset h4 { margin: 0; }
 .recovery-demo-tools .recovery-reset-button { color: var(--danger); border-color: var(--danger); }
+.recovery-demo-tools .recovery-live-voice { display: grid; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 20px; padding-bottom: 16px; }
+.recovery-demo-tools .recovery-live-voice h4, .recovery-demo-tools .recovery-live-voice p { margin: 0; }
+.recovery-demo-tools .recovery-live-voice label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.recovery-demo-tools .recovery-live-voice output { font-variant-numeric: tabular-nums; }
+.recovery-demo-tools .recovery-live-voice input[type="range"] { width: 100%; margin: 0; padding: 0; border: 0; background: transparent; accent-color: var(--info); }
+.recovery-demo-tools .recovery-live-voice input:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
 .recovery-demo-tools .recovery-incident-simulation { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
 .recovery-demo-tools .recovery-incident-simulation h4 { margin: 0; }
 .recovery-demo-tools .recovery-incident-simulation button { min-height: 44px; }

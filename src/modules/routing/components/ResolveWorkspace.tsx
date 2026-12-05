@@ -7,6 +7,7 @@ import { fmtTime } from "@/shared/geo";
 import { useCT } from "@/shared/store/ControlTower";
 import type { AgentStep, Option } from "@/shared/types";
 import type { RecoveryPreview } from "@/modules/recovery/types";
+import type { PlaybackPreferences } from "../playbackTypes";
 import RequestReview from "@/modules/recovery/components/RequestReview";
 import { PRESETS } from "../engine/model";
 import InfoButton from "@/shared/components/InfoButton";
@@ -44,6 +45,7 @@ function SolverBadge({ options }: { options: Option[] }) {
   const appliedFor = useRef<string | null>(null);
   const approvalPending = useRef(false);
   const previewContext = useRef<{ fleet: typeof base; key: string; revision: number } | null>(null);
+  const routePreferences = useRef<PlaybackPreferences>({ mode: "2d", plan: "after", driver: "all", follow: false, speed: 60 });
 
   const affected = base && view ? base.deliveries.filter((d) => view.del[d.id] === "critical" || view.del[d.id] === "delayed").sort((a, b) => (view.del[a.id] === "critical" ? 0 : 1) - (view.del[b.id] === "critical" ? 0 : 1)) : [];
   useEffect(() => { // ?d=DLV-1,DLV-2 or ?d=all (from the Fleet page or an "Ask the tower" suggestion)
@@ -192,11 +194,10 @@ function SolverBadge({ options }: { options: Option[] }) {
             <p style={{ margin: "6px 0 0" }}>{res.critic.review}</p>
           </div>}
           </details>
-          <div className="mapbox" style={{ minHeight: 380 }}>
-            <div style={{ position: "absolute", bottom: 12, left: 12, zIndex: 500, display: "flex", gap: 12, flexWrap: "wrap", padding: "6px 10px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: 13, lineHeight: "20px", pointerEvents: "none" }}><span>Solid line: selected plan</span><span>Dashed line: current plan</span></div>
-            <RouteMap vehicles={view.eff.vehicles} deliveries={(chosen ?? res.options[0]).deliveries} beforeDeliveries={base.deliveries} before={base.plan} after={(chosen ?? res.options[0]).plan} beforeTasks={base.routeTasks} afterTasks={(chosen ?? res.options[0]).routeTasks} focus={new Set(res.ids)} />
+          <div className="mapbox route-preview">
+            <RouteMap fleet={res.playback.before} proposedVehicles={res.playback.proposedVehicles} deliveries={(chosen ?? res.options[0]).deliveries} after={(chosen ?? res.options[0]).plan} afterTasks={(chosen ?? res.options[0]).routeTasks} focus={new Set(res.ids)} previewKey={`${inputKey}:${pick}`} preferences={routePreferences} />
           </div>
-          <small style={{ color: "var(--text-muted)" }}>The map shows the stop order. Road times exclude stops for service. Delivery arrival times use the simulation model.</small>
+          <small style={{ color: "var(--text-muted)" }}>The map shows the stop order. Road times exclude stops for service. Delivery arrival times use the simulation model. Preview only: trucks follow road geometry, with simulation arrival times, waiting and service stops, not live tracking. Playback does not approve a plan or confirm deliveries or handovers.</small>
           <details className="panel resolve-evidence"><summary>Calculation details</summary>
           <div className="panel"><SolverBadge options={res.options} />
             <p>Priority score: J = {PRESETS[preset].w1}·D + {PRESETS[preset].w2}·C + {PRESETS[preset].w3}·G + {PRESETS[preset].w4}·R<InfoButton title="The cost formula (J)"><FormulaInfo w={PRESETS[preset]} /></InfoButton></p>

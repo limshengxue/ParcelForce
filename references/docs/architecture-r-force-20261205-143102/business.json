@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "R-Force: dispatcher-led recovery",
+    "output": "references/docs/architecture-r-force-20261205-143102/business.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "participant", "type": "frontend", "label": "Customer and driver inboxes", "sublabel": "Reports, requests and saved questions", "tag": "Text, dictation or live voice", "pos": [40, 80], "size": [260, 100] },
+    { "id": "review", "type": "frontend", "label": "Dispatcher review", "sublabel": "Clarify, reject or select ready requests", "tag": "Receiving a request is not approval", "pos": [490, 80], "size": [260, 100] },
+    { "id": "preview", "type": "backend", "label": "Compare recovery options", "sublabel": "Shared fleet, policies and J scoring", "tag": "2D / 3D preview is read-only", "pos": [940, 80], "size": [260, 100] },
+    { "id": "approval", "type": "security", "label": "Dispatcher approval", "sublabel": "Exact feasible option; signed proposal", "tag": "15-minute expiry; stale checks", "pos": [940, 410], "size": [260, 100] },
+    { "id": "commit", "type": "database", "label": "Atomic shared save", "sublabel": "Plan, request outcomes, audit and outbox", "tag": "Repeat operation returns its receipt", "pos": [490, 410], "size": [260, 100] },
+    { "id": "notices", "type": "frontend", "label": "Participant updates", "sublabel": "Customer notices; versioned driver routes", "tag": "In-app delivery, not SMS", "pos": [40, 410], "size": [260, 100] },
+    { "id": "driver", "type": "frontend", "label": "Driver follow-through", "sublabel": "Acknowledge; confirm physical tasks", "tag": "Acknowledgement is not handover", "pos": [40, 740], "size": [260, 100] },
+    { "id": "fleet", "type": "database", "label": "Saved fleet and custody", "sublabel": "Confirmed tasks update recorded custody", "tag": "Future-date work stays scheduled", "pos": [490, 740], "size": [260, 100] }
+  ],
+  "connections": [
+    { "id": "save-review", "from": "participant", "to": "review", "label": "Save and interpret", "variant": "emphasis" },
+    { "id": "select-preview", "from": "review", "to": "preview", "label": "Select ready work" },
+    { "id": "review-option", "from": "preview", "to": "approval", "label": "Choose valid option" },
+    { "id": "approve-commit", "from": "approval", "to": "commit", "label": "Approve; checks pass", "variant": "security" },
+    { "id": "deliver-outbox", "from": "commit", "to": "notices", "label": "After commit; retryable" },
+    { "id": "read-instructions", "from": "notices", "to": "driver", "label": "Read current instructions" },
+    { "id": "confirm-custody", "from": "driver", "to": "fleet", "label": "Confirm routed task" },
+    { "id": "persist-fleet", "from": "commit", "to": "fleet", "label": "Save approved plan" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Decisions stay explicit", "items": [
+      "The engine compares delay, transport, congestion and operational changes. Lower J is better; J is not the unweighted RM cost.",
+      "Do nothing is monitor-only and cannot accept selected participant requests. Hard policy and receiving-window failures block approval.",
+      "AI Tower can answer questions and prepare policy or simulation cards. Final actions still require their own buttons."
+    ] },
+    { "dot": "emerald", "title": "Voice and route playback", "items": [
+      "Tower, Customer and Driver support typed questions, dictation and live voice. Dictation stays editable before Send.",
+      "Live voice reads back change requests before submission. Submission is not policy activation, simulation confirmation or route approval.",
+      "Prior / Proposed 3D playback follows simulation ETAs. It cannot move the shared clock, complete a delivery or confirm custody."
+    ] },
+    { "dot": "amber", "title": "Failure and physical work", "items": [
+      "An expired or stale proposal needs a fresh preview. The browser adopts only a confirmed saved snapshot.",
+      "A notice failure does not undo the saved plan. Retry pending notices without planning or applying the solution again.",
+      "Driver acknowledgement records acceptance of the current instruction. Return, collection and handover need separate confirmations."
+    ] },
+    { "dot": "rose", "title": "Prototype and evidence limits", "items": [
+      "Shared selectable demo identities are not private customer or driver accounts. SAP write-back is mock audit text.",
+      "Manual incidents are simulated; TomTom scans require explicit injection. Estimated savings and ETAs are not measured outcomes.",
+      "This is a December 5 working-tree summary, including uncommitted changes. See README.md for source paths; it is not commit-pinned evidence."
+    ] }
+  ]
+}

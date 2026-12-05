@@ -35,14 +35,14 @@ async function request<T>(path: string, body: unknown, signal?: AbortSignal): Pr
     throw new AgentServiceError("The AI service contract is incompatible. Update the application and optimizer service together.");
   return value as T;
 }
-export async function planConversation(input: { request: string; history: { role: "user" | "assistant"; content: string; parts?: MessagePart[] }[]; clarification: Clarification | null; entities: PolicyEntities; resolvedMentions?: ResolvedMention[]; mentionOverview?: boolean }, signal?: AbortSignal): Promise<AgentPlanResponse> {
+export async function planConversation(input: { request: string; history: { role: "user" | "assistant"; content: string; parts?: MessagePart[] }[]; clarification: Clarification | null; entities: PolicyEntities; resolvedMentions?: ResolvedMention[]; mentionOverview?: boolean; responseLanguage?: "en" }, signal?: AbortSignal): Promise<AgentPlanResponse> {
   const output = await request<AgentPlanResponse>("/agents/plan", { version: 1, ...input, capabilities: APPLICATION_CAPABILITIES, incidentTemplates: INCIDENT_CATALOG.map(({ id, category, label }) => ({ id, category, label })) }, signal);
   if (!output.plan || output.plan.version !== 1 || !["policy", "fleet", "clarify", "unsupported"].includes(output.plan.route) || !Array.isArray(output.plan.tools) || output.plan.tools.length > 4 || typeof output.model !== "string")
     throw new AgentServiceError("The AI service returned an invalid plan. No action was applied.");
   return output;
 }
-export async function narrateConversation(requestText: string, results: ChatToolResult[], unsupported: string | null, signal?: AbortSignal, resolvedMentions?: ResolvedMention[], mentionOverview = false): Promise<AgentNarrationResponse> {
-  const output = await request<AgentNarrationResponse>("/agents/narrate", { version: 1, request: requestText, results, unsupported, resolvedMentions, mentionOverview }, signal);
+export async function narrateConversation(requestText: string, results: ChatToolResult[], unsupported: string | null, signal?: AbortSignal, resolvedMentions?: ResolvedMention[], mentionOverview = false, responseLanguage?: "en"): Promise<AgentNarrationResponse> {
+  const output = await request<AgentNarrationResponse>("/agents/narrate", { version: 1, request: requestText, results, unsupported, resolvedMentions, mentionOverview, responseLanguage }, signal);
   if (typeof output.answer !== "string" || !output.answer.trim() || output.answer.length > 10000 || typeof output.model !== "string")
     throw new AgentServiceError("The AI summary was invalid. Verified tool results are still available.");
   return output;
