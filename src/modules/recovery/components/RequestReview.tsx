@@ -3,16 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRecovery } from "../client";
-import type { RecoveryAction, RecoveryRequest, RequestIntent } from "../types";
+import type { RecoveryAction, RecoveryRequest } from "../types";
+import { describeRequestIntent } from "../format";
+import { groupRecoveryQueue } from "../reviewQueue";
 import { fmtTime } from "@/shared/geo";
+import { useDismissDetails } from "@/shared/components/useDismissDetails";
 import "./review.css";
-
-function describe(intent?: RequestIntent): string {
-  if (!intent) return "The request has no confirmed rule yet.";
-  if (intent.type === "reschedule") return `Receiving date ${intent.date}${intent.windowStart != null && intent.windowEnd != null ? `, ${fmtTime(intent.windowStart)}–${fmtTime(intent.windowEnd)} (hard window)` : "; delivery time not yet confirmed"}.`;
-  if (intent.type === "recovery") return "The driver reports that the vehicle is available. The dispatcher must approve this change.";
-  return `${intent.type === "breakdown" ? "Vehicle unavailable" : "Driver delayed"} until ${intent.until.date} ${fmtTime(intent.until.minute)} Malaysia time.`;
-}
 
 const requestStatus: Record<RecoveryRequest["status"], { label: string; next: string }> = {
   interpreting: { label: "Reading request", next: "Wait for the request check before selecting it." },
@@ -24,24 +20,40 @@ const requestStatus: Record<RecoveryRequest["status"], { label: string; next: st
   superseded: { label: "Replaced", next: "Use the latest request from this customer or driver." },
 };
 
-export default function RequestReview({ selected, onSelect, onVersion, onRevision }: {
+export default function RequestReview({ selected, onSelect, onVersion, onRevision, openForReview }: {
   selected: string[];
   onSelect: (ids: string[]) => void;
   onVersion: (version: string) => void;
   onRevision: (revision: number) => void;
+  openForReview: boolean;
 }) {
   const { snapshot, error, loading, refresh, loadMore, mutate } = useRecovery();
-  const clarificationCount = snapshot?.requests.filter((request) => request.status === "clarification").length ?? 0;
+  const groups = groupRecoveryQueue(snapshot?.requests ?? []);
+  const clarificationCount = groups.waiting.length;
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const panel = useDismissDetails();
   const operation = useRef<{ key: string; id: string } | null>(null);
   const selectedKey = selected.join(",");
   const version = snapshot ? selected.map((id) => { const request = snapshot.requests.find((r) => r.id === id); return `${id}:${request?.version ?? "missing"}:${request?.status ?? "missing"}`; }).join(",") : "unavailable";
 
   useEffect(() => { onVersion(version); }, [version, onVersion]);
   useEffect(() => { if (snapshot) onRevision(snapshot.state.revision); }, [snapshot?.state.revision, onRevision]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const details = panel.current;
+    if (!openForReview || !details) return;
+    details.open = true;
+    const review = details.querySelector<HTMLElement>(".recovery-review");
+    if (review) {
+      review.scrollTop = 0;
+      review.focus({ preventScroll: true });
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete("requests");
+    window.history.replaceState(null, "", url);
+  }, [openForReview, panel]);
   useEffect(() => {
     if (!snapshot) return;
     const eligible = selected.filter((id) => snapshot.requests.some((r) => r.id === id && r.status === "ready"));
@@ -75,12 +87,12 @@ export default function RequestReview({ selected, onSelect, onVersion, onRevisio
     {outcome && <p role="status">{outcome}</p>}
   </>;
 
-  return <details className="panel resolve-context">
+  return <details ref={panel} className="panel resolve-context">
     <summary>Customer &amp; driver requests ({snapshot?.requests.length ?? 0}{snapshot?.requestCursor ? "+" : ""})
       {clarificationCount > 0 && <span className="recovery-attention" role="status">{snapshot?.requestCursor ? "At least " : ""}{clarificationCount} {clarificationCount === 1 ? "needs" : "need"} clarification</span>}
     </summary>
-    <div className={"recovery-review"}>
-    <section className="panel" aria-labelledby="recovery-context-heading">
+    <div className="recovery-review" role="region" aria-label="Request review" tabIndex={0}>
+    <section className="panel recovery-incidents" aria-labelledby="recovery-context-heading" data-active={!!snapshot?.fleet.incidents.length}>
       <div className={"recovery-heading"}><h3 id="recovery-context-heading">Active incidents</h3><Link href="/fleet" className="chip">Open Live fleet</Link></div>
       {!snapshot ? <p>{loading ? "Loading saved recovery context…" : "Recovery context is unavailable."}</p> : snapshot.fleet.incidents.length ? <ul>{snapshot.fleet.incidents.map((incident) => <li key={incident.id}>{incident.label}</li>)}</ul> : <p className={"recovery-muted"}>No active incidents. Select a customer or driver request to calculate plans.</p>}
     </section>
@@ -90,7 +102,13 @@ export default function RequestReview({ selected, onSelect, onVersion, onRevisio
       {feedback}
       {loading && !snapshot && <p role="status">Loading shared requests…</p>}
       {snapshot && !snapshot.requests.length && <p>No requests yet. Start a conversation in <Link href="/customer">Customer simulator</Link> or <Link href="/driver">Driver simulator</Link>.</p>}
-      <div className={"recovery-requests"}>{snapshot?.requests.map((request) => {
+      <div className="recovery-requests">{snapshot && [
+        { title: "Needs operator review", requests: groups.review },
+        { title: "Waiting for a reply", requests: groups.waiting },
+        { title: "Other requests", requests: groups.other },
+      ].filter(group => group.requests.length).map(group => <section className="recovery-request-group" key={group.title} aria-label={group.title}>
+        <h4>{group.title}</h4>
+        {group.requests.map((request) => {
         const terminal = ["approved", "rejected", "superseded"].includes(request.status);
         const participant = request.participant.role === "customer" ? snapshot.fleet.deliveries.find((d) => d.id === request.participant.id)?.label : snapshot.fleet.vehicles.find((v) => v.id === request.participant.id)?.driver;
         const status = requestStatus[request.status];
@@ -98,7 +116,7 @@ export default function RequestReview({ selected, onSelect, onVersion, onRevisio
           <div className={"recovery-heading"}><label className={"recovery-selection"}><input type="checkbox" disabled={request.status !== "ready" || busy} checked={selected.includes(request.id)} onChange={(event) => onSelect(event.target.checked ? [...selected, request.id] : selected.filter((id) => id !== request.id))} /><strong>{request.participant.role === "customer" ? "Customer" : "Driver"} · {participant ?? request.participant.id}</strong></label><span className={request.status === "clarification" ? "recovery-attention" : "recovery-request-status"}>{status.label}{request.intent?.type === "breakdown" && !terminal ? " · urgent" : ""}</span></div>
           <small className={"recovery-muted"}>{request.participant.role === "customer" ? "Parcel" : "Vehicle"}: {request.participant.id}</small>
           <dl className="recovery-request-facts">
-            <div><dt>Request</dt><dd>{request.intent ? describe(request.intent) : request.english || "The request has not been interpreted yet. Read the original message below."}</dd></div>
+            <div><dt>Request</dt><dd>{request.intent ? describeRequestIntent(request.intent) : request.english || "The request has not been interpreted yet. Read the original message below."}</dd></div>
             <div><dt>Next step</dt><dd>{status.next}</dd></div>
             {request.question && <div className="recovery-question"><dt>Information needed</dt><dd>{request.question}</dd></div>}
           </dl>
@@ -115,7 +133,8 @@ export default function RequestReview({ selected, onSelect, onVersion, onRevisio
             <button className="chip" disabled={busy} onClick={() => decide(request, "reject")}>Reject request</button>
           </div>}
         </article>;
-      })}</div>
+        })}
+      </section>)}</div>
       {snapshot?.requestCursor && <button className="chip" disabled={loading || busy} onClick={() => { void loadMore().catch((cause: unknown) => setActionError(cause instanceof Error ? cause.message : "More requests could not be loaded.")); }}>Load more requests</button>}
       <p role="status">{selected.length} request{selected.length === 1 ? "" : "s"} selected for this plan.</p>
       {snapshot?.notificationStatus && <div className={"recovery-delivery-status"}><span>Messages: {snapshot.notificationStatus.pending} pending · {snapshot.notificationStatus.failed} failed</span>{(snapshot.notificationStatus.pending > 0 || snapshot.notificationStatus.failed > 0) && <button className="chip" disabled={busy} onClick={() => { void run({ action: "retry_delivery" }); }}>Retry pending messages</button>}</div>}

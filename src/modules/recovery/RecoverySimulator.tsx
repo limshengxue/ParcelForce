@@ -18,19 +18,28 @@ import VoicePlayback from "@/modules/voice/VoicePlayback";
 type Mutate = (action: RecoveryAction) => Promise<RecoveryPage>;
 interface Draft { text: string; requestId: string; operationId: string }
 const requestLabels = { interpreting: "Reading request · not approved", clarification: "More information needed", manual_review: "Manual review needed", ready: "Waiting for dispatcher review", approved: "Approved and saved", rejected: "Rejected", superseded: "Replaced" };
+const taskAnchor = (id: string) => `parcel-task-${id}`;
 
-function RouteStops({ stops, removed, deliveries }: { stops: DriverStop[]; removed?: string[]; deliveries?: Delivery[] }) {
+function RouteStops({ stops, removed, deliveries, routedTaskIds }: { stops: DriverStop[]; removed?: string[]; deliveries?: Delivery[]; routedTaskIds?: ReadonlySet<string> }) {
   const unknownEta = stops.filter(stop => stop.eta === null).length;
   return <>
     {unknownEta > 0 && <p className="recovery-warning">{unknownEta === stops.length ? "ETA is unavailable for all stops." : `ETA is unavailable for ${unknownEta} of ${stops.length} stops.`}</p>}
     {stops.length === 0 ? <p className="recovery-empty">No remaining stops. This instruction replaces the previous route.</p> : <ol className="recovery-stops">{stops.map((stop, index) => <li key={`${stop.kind}:${stop.taskId || stop.deliveryIds.join(",")}:${index}`}>
-      <div className="recovery-line"><strong>{stop.kind === "delivery" ? stop.deliveryIds.join(", ") : stop.kind === "collection" ? "Collect parcels" : "Return to hub"}</strong>{stop.change !== "unchanged" && <span className={`recovery-tag recovery-change-${stop.change}`}>{stop.change === "added" ? "Added stop" : "Order changed"}</span>}</div>
+      <div className="recovery-line">
+        <strong>{stop.kind === "delivery" ? stop.deliveryIds.join(", ") : stop.kind === "collection" ? "Collect parcels" : "Return to hub"}</strong>
+        {stop.change !== "unchanged" && <span className={`recovery-tag recovery-change-${stop.change}`}>{stop.change === "added" ? "Added stop" : "Order changed"}</span>}
+        {stop.taskId && routedTaskIds?.has(stop.taskId) && <a className="recovery-task-link" href={`#${taskAnchor(stop.taskId)}`}>{stop.kind === "return" ? "View return task" : "View handover task"}</a>}
+      </div>
       <p className="recovery-meta">{stop.label}</p>
       {stop.kind !== "delivery" && <p>Parcels: {stop.deliveryIds.join(", ")}</p>}
       {stop.eta !== null ? <p><strong>ETA {fmtTime(stop.eta)} MYT</strong></p> : unknownEta < stops.length && <p className="recovery-attention-text">ETA unavailable</p>}
       {stop.kind === "delivery" && stop.deliveryIds.map(id => {
         const delivery = deliveries?.find(entry => entry.id === id);
-        return delivery && <p key={id}>{stop.deliveryIds.length > 1 ? `${id} · ` : ""}{deliveryWindow(delivery)}{delivery.priority === 3 && <span className="recovery-tag recovery-priority">Priority 3</span>}</p>;
+        return delivery && <p key={id} className="recovery-stop-meta">
+          <span>{stop.deliveryIds.length > 1 ? `${id} · ` : ""}{deliveryWindow(delivery)}</span>
+          <span className="recovery-muted">Tracking {delivery.label}</span>
+          {delivery.priority === 3 && <span className="recovery-tag recovery-priority">Priority 3</span>}
+        </p>;
       })}
     </li>)}</ol>}
     {!!removed?.length && <div className="recovery-removed"><strong>Removed from this instruction</strong><p>{removed.join(", ")}</p><p>Do not deliver these parcels under this route version.</p></div>}
@@ -56,7 +65,7 @@ function TaskConfirmation({ task, participant, mutate, disabled, fleet }: { task
     catch (failure) { setError(failure instanceof Error ? failure.message : "Task confirmation was not saved. Retry this same task."); }
     finally { setBusy(false); }
   };
-  return <li className="recovery-task">
+  return <li className="recovery-task" id={taskAnchor(task.id)} tabIndex={-1}>
     <div className="recovery-line"><strong>{task.kind === "return" ? "Return to hub" : "Collect parcels"}</strong><span className={`recovery-tag${task.status === "pending" ? " recovery-priority" : ""}`}>{needsRoute ? "Needs route" : task.status === "pending" ? task.kind === "return" ? "Confirm after return" : "Confirm after handover" : task.status === "confirmed" ? "Confirmed" : "Replaced"}</span></div>
     <p><span className="recovery-muted">From</span> {place(task.fromId)}</p>
     <p><span className="recovery-muted">To</span> {place(task.toId)}</p>
@@ -77,6 +86,8 @@ function DriverRoute({ snapshot, participant, mutate, loading }: { snapshot: Rec
   const availability = snapshot.state.availability.find((entry) => entry.vehicleId === participant.id);
   const tasks = snapshot.state.tasks.filter((task) => task.vehicleId === participant.id);
   const pending = tasks.filter((task) => task.status === "pending");
+  const previous = tasks.filter((task) => task.status !== "pending");
+  const routedTaskIds = new Set(pending.filter((task) => !taskNeedsRoute(task, snapshot.fleet)).map((task) => task.id));
   const savedStops = snapshot.fleet.plan[participant.id] || [];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -90,13 +101,26 @@ function DriverRoute({ snapshot, participant, mutate, loading }: { snapshot: Rec
     catch (failure) { setError(failure instanceof Error ? failure.message : "The system did not save your confirmation. Retry this route version."); }
     finally { setBusy(false); }
   };
-  return <div className="recovery-context">
+  return <div className="recovery-driver-route">
+    <div className="recovery-driver-overview">
     <section className="recovery-panel" aria-labelledby="driver-route-heading">
       <div className="recovery-line"><h3 id="driver-route-heading">Current route</h3><span className={`recovery-tag${!instruction || !instruction.acknowledgedAt ? " recovery-priority" : ""}`}>{!instruction ? "Awaiting instruction" : instruction.acknowledgedAt ? "Read confirmed" : "Review required"}</span></div>
       <p className="recovery-meta">{vehicle?.plate || participant.id} · {instruction?.stops ? `${instruction.stops.length} stops` : !instruction ? `${savedStops.length} stops` : "Stop details unavailable"} · {formatDate(instruction?.simulationAt.date ?? snapshot.state.clock.date)} · MYT</p>
       {availability && <p className="recovery-warning"><strong>Vehicle unavailable.</strong> {availability.kind === "breakdown" ? "Breakdown" : "Delay"} reported until {formatSimulation(availability.until)}.</p>}
+    </section>
+    <section className={pending.length ? "recovery-panel" : "recovery-task-summary"} aria-labelledby={pending.length ? "driver-tasks-heading" : undefined} aria-label={pending.length ? undefined : "Return and handover status"}>
+      {pending.length ? <>
+        <div className="recovery-line"><h3 id="driver-tasks-heading">Return and handover tasks</h3><span className="recovery-tag recovery-priority">{pending.length} pending</span></div>
+        <p className="recovery-muted">Confirm only after the parcels physically arrive. Route approval does not confirm handover.</p>
+        <ul className="recovery-task-list">{pending.map((task) => <TaskConfirmation key={task.id} task={task} participant={participant} mutate={mutate} disabled={loading} fleet={snapshot.fleet} />)}</ul>
+      </> : <p>No returns or handovers to confirm.</p>}
+      {previous.length > 0 && <details><summary>Previous parcel tasks</summary><ul className="recovery-task-list">{previous.map((task) => <TaskConfirmation key={task.id} task={task} participant={participant} mutate={mutate} disabled fleet={snapshot.fleet} />)}</ul></details>}
+    </section>
+    </div>
+    <section className="recovery-panel" aria-labelledby="driver-stops-heading">
+      <h3 id="driver-stops-heading">Stops in order</h3>
       {instruction ? <>
-        {instruction.stops ? <RouteStops stops={instruction.stops} removed={instruction.removedDeliveryIds} deliveries={instruction.simulationAt.date === snapshot.state.clock.date ? snapshot.fleet.deliveries : undefined} /> : <p className="recovery-warning">Route details are missing. Refresh the page. Contact the dispatcher if the details remain missing. Do not start this route.</p>}
+        {instruction.stops ? <RouteStops stops={instruction.stops} removed={instruction.removedDeliveryIds} routedTaskIds={routedTaskIds} deliveries={instruction.simulationAt.date === snapshot.state.clock.date ? snapshot.fleet.deliveries : undefined} /> : <p className="recovery-warning">Route details are missing. Refresh the page. Contact the dispatcher if the details remain missing. Do not start this route.</p>}
         <details className="recovery-route-details"><summary>Full instruction and task changes</summary><p className="recovery-original" lang={instruction.language}>{instruction.text}</p><p className="recovery-meta">Plan revision {instruction.planRevision} · Received {formatAudit(instruction.createdAt)}</p></details>
         <div className="recovery-ack">
           <p>{instruction.acknowledgedAt ? `Read confirmed ${formatAudit(instruction.acknowledgedAt)}` : "Review the stops and full instruction. Then confirm that you read this route."}</p>
@@ -104,10 +128,14 @@ function DriverRoute({ snapshot, participant, mutate, loading }: { snapshot: Rec
           <small>Read confirmation does not confirm parcel handover. Report any problem in the conversation below.</small>
         </div>
       </> : <>
-        <p className="recovery-route-notice">Saved stop order only. Ask the dispatcher for route instructions. ETA is not available.</p>
+        <p className="recovery-route-notice">Ask the dispatcher for route instructions. These stops show the saved order only.</p>
         {savedStops.length ? <ol className="recovery-stops">{savedStops.map((deliveryId) => {
           const delivery = snapshot.fleet.deliveries.find((entry) => entry.id === deliveryId);
-          return <li key={deliveryId}><div className="recovery-line"><strong>{deliveryId}</strong>{delivery?.priority === 3 && <span className="recovery-tag recovery-priority">Priority 3</span>}</div>{delivery ? <><p className="recovery-meta">Tracking {delivery.label}</p><p>{deliveryWindow(delivery)}</p></> : <p className="recovery-attention-text">Parcel details unavailable. Ask the dispatcher.</p>}</li>;
+          return <li key={deliveryId}>
+            <div className="recovery-line"><strong>{deliveryId}</strong>{delivery?.priority === 3 && <span className="recovery-tag recovery-priority">Priority 3</span>}</div>
+            {delivery ? <p className="recovery-stop-meta"><span>{deliveryWindow(delivery)}</span><span className="recovery-muted">Tracking {delivery.label}</span></p>
+              : <p className="recovery-attention-text">Parcel details unavailable. Ask the dispatcher.</p>}
+          </li>;
         })}</ol> : <p className="recovery-empty">No delivery stops in the saved plan.</p>}
         {!!savedStops.length && <details className="recovery-route-details"><summary>Stop coordinates</summary><ol>{savedStops.map(id => {
           const delivery = snapshot.fleet.deliveries.find(entry => entry.id === id);
@@ -115,11 +143,6 @@ function DriverRoute({ snapshot, participant, mutate, loading }: { snapshot: Rec
         })}</ol></details>}
       </>}
       {error && <p className="recovery-error" role="alert">{error}</p>}
-    </section>
-    <section className="recovery-panel" aria-labelledby="driver-tasks-heading">
-      <div className="recovery-line"><h3 id="driver-tasks-heading">Return and handover tasks</h3><span className={`recovery-tag${pending.length ? " recovery-priority" : ""}`}>{pending.length} pending</span></div>
-      {pending.length ? <><p className="recovery-muted">Confirm only after the parcels physically arrive. Route approval does not confirm handover.</p><ul className="recovery-task-list">{pending.map((task) => <TaskConfirmation key={task.id} task={task} participant={participant} mutate={mutate} disabled={loading} fleet={snapshot.fleet} />)}</ul></> : <p className="recovery-task-empty">Nothing to confirm. No return or handover tasks are pending.</p>}
-      {tasks.some((task) => task.status !== "pending") && <details><summary>Previous parcel tasks</summary><ul className="recovery-task-list">{tasks.filter((task) => task.status !== "pending").map((task) => <TaskConfirmation key={task.id} task={task} participant={participant} mutate={mutate} disabled fleet={snapshot.fleet} />)}</ul></details>}
     </section>
   </div>;
 }
@@ -359,7 +382,7 @@ export default function RecoverySimulator({ role }: { role: Participant["role"] 
       {identities.map((identity) => <option key={identity.id} value={identity.id}>{identity.label}</option>)}
     </select></div>}<p className="recovery-clock">Shared simulation clock<br /><strong>{snapshot ? formatSimulation(snapshot.state.clock) : "Not loaded"}</strong></p></div>
     {error && <div className="recovery-error" role="alert">{error} <button type="button" onClick={() => { interruptVoice(); void refresh(); }} disabled={loading}>Retry / refresh</button></div>}
-    {!snapshot ? <section className="recovery-panel" aria-busy={loading}><p role="status">{loading ? "Loading saved simulator state…" : "Saved data is unavailable. Try to connect again. The system will not replace it with sample data."}</p></section> : !participant ? <p className="recovery-empty">{identities.length ? "Select a participant to open their conversation." : "No saved participant identities are available."}</p> : <div className="recovery-layout">
+    {!snapshot ? <section className="recovery-panel" aria-busy={loading}><p role="status">{loading ? "Loading saved simulator state…" : "Saved data is unavailable. Try to connect again. The system will not replace it with sample data."}</p></section> : !participant ? <p className="recovery-empty">{identities.length ? "Select a participant to open their conversation." : "No saved participant identities are available."}</p> : <div className={`recovery-layout${role === "driver" ? " recovery-layout-driver" : ""}`}>
       {role === "driver" ? <DriverRoute key={selected} snapshot={snapshot} participant={participant} mutate={mutate} loading={loading || voiceBusy} /> : <CustomerSchedule snapshot={snapshot} participant={participant} />}
       <Conversation key={`${role}:${selected}`} participant={participant} snapshot={snapshot} messages={messages} nextCursor={nextCursor} loading={loading} mutate={mutate} loadMore={loadMore} voiceBusy={voiceBusy} voiceLive={voiceLive} voiceGeneration={voiceGeneration} onVoiceBusyChange={setVoiceBusy} onVoiceLiveChange={setVoiceLive} interruptVoice={interruptVoice} />
     </div>}

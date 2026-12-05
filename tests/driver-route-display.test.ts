@@ -7,9 +7,9 @@ import type { RecoveryTask } from "../src/modules/recovery/types";
 const delivery: Delivery = { id: "D1", label: "P1", lat: 0, lng: 0, windowStart: 600, promiseEnd: 720, serviceMin: 5, priority: 3, units: 1, vehicleId: "V1", hubId: "H1", atHub: false, origVehicleId: "V1", origHubId: "H1" };
 
 test("delivery window is a promise, not an invented ETA", () => {
-  assert.equal(deliveryWindow(delivery), "Window 10:00–12:00 MYT");
+  assert.equal(deliveryWindow(delivery), "Receiving window 10:00–12:00 MYT");
   assert.equal(deliveryWindow({ ...delivery, recovery: { date: "2026-12-05" } }), "5 Dec 2026 · Time not agreed");
-  assert.equal(deliveryWindow({ ...delivery, recovery: { date: "2026-12-05", hardWindowEnd: 780 } }), "5 Dec 2026 · Window 10:00–13:00 MYT");
+  assert.equal(deliveryWindow({ ...delivery, recovery: { date: "2026-12-05", hardWindowEnd: 780 } }), "5 Dec 2026 · Receiving window 10:00–13:00 MYT");
 });
 
 test("parcel tasks require their own routed stop and a non-null ETA", () => {

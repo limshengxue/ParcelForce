@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { searchDrivers } from "../src/modules/recovery/driverSelection";
 import { botReplyText } from "../src/modules/recovery/botReply";
+import { groupRecoveryQueue, REVIEW_STATUSES } from "../src/modules/recovery/reviewQueue";
 import { readDeliveryChange } from "../src/modules/routing/components/readDeliveryChange";
 import { sapLine } from "../src/modules/routing/engine/solutionPayload";
 import type { Hub, Vehicle } from "../src/shared/types";
+import type { RecoveryRequest } from "../src/modules/recovery/types";
 
 const hubs: Hub[] = [{ id: "H-KLG", name: "Shah Alam", type: "hub", lat: 0, lng: 0, capacity: 100, load: 0 }];
 const first: Vehicle = { id: "V-KLG-3", hubId: "H-KLG", driver: "Rachel Ádams", plate: "RTX-2993", model: "Van", lat: 0, lng: 0, speedFactor: 1, capacity: 10 };
@@ -52,4 +54,23 @@ test("ordinary replies retain their complete text and paragraph breaks", () => {
   const answer = "Your request was saved.\n\nThe dispatcher will review it.";
   assert.equal(botReplyText(answer), answer);
   assert.equal(botReplyText("Please tell me what is missing. Missing information: an exact date."), "Please tell me what is missing. Missing information: an exact date.");
+});
+
+test("operator review lists urgent breakdowns first and separates requests awaiting replies", () => {
+  const request = (id: string, status: RecoveryRequest["status"], hour: string, intent?: RecoveryRequest["intent"]): RecoveryRequest => ({
+    id, status, version: 1, participant: { role: "driver", id: "V1" }, originalText: "", english: "", language: "en",
+    createdAt: `2026-12-05T${hour}:00:00Z`, simulationAt: { date: "2026-12-05", minute: 600 }, intent,
+  });
+  const queue = [
+    request("ready", "ready", "10"),
+    request("waiting", "clarification", "13"),
+    request("urgent", "ready", "09", { type: "breakdown", until: { date: "2026-12-05", minute: 780 } }),
+    request("manual", "manual_review", "11"),
+    request("saved", "approved", "12"),
+  ];
+  const groups = groupRecoveryQueue(queue);
+  assert.deepEqual(groups.review.map(({ id }) => id), ["urgent", "manual", "ready"]);
+  assert.deepEqual(groups.waiting.map(({ id }) => id), ["waiting"]);
+  assert.deepEqual(groups.other.map(({ id }) => id), ["saved"]);
+  assert.deepEqual(REVIEW_STATUSES, ["ready", "manual_review"]);
 });

@@ -130,6 +130,10 @@ export interface RecoveryPreview {
   options: Option[];
   recommendedId: string;
   ids: string[];
+  scope: {
+    targets: string[];
+    requests: (Pick<RecoveryRequest, "id" | "participant" | "intent"> & { summary: string })[];
+  };
   approvalToken: string;
   /** Read-only simulation inputs, including unapproved driver availability reports. */
   playback: { before: FleetState; proposedVehicles: Vehicle[] };

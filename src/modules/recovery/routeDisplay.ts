@@ -8,7 +8,7 @@ export function deliveryWindow(delivery: Delivery): string {
     return `${formatDate(delivery.recovery.date)} · Time not agreed`;
   }
   const date = delivery.recovery?.date ? `${formatDate(delivery.recovery.date)} · ` : "";
-  return `${date}Window ${fmtTime(delivery.windowStart)}–${fmtTime(delivery.recovery?.hardWindowEnd ?? delivery.promiseEnd)} MYT`;
+  return `${date}Receiving window ${fmtTime(delivery.windowStart)}–${fmtTime(delivery.recovery?.hardWindowEnd ?? delivery.promiseEnd)} MYT`;
 }
 
 export function taskNeedsRoute(task: RecoveryTask, fleet: FleetState): boolean {

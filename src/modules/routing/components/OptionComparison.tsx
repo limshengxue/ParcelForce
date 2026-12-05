@@ -14,7 +14,7 @@ export default function OptionComparison({ options, recommendedId, selectedId, o
   disabled: boolean;
 }) {
   return <section className="panel resolve-comparison" aria-label="Compare plans">
-    <div className="resolve-comparison-heading"><h3>Compare plans</h3><small>{options[0]?.score.n ?? 0} deliveries compared</small></div>
+    <div className="resolve-comparison-heading"><h3>Compare plans</h3></div>
     <div className="resolve-table-scroll" role="region" aria-label="Plan comparison table" tabIndex={0}>
       <table className="resolve-table">
         <thead><tr><th scope="col">Plan</th><th scope="col">On time</th><th scope="col">Not served</th><th scope="col">Cost estimate · RM</th><th scope="col">Changes</th></tr></thead>

@@ -10,6 +10,8 @@
 :is(.recovery-review, .recovery-demo-tools) input:not([type="checkbox"]) { border: 1px solid var(--border); border-radius: 6px; padding: 8px; background: var(--surface); color: var(--text); min-height: 40px; font: inherit; max-width: 100%; }
 .recovery-review input:focus-visible, .recovery-review button:focus-visible, .recovery-review summary:focus-visible, .recovery-review a:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
 .recovery-review .recovery-requests { display: grid; gap: 12px; }
+.recovery-request-group { display: grid; gap: 8px; }
+.recovery-review .recovery-request-group > h4 { margin: 0; color: var(--text-secondary); font-size: 13px; }
 .recovery-review .recovery-request { padding: 14px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
 .recovery-request-status { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
 .recovery-request-facts { margin: 14px 0; display: grid; gap: 12px; }

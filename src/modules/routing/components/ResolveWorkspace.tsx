@@ -8,9 +8,12 @@ import { useCT } from "@/shared/store/ControlTower";
 import type { AgentStep, Option } from "@/shared/types";
 import type { RecoveryPreview } from "@/modules/recovery/types";
 import type { PlaybackPreferences } from "../playbackTypes";
+import { describeRequestIntent } from "@/modules/recovery/format";
 import RequestReview from "@/modules/recovery/components/RequestReview";
+import MapIcon from "@/modules/fleet/components/MapIcon";
 import { PRESETS } from "../engine/model";
 import InfoButton from "@/shared/components/InfoButton";
+import { useDismissDetails } from "@/shared/components/useDismissDetails";
 import AgentTrace from "@/modules/agents/components/AgentTrace";
 import RuleChips from "@/modules/agents/components/RuleChips";
 import OptionComparison from "./OptionComparison";
@@ -20,6 +23,11 @@ import { CriticInfo, FormulaInfo, PolicyInfo, PresetsInfo, RecommendInfo, Solver
 const RouteMap = dynamic(() => import("./RouteMap"), { ssr: false });
 interface Resp extends RecoveryPreview { trace?: AgentStep[] }
 const ICON = { block: "⛔", warn: "⚠", info: "ℹ" } as const;
+const PRIORITY_HINTS: Record<string, string> = {
+  balanced: "Uses the standard weights for delay, transport, hub load, and route changes.",
+  speed: "Favors fewer delays, even if the plan needs more route changes.",
+  cost: "Gives transport costs and route changes more weight.",
+};
 
 function SolverBadge({ options }: { options: Option[] }) {
   const ran = options.filter((o) => o.solver), fb = ran.find((o) => o.solver === "fallback");
@@ -42,6 +50,7 @@ function SolverBadge({ options }: { options: Option[] }) {
   const [requestVersion, setRequestVersion] = useState("");
   const [authorityRevision, setAuthorityRevision] = useState(0);
   const [solveRequest, setSolveRequest] = useState(0);
+  const policyPanel = useDismissDetails();
   const appliedFor = useRef<string | null>(null);
   const approvalPending = useRef(false);
   const previewContext = useRef<{ fleet: typeof base; key: string; revision: number } | null>(null);
@@ -103,9 +112,10 @@ function SolverBadge({ options }: { options: Option[] }) {
     </div>
     {dbWarning && <p role="alert">{dbWarning}</p>}
     <div className="resolve-context-grid">
-    <RequestReview selected={requestIds} onSelect={setRequestIds} onVersion={setRequestVersion} onRevision={setAuthorityRevision} />
-    <details className="panel resolve-policies">
+    <RequestReview selected={requestIds} onSelect={setRequestIds} onVersion={setRequestVersion} onRevision={setAuthorityRevision} openForReview={sp.get("requests") === "review"} />
+    <details ref={policyPanel} className="panel resolve-policies">
       <summary>Active policies · {rules.length} rule{rules.length === 1 ? "" : "s"}</summary>
+      <div className="resolve-policy-content" role="region" aria-label="Active policies and temporary rules" tabIndex={0}>
       <InfoButton title="Policies and special requests"><PolicyInfo /></InfoButton>
       {rules.length ? <RuleChips rules={rules} /> : <small style={{ display: "block", color: "var(--text-muted)", fontSize: 13, lineHeight: "20px", marginTop: 4 }}>No active rules. Add a policy in Flow Bot, or enter a temporary rule below.</small>}
       <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
@@ -117,22 +127,26 @@ function SolverBadge({ options }: { options: Option[] }) {
       {specialInfo?.status === "ready" && <div style={{ marginTop: 6 }}>
         <small style={{ color: "var(--ai)" }}>Rule read by {specialInfo.model}: {specialInfo.rules.length} rule(s) apply until cleared.</small>
         <RuleChips rules={specialInfo.rules} /></div>}
+      </div>
     </details>
     </div>
-    <div className="panel weights">
-      <b style={{ fontSize: 16, lineHeight: "24px" }}>Priority</b><InfoButton title="Priority presets"><PresetsInfo /></InfoButton>
-      {Object.entries(PRESETS).map(([k, p]) => <button key={k} className={`chip ${preset === k ? "on" : ""}`} onClick={() => setPreset(k)}>{p.label}</button>)}
-      <button className="chip" disabled={busy || applying || (!targets.length && !requestIds.length)} onClick={() => setSolveRequest((count) => count + 1)}>Update plans</button>
+    <div className="panel weights resolve-priority">
+      <div className="resolve-priority-title"><b id="resolve-priority-label">Plan priority</b><InfoButton title="Priority presets"><PresetsInfo /></InfoButton></div>
+      <div className="resolve-priority-options" role="group" aria-labelledby="resolve-priority-label" aria-describedby="resolve-priority-hint">
+        {Object.entries(PRESETS).map(([key, { label }]) => <button key={key} type="button" aria-pressed={preset === key} className={`chip ${preset === key ? "on" : ""}`} onClick={() => setPreset(key)}>{label}</button>)}
+      </div>
+      <small id="resolve-priority-hint" className="resolve-priority-hint" role="status">{PRIORITY_HINTS[preset]}</small>
+      <button type="button" className="chip resolve-update-plans" disabled={busy || applying || (!targets.length && !requestIds.length)} onClick={() => setSolveRequest((count) => count + 1)}>Update plans</button>
     </div>
     {res && !busy && !previewIsCurrent && <p role="status">The shared data changed. Select Update plans before approval. New unrelated messages do not update plans.</p>}
 
 
 
     <div className="grid2">
-      <div className="panel resolve-queue">
+      <div className="panel resolve-queue" role="region" aria-label="Affected deliveries" tabIndex={0}>
         <b style={{ fontSize: 16, lineHeight: "24px" }}>Affected deliveries</b>
         {base.incidents.length > 0 && <div className="resolve-incident-summary" aria-label="Active incidents">{base.incidents.map((incident) => <p key={incident.id}>{incident.label}</p>)}</div>}
-        <p className="resolve-selection-count">{targets.length} selected · {selectedVehicleCount} vehicle{selectedVehicleCount === 1 ? "" : "s"}</p>
+        <p className="resolve-selection-count">{targets.length} deliveries selected · {selectedVehicleCount} vehicle{selectedVehicleCount === 1 ? "" : "s"}</p>
         <button className="chip" onClick={() => setSel(affected.map((d) => d.id))} disabled={!affected.length || applying}>Select all affected ({affected.length})</button>
         <div className="resolve-vehicles" role="group" aria-label="Select affected deliveries by vehicle">
           {affectedVehicles.map((vehicleId) => {
@@ -142,7 +156,7 @@ function SolverBadge({ options }: { options: Option[] }) {
               aria-label={`Select affected deliveries for ${vehicleId}`}
               checked={selected === deliveries.length}
               ref={(input) => { if (input) input.indeterminate = selected > 0 && selected < deliveries.length; }}
-              onChange={() => toggleVehicle(vehicleId)} />{vehicleId}<small>{selected}/{deliveries.length}</small></label>;
+              onChange={() => toggleVehicle(vehicleId)} /><MapIcon name="vehicle" />{vehicleId}<small>{selected}/{deliveries.length}</small></label>;
           })}
         </div>
         {affected.length === 0 && <p style={{ color: "var(--text-muted)" }}>No delayed deliveries. Select a ready request above, or simulate an incident on Live fleet.</p>}
@@ -151,7 +165,7 @@ function SolverBadge({ options }: { options: Option[] }) {
             <i className="dot" style={{ background: view.del[d.id] === "critical" ? "var(--danger)" : "var(--warning)" }} />
             <div style={{ flex: 1 }}><b>{d.id}</b><span style={{ marginLeft: 8, color: view.del[d.id] === "critical" ? "var(--danger)" : "var(--warning)", background: view.del[d.id] === "critical" ? "var(--danger-soft)" : "var(--warning-soft)", borderRadius: 999, padding: "2px 8px", fontSize: 13, lineHeight: "20px" }}>{view.del[d.id] === "critical" ? "Critical" : "Delayed"}</span><small>{d.vehicleId} · due {fmtTime(d.promiseEnd)}{p?.eta == null ? " · no arrival time" : ` · ETA ${fmtTime(p.eta)}`}</small></div></label>); })}
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}>
+      <div className="resolve-results" role="region" aria-label="Plans and route details" tabIndex={0}>
         {applying && <div className="panel" role="status">Saving the plan…</div>}
         {lastSolution && <div className="panel" role="status" aria-live="polite" style={{ color: lastSolution.persisted ? "var(--success)" : "var(--warning)" }}>
           <b>{lastSolution.persisted ? `Plan saved · receipt ${lastSolution.id}` : "Plan save not confirmed"}</b>
@@ -161,13 +175,28 @@ function SolverBadge({ options }: { options: Option[] }) {
         {applyError && <div className="panel" role="alert" style={{ color: "var(--danger)" }}>{applyError} <button className="chip" disabled={busy || applying} onClick={() => { void refreshFleet().catch((cause: unknown) => setApplyError(cause instanceof Error ? cause.message : "The system could not load the saved data. Try again.")); }}>Reload saved data</button></div>}
         {!res && <div className="panel" role="status">{busy ? "Calculating plans for your selection…" : "Select affected deliveries or a ready request to calculate plans."}</div>}
         {res && <>
+          {res.scope && (res.scope.targets.length > 0 || res.scope.requests.length > 0) && <section className="panel resolve-scope" aria-labelledby="resolve-scope-heading">
+            <div className="resolve-heading"><h3 id="resolve-scope-heading">Plan scope</h3>{!previewIsCurrent && <small>Previous preview</small>}</div>
+            <ul aria-label="Inputs for these plans" tabIndex={res.scope.requests.length > 3 || res.scope.targets.length > 12 ? 0 : undefined}>
+              {res.scope.targets.length > 0 && <li><strong>Selected {res.scope.targets.length === 1 ? "delivery" : "deliveries"}</strong> · {res.scope.targets.join(", ")}</li>}
+              {res.scope.requests.map(({ id, participant, intent, summary }) => <li key={id}>
+                <strong title={summary || undefined}>{participant.role === "customer" ? "Customer request" : "Driver request"} · {participant.id}</strong>
+                {summary && <InfoButton title={`Request summary for ${participant.id}`} tooltip={summary}><p>{summary}</p></InfoButton>}
+                <span>{describeRequestIntent(intent)}</span>
+              </li>)}
+            </ul>
+          </section>}
           <OptionComparison options={res.options} recommendedId={res.recommendedId} selectedId={pick} onSelect={setPick} disabled={applying || busy} />
-          {chosen && <div className="panel resolve-approval">
+          {chosen && <>
+          <div className="panel resolve-approval">
+            <div className="resolve-approval-main">
+            <div>
             <p className="resolve-decision"><b>{approvedOption === chosen ? "Submitted plan" : "Selected plan"} · {chosen.title}</b><small>{chosen.changes.length} changes · {chosen.score.failed} not served · {chosen.score.onTime}/{chosen.score.n} on time</small></p>
             {chosen.score.failed > 0 && <p className="resolve-risk">{chosen.score.failed} deliveries have no service. Arrange another plan for these deliveries.</p>}
             {chosen.score.peakDriver >= 0.95 && <p className="resolve-risk">Driver capacity is {Math.round(chosen.score.peakDriver * 100)}% used. Check the spare capacity before approval.</p>}
             {chosen.score.peakHub >= 0.95 && <p className="resolve-risk">Hub capacity is {Math.round(chosen.score.peakHub * 100)}% used. Check the remaining space before approval.</p>}
-            <button className="btn" disabled={applying || busy || !previewIsCurrent || (!targets.length && !requestIds.length) || !res.approvalToken || approvedOption === chosen || !!chosen.violations?.length} onClick={async () => {
+            </div>
+            <div className="resolve-approval-actions"><button className="btn" disabled={applying || busy || !previewIsCurrent || (!targets.length && !requestIds.length) || !res.approvalToken || approvedOption === chosen || !!chosen.violations?.length} onClick={async () => {
               if (approvalPending.current || busy || !previewIsCurrent || (!targets.length && !requestIds.length) || !res.approvalToken || approvedOption === chosen || chosen.violations?.length) return;
               const submittedOption = chosen;
               const submittedContext = { targets: [...targets], preset, weights: PRESETS[preset], recommendedId: res.recommendedId, explanation: res.explanation, options: res.options, rules, approvalToken: res.approvalToken };
@@ -179,13 +208,15 @@ function SolverBadge({ options }: { options: Option[] }) {
               } catch (cause) { setApplyError(cause instanceof Error ? cause.message : "The server has not confirmed the plan save. Reload the saved fleet before you retry."); }
               finally { approvalPending.current = false; setApplying(false); }
             }}>
-              {applying ? "Submitting…" : chosen.id === "none" ? "Confirm “Do nothing” (monitor only)" : `Approve and save “${chosen.title}”`}</button><InfoButton title="What approval saves"><WriteBackInfo changes={chosen.changes} /></InfoButton>
+              {applying ? "Submitting…" : chosen.id === "none" ? "Confirm “Do nothing” (monitor only)" : `Approve and save “${chosen.title}”`}</button><InfoButton title="What approval saves"><WriteBackInfo changes={chosen.changes} /></InfoButton></div>
+            </div>
             {chosen.violations?.length ? <small style={{ display: "block", color: "var(--danger)", fontSize: 13, lineHeight: "20px", marginTop: 6 }}>This plan breaks an active policy. Select another plan, or review the policy before approval.</small> : null}
-            <details className="resolve-impact-details"><summary>Review delivery changes ({chosen.changes.length})</summary>
+          </div>
+            <details className="panel resolve-impact-details"><summary>Review delivery changes ({chosen.changes.length})</summary>
               {chosen.changes.map((c) => <small key={c.id} style={{ display: "block", color: "var(--text-muted)", fontSize: 13, lineHeight: "20px", marginTop: 4 }}>{c.id}: {c.text}</small>)}
               <p style={{ color: "var(--text-muted)", fontSize: 13 }}>The system sends updates after it saves the approved plan. Open <Link href="/customer">Customer simulator</Link> or <Link href="/driver">Driver simulator</Link>. A saved message does not confirm that the driver read it. Driver confirmation does not confirm parcel handover.</p>
             </details>
-          </div>}
+          </>}
           <details className="panel resolve-evidence"><summary>Why this plan?</summary>
           <div className="panel"><b style={{ fontSize: 16, lineHeight: "24px" }}>AI recommendation · {res.options.find(option => option.id === res.recommendedId)?.title ?? "No eligible recommendation"}</b><InfoButton title="How the system selects a plan"><RecommendInfo /></InfoButton><p style={{ margin: "6px 0 0" }}>{res.explanation}</p>
           </div>

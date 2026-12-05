@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import DemoTools from "@/modules/recovery/components/DemoTools";
+import { useReviewCount } from "@/modules/recovery/useReviewCount";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 const items = [
   { href: "/fleet", label: "Live fleet", icon: "M3 6h11v11H3z M14 10h4l3 4v3h-7 M5 17v3h3v-3 M16 17v3h3v-3" },
@@ -17,6 +18,7 @@ const items = [
 ];
 export default function Nav() {
   const p = usePathname();
+  const reviewCount = useReviewCount();
   const [collapsed, setCollapsed] = useState(false);
   const [on, setOn] = useState<boolean | null>(null);
   const [llm, setLlm] = useState<{ configured: boolean; model: string } | null>(null);
@@ -43,9 +45,20 @@ export default function Nav() {
       </button>
     </div>
     <div className="nav-content" id="sidebar-content">
-      <div className="nav-links">{items.map((i) => <Link key={i.href} href={i.href} aria-label={i.label} aria-current={p.startsWith(i.href) ? "page" : undefined} title={collapsed ? i.label : undefined} className={p.startsWith(i.href) ? "on" : ""}>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d={i.icon} /></svg><span className="nav-label">{i.label}</span>
-      </Link>)}</div>
+      <div className="nav-links">{items.map((i) => {
+        const active = p.startsWith(i.href);
+        const link = <Link key={i.href} href={i.href} aria-label={i.label} aria-current={active ? "page" : undefined} title={collapsed ? i.label : undefined} className={active ? "on" : ""}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d={i.icon} /></svg><span className="nav-label">{i.label}</span>
+        </Link>;
+        if (i.href !== "/routes") return link;
+        const reviewLabel = reviewCount === 1 ? "1 request needs operator review" : `${reviewCount} requests need operator review`;
+        return <div key={i.href} className="nav-route-item">
+          {link}
+          {reviewCount !== null && reviewCount > 0 && <Link href="/routes?requests=review" scroll={false} className="nav-review-badge" aria-label={reviewLabel} title={reviewLabel}>
+            {reviewCount > 99 ? "99+" : reviewCount}
+          </Link>}
+        </div>;
+      })}</div>
       <div className="nav-footer">
         <div className="nav-utilities" role="group" aria-label="Display and demo tools">
           <DemoTools />

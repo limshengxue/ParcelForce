@@ -190,7 +190,12 @@ export async function previewRecovery(value: unknown): Promise<RecoveryPreview> 
   catch (error) { throw new RecoveryError(error instanceof Error ? error.message : "The selected constraints cannot be planned.", 422); }
   const [explanation, critic] = await Promise.all([explain(plan.options, plan.recommendedId, fleet.incidents, allRules), critique(plan.options, plan.recommendedId, allRules, fleet.incidents)]);
   const approvalToken = pack({ version: 1, expires: Date.now() + 15 * 60 * 1000, context: ctx, plan, requests, targets, weights: weights as unknown as Weights, rules: allRules, preset, explanation: explanation.text });
-  return { options: plan.options, recommendedId: plan.recommendedId, ids: plan.ids, approvalToken,
+  const scope = { targets, requests: requests.map(({ id, participant, intent, english }) => {
+    const text = english?.trim().replace(/\s+/g, " ") ?? "";
+    const summary = text.length > 220 ? `${text.slice(0, 219).trimEnd()}…` : text;
+    return { id, participant, intent, summary };
+  }) };
+  return { options: plan.options, recommendedId: plan.recommendedId, ids: plan.ids, scope, approvalToken,
     playback: { before: fleet, proposedVehicles: projectFleet(fleet, plan.state).vehicles },
     explanation: explanation.text, explanationMeta: { source: explanation.source, model: explanation.model, error: explanation.error, grounded: explanation.grounded }, critic };
 }
