@@ -1,91 +1,164 @@
-# R-Force architecture guide
+# R-Force implementation guide
 
-[Open the interactive architecture diagram](architecture-r-force-20261203-123358/r-force.html)
+[Open the Business, Technical and Deployment guide](index.html)
 
-This guide describes the implemented prototype, not the planned production system. Source evidence is pinned to commit `899a1ddb9c7792fa316ba83718a8658ddeb659ca` in [UltimateParcelSolution](https://github.com/WJG01/UltimateParcelSolution/tree/899a1ddb9c7792fa316ba83718a8658ddeb659ca). The diagram includes links to the source ranges that support each component.
+Updated **2026-12-05** against the current working tree of [ParcelForce](https://github.com/limshengxue/ParcelForce). The checkout base is `15bcdfe52c4057156d60d79c05a5672354116e21`. Recovery, voice and route-playback changes include uncommitted files, so this guide does **not** claim that all described behavior exists at that commit. Source links below refer to this checkout.
 
 ## Documentation
 
-- [Project overview](../README.md)
-- [Business logic and scenario results](../BUSINESS_LOGIC.md)
-- [Demo user manual](../USER_MANUAL.md)
-- [Handoff specification](../SPEC.md)
-- [Diagram specification](architecture-r-force-20261203-123358/candidate.json)
-- [Validation and browser receipt](architecture-r-force-20261203-123358/r-force.finalize-summary.json)
+- [Current project setup and feature guide](../../README.md)
+- [Current business diagram](architecture-r-force-20261205-143102/business.html) · [specification](architecture-r-force-20261205-143102/business.json)
+- [Current technical diagram](architecture-r-force-20261205-143102/technical.html) · [specification](architecture-r-force-20261205-143102/technical.json)
+- [Business validation receipt](architecture-r-force-20261205-143102/business.finalize-summary.json) · [technical validation receipt](architecture-r-force-20261205-143102/technical.finalize-summary.json)
+- Earlier project context: [overview](../README.md), [business logic and historical scenario results](../BUSINESS_LOGIC.md), [demo manual](../USER_MANUAL.md), [handoff specification](../SPEC.md). These older documents are not the current feature inventory.
+
+The current diagrams summarize inspected working-tree code. They have no commit-pinned source-evidence claim. Their receipts check the generated artifacts, not the runtime behavior of the app. The [older pinned diagram](architecture-r-force-20261203-123358/r-force.html) and its receipts remain unchanged as historical artifacts.
+
+## Built now
+
+| Surface | Current behavior |
+| --- | --- |
+| Live fleet (`/fleet`) | Globe and 2D map, delivery status, route geometry and instructions, manual incident simulation, and on-demand TomTom incident scans. |
+| Route optimizer (`/routes`) | Active incidents, customer/driver request review, combined recovery options, policy checks, 2D comparison, read-only 3D playback, and explicit route approval. |
+| AI Tower (`/tower`) | Unified fleet and policy chat, validated entity mentions, verified tool results, clarification, signed action cards, shared saved history, and asynchronous headings. |
+| Manage Policy (`/policies`) | Inspect, enable/disable and delete standing policies. New policy activation needs explicit confirmation. |
+| Customer and Driver simulators (`/customer`, `/driver`) | Shared participant inboxes, typed information questions and recovery requests, clarification, saved notices and versioned driver instructions. Drivers separately acknowledge instructions and confirm custody tasks. |
+| Voice | Dictation, live conversation and saved-reply playback in Tower and both simulators. Voice submits reviewed requests; it does not perform final operational approvals. |
+| Demo Tools | Shared Malaysia-time simulation clock, traffic scan/injection/refresh/clearing, and a confirmed demo-data reset. Reset is destructive shared-demo maintenance, not a deployment step. |
 
 ## Runtime responsibilities
 
 | Component | Responsibility | Source |
 | --- | --- | --- |
-| Browser workspace | Displays Fleet, Resolve and Tower views. Holds the current fleet state, active policies and one-off rules. Applies an approved option locally. | [ControlTower](../../src/shared/store/ControlTower.tsx#L27-L94), [ResolveWorkspace](../../src/modules/routing/components/ResolveWorkspace.tsx#L29-L57) |
-| Next.js API and routing engine | Builds and scores candidate plans. Applies policy constraints. Runs the Critic and Recommender after the solver step. | [Options API](../../src/app/api/options/route.ts#L11-L22), [options engine](../../src/modules/routing/engine/options.ts#L15-L61) |
-| Python optimizer | Receives a VRPTW problem at `POST /optimize`. Uses OR-Tools for capacity constraints, soft delivery deadlines, allowed drivers and optional dropped stops. | [FastAPI entry](../../services/optimizer/main.py#L16-L21), [solver](../../services/optimizer/solver.py#L9-L61) |
-| LLM endpoint | Uses an OpenAI-compatible chat API for rule compilation, explanations, risk commentary, Tower planning and customer drafts. It does not choose the lowest-cost plan. | [Chat and explanation](../../src/modules/routing/engine/explain.ts#L7-L62), [policy agent](../../src/modules/agents/policyAgent.ts#L39-L49), [Tower agent](../../src/modules/agents/towerAgent.ts#L49-L90) |
-| Browser data repository | Reads reference data, the latest plan, active incidents and policies directly from Supabase. Uses built-in mock data when the browser client is not configured. | [Read-only repository](../../src/lib/supabase/repo.ts#L7-L48) |
-| Server persistence | Uses a server-only privileged client. Stores decisions, actions, policies and agent runs. Updates delivery assignments, hub loads, plan snapshots and issue status. | [Database writes](../../src/lib/supabase/db.ts#L42-L70), [policies and traces](../../src/lib/supabase/db.ts#L100-L117), [server client](../../src/lib/supabase/server.ts#L3-L9) |
+| Browser and shared state | Load saved recovery snapshots; adopt fleet changes only after a confirmed save. Without browser database configuration, show a view-only mock fleet. | [ControlTower](../../src/shared/store/ControlTower.tsx#L47-L84), [confirmed apply](../../src/shared/store/ControlTower.tsx#L136-L159) |
+| Next.js API and routing engine | Load authoritative state, validate policies and selected requests, build options, score them, issue signed proposals, and verify approval. | [preview and approval](../../src/modules/recovery/server.ts#L171-L225), [options engine](../../src/modules/routing/engine/options.ts#L34-L127) |
+| Python FastAPI | Run OR-Tools, native-schema Tower planner/narrator agents, and the durable saved-chat heading worker. Agent endpoints require a server token and reject browser Origin headers. | [entry and lifespan](../../services/optimizer/main.py#L17-L78), [agent authentication](../../services/optimizer/agents.py#L68-L82) |
+| Server persistence | Use server-only credentials and RPCs. Recovery commit checks shared context and atomically stores operational changes, audit rows and pending notifications. | [RPC adapter](../../src/modules/recovery/persistence.ts), [recovery migration](../../supabase/migrations/20261204044538_customer_driver_recovery.sql) |
+| Text models | Interpret supported intent and produce narration, explanations and messages. Next.js adapters and Python native-schema agents have different failure contracts. The model does not choose the lowest-J plan. | [native agents](../../services/optimizer/agents.py#L236-L284), [routing explanations](../../src/modules/routing/engine/explain.ts), [participant assistant](../../src/modules/recovery/participantAssistant.ts) |
+| Navigation providers | TomTom or OSRM supplies road geometry and driving instructions. OpenStreetMap supplies map tiles. Sea display uses the configured port/corridor data. | [road adapter](../../src/modules/navigation/server.ts#L95-L168), [sea connections](../../src/modules/navigation/seaConnections.ts#L64-L83) |
+| OpenAI voice | Next.js owns admission, transcription, saved turn receipts and playback requests; WebRTC carries live browser audio. Completed text goes through the normal Tower or recovery path. | [configuration](../../src/modules/voice/config.ts), [session endpoint](../../src/app/api/voice/session/route.ts), [turn orchestration](../../src/modules/voice/turnServer.ts) |
 
-The API layer and persistence layer run in the same Next.js application. They are separate diagram nodes to show which code owns database writes. No queue, separate agent worker, live incident feed or real SAP service is asserted by this diagram.
+Next.js and Python are **two processes**, not one deployment unit. The Python heading worker runs inside FastAPI; no separate queue service is required.
 
-## Dispatcher journey
+## Recovery and approval
 
-1. **Load the fleet.** The browser reads hubs, lanes, vehicles, deliveries, the latest plan, incident types, active incidents and policies. If a configured database returns no hubs, the provider loads the mock fleet and disables its persistence calls. See [initialization](../../src/shared/store/ControlTower.tsx#L38-L53).
-2. **Simulate a disruption.** A manual or random incident changes browser state. The provider detects affected deliveries and submits the incident and issues to `/api/incidents`. See [incident injection](../../src/shared/store/ControlTower.tsx#L68-L85).
-3. **Resolve selected deliveries.** Resolve sends the fleet state, selected targets, preset weights and combined rules to `/api/options`. A target, preset, state or rule change starts a new evaluation. See [request construction](../../src/modules/routing/components/ResolveWorkspace.tsx#L48-L57).
-4. **Build candidate plans.** The engine scores the current plan as the baseline, then builds re-sequence and re-assign options. It adds hub redirect only when a target hub is down or congested and an eligible alternative exists. See [option generation](../../src/modules/routing/engine/options.ts#L15-L61).
-5. **Review the result.** The API runs Recommender and Critic in parallel after option generation. It returns scores, recommendation, explanation, flags and agent trace. Agent-run persistence is best effort. See [options pipeline](../../src/app/api/options/route.ts#L12-L21).
-6. **Approve or hold.** The dispatcher can choose an option. The UI disables approval when that option has policy violations. Approval applies the option to local state, adds mock SAP log lines, then submits the solution payload to `/api/solutions`. Local state changes do not wait for database success. See [approval control](../../src/modules/routing/components/ResolveWorkspace.tsx#L130-L144) and [apply](../../src/shared/store/ControlTower.tsx#L87-L93).
+```text
+Participant message -> save -> interpret -> ready / clarify / manual review
+                                            |
+Dispatcher selects ready requests or affected parcels
+  -> server loads saved fleet + active policies
+  -> compare options -> signed 15-minute proposal
+  -> dispatcher approves an exact feasible option
+  -> verify signature, expiry and unchanged shared context
+  -> atomic plan + audit + request outcomes + notification outbox
+  -> deliver simulator notices -> return confirmed snapshot
+       -> retry unfinished delivery only if needed
+```
 
-## Decision rules
+1. **Receive and review.** Customer/driver messages are saved before interpretation. Unsupported or failed interpretation needs manual review; ambiguous input needs clarification. Information questions use saved participant facts and do not create recovery requests.
+2. **Preview.** `/api/options` accepts selected IDs, weights, rules, request IDs and preset, not a browser-supplied fleet. The server adds current active policies. Selected requests must still be ready.
+3. **Compare.** The engine builds a baseline, re-sequence and re-assign options, plus hub redirect when an eligible alternative exists. Receiving windows, vehicle availability, scheduled dates and physical custody constrain recovery.
+4. **Approve.** `/api/solutions` accepts `approvalToken`, `optionId` and `operationId`. It verifies the reviewed option and token. The database transaction rejects changed shared context. The same completed operation returns its saved receipt rather than applying again.
+5. **Adopt and notify.** The browser adopts only a confirmed saved snapshot. Customer updates and versioned driver routes are delivered to simulator inboxes after commit. A delivery failure does not undo the plan; retry pending notices without rerunning optimization.
+6. **Confirm physical work.** Acknowledgement accepts the current driver instruction; it does not move a parcel. Return, collection and handover require separate task confirmations. Future-date parcels stay scheduled without an invented ETA.
 
-The engine evaluates every option with `J = w1*D + w2*C + w3*G + w4*R`. The terms cover SLA delay, transport, hub congestion and operational changes. Lower J is better. J is a weighted score; it is not the same as the unweighted RM cost.
+**Do nothing** is monitor-only: it cannot accept selected participant requests. Changing the shared simulation clock can make an approved repair estimate available, but it does not approve a new route. There is no separate customer acceptance gate after dispatcher approval.
 
-- Active policies and one-off rules affect weights, eligible drivers, capacities and option checks.
-- Options with hard policy violations are excluded from recommendation.
-- The best valid option must improve J by at least `STATUS_RULES.minSavingRM`, currently `1`. Otherwise the engine recommends `none`.
-- The Python solver searches over transport, delay and reassignment costs. The TypeScript engine then evaluates the complete J score, including congestion.
-- OR-Tools has a two-second search limit. The result is not a guarantee of a global optimum.
+Sources: [recovery server](../../src/modules/recovery/server.ts), [planning](../../src/modules/recovery/planning.ts), [notifications](../../src/modules/recovery/messaging.ts), [participant assistant](../../src/modules/recovery/participantAssistant.ts).
 
-Sources: [candidate scoring and selection](../../src/modules/routing/engine/options.ts#L15-L61), [threshold](../../src/config/simulation.ts#L59), [Python objective and search](../../services/optimizer/solver.py#L1-L49).
+## Decision rules and route preview
 
-## Agent control and limits
+The engine evaluates `J = w1*D + w2*C + w3*G + w4*R`: delay, transport, congestion and operational change. Lower J is better. J is a weighted score, not the unweighted **Real cost RM**.
 
-- **Policy agent:** compiles text to validated rules. Compilation is a preview; activation is a separate action. If the LLM fails or has no key, a limited keyword parser is used. See [policy endpoint](../../src/app/api/agents/policy/route.ts#L7-L15) and [compiler](../../src/modules/agents/policyAgent.ts#L22-L49).
-- **One-off constraints:** combine with active policies. Despite the name, they remain active for later resolves in the current workspace until cleared. See [rule combination](../../src/shared/store/ControlTower.tsx#L51-L52) and [UI behavior](../../src/modules/routing/components/ResolveWorkspace.tsx#L90-L95).
-- **Recommender and Critic:** describe the deterministic result. Their generated numbers are checked against supplied facts; failed checks use template or rule text. Critic flags are not a separate server approval gate. See [explanation](../../src/modules/routing/engine/explain.ts#L44-L62), [critic](../../src/modules/agents/criticAgent.ts#L8-L39) and [approval button](../../src/modules/routing/components/ResolveWorkspace.tsx#L130-L133).
-- **Ask the tower:** selects read-only tools and explains their results. It can suggest a Resolve action or an incident simulation; it does not apply either automatically. The endpoint may still write an audit record of the query. See [Tower orchestration](../../src/modules/agents/towerAgent.ts#L49-L90) and [query audit](../../src/app/api/agents/tower/route.ts#L6-L14).
-- **Comms agent:** drafts English, Bahasa Malaysia or Chinese notices from the selected plan. Drafting does not require prior approval in the current UI. It sends no customer messages. Do not assume that the recommendation's numeric grounding check also runs on Comms output. See [draft request and controls](../../src/modules/routing/components/ResolveWorkspace.tsx#L68-L73), [draft-only display](../../src/modules/routing/components/ResolveWorkspace.tsx#L136-L144) and [Comms implementation](../../src/modules/agents/commsAgent.ts#L21-L34).
+- Active policies and workspace one-off rules affect weights, eligible drivers, capacities and option validity. One-off rules remain until cleared; they are not automatically consumed by one resolve.
+- Hard-rule violations exclude an option from recommendation and approval.
+- When a valid baseline exists, a fix normally must improve J by at least `STATUS_RULES.minSavingRM` (`1`). If the baseline is invalid, the engine can recommend a feasible alternative without that saving. Recovery can also make Do nothing invalid for selected requests.
+- OR-Tools searches candidate routes with a two-second limit; Next.js evaluates the full J score. This is not a global-optimum guarantee.
+- The solver call has an eight-second HTTP timeout. A failed call uses the labeled TypeScript greedy fallback. With no available vehicles, the wrapper returns all stops dropped without calling Python.
+
+**Road maps are not the scoring model.** The server selects TomTom when a routing key is present, otherwise OSRM, unless `ROAD_ROUTING_PROVIDER` overrides it. Routes are cached for six hours, temporary provider failures retry once within a 45-second total budget, and road snapping is bounded to 5 km. Provider times do not replace simulated costs or delivery ETAs. Use a self-hosted OSRM endpoint for sustained usage.
+
+**3D playback** compares Prior and Proposed plans with a driver filter, follow mode, time slider, Play/Pause, Restart and 1×–120× speed. It starts paused at 60× and follows simulation ETAs, waiting and service time, not live GPS. Switching plans pauses at the same time; changing driver keeps playback running. Missing road geometry stays stationary with a warning; a renderer failure returns to 2D. Playback cannot change the shared clock, approve a plan, record delivery or confirm custody.
+
+The configured Shah Alam–Kuching display uses road → departure port → sea → arrival port → road. It is not a cross-sea road request or an implemented sailing schedule in the optimizer.
+
+Sources: [candidate selection](../../src/modules/routing/engine/options.ts#L125-L127), [solver wrapper](../../src/modules/routing/engine/solver.ts#L146-L158), [cost settings](../../src/config/simulation.ts#L18-L59), [map controls](../../src/modules/routing/components/RouteMap.tsx), [playback engine](../../src/modules/routing/playback.ts).
+
+## AI Tower, policies and history
+
+- Next.js obtains a typed plan from Python, validates references, runs bounded read-only tools, and checks narrated numbers against deterministic results. If narration fails, verified cards can remain visible without an invented answer or executable actions.
+- Policy intent must fit a supported capability. Unresolved or unsupported clauses block the whole policy; there is no keyword-parser fallback for Tower.
+- Policy activation and incident simulation use signed **10-minute** confirmation cards. Resolve handoff opens the normal route review path; it does not approve a plan. Expired, stale and historical cards cannot authorize a new action.
+- `@` mentions search current records without an AI call. A message supports up to 10 tags; stale entities or changed assignments block Send and keep the draft for correction.
+- Shared history saves user submissions and run boundaries, not every token. Repeated submissions replay a run; overlapping browser sessions can fork from a saved snapshot. Unsaved-result recovery pauses new submissions; **Retry save** need not call the model again.
+- The Python worker generates a heading after the first saved message and after completed replies 5, 10, 15, etc. Each claimed job gets one model attempt. A failed heading keeps its prior text or preview; later completed replies, not a timer or manual retry, can queue another attempt.
+- All visitors share the archive. Deleting a chat does not undo activated policies, incidents or approved recoveries.
+
+Sources: [chat orchestration](../../src/modules/agents/chatServer.ts), [signed actions](../../src/modules/agents/chatActions.ts), [Tower UI](../../src/modules/agents/components/TowerWorkspace.tsx), [heading worker](../../services/optimizer/heading_worker.py).
+
+## Voice and participant conversations
+
+Tower, Customer and Driver share a voice launcher beside **Send**. Supported voice browsers are desktop Chrome and Edge on HTTPS or localhost, with microphone permission.
+
+- **Dictate message** records speech and appends recognized text without replacing existing text or tags. Review it, then use normal Send.
+- **Start voice mode** opens a focused voice frame. Completed utterances send directly; replies play automatically. Speaking can interrupt playback. Change requests and proposals are read back before voice confirmation submits them for review.
+- Voice cannot activate policies, confirm simulations, approve routes, acknowledge driver instructions or confirm custody. Those actions still need their existing buttons.
+- English, Bahasa Malaysia, Mandarin and mixed speech use automatic detection with a manual language override. Typed participant information questions use the same saved facts.
+- **Mute** stops live microphone transmission. **End voice** releases capture and playback. Leaving/hiding the page, changing participant or starting a new Tower chat ends voice. Restart explicitly; no live turn is automatically replayed.
+- After an uncertain submission, use **Check saved outcome** or inspect saved history before repeating it. **Reconnect** does not authorize replay.
+
+Voice credentials use `OPENAI_VOICE_API_KEY`, then `OPENAI_API_KEY`, then `LLM_API_KEY` only for the exact OpenAI text endpoint. Third-party text keys are not reused. Current defaults use `gpt-realtime-2.1`, `gpt-transcribe` and voice `marin`; recorded dictation requires `gpt-transcribe`. Voice does not replace the text-model or Python configuration.
+
+Default limits: 15-minute live session, two-minute idle/recording limits, 8 MiB recording payload, three concurrent live sessions, and API admission limits of 10 per minute per browser session and 60 globally. These are not authenticated-user quotas or a hard spending cap.
+
+OpenAI processes audio. The app saves submitted text and completed exchanges in shared histories, not original recordings or generated playback audio. This does not claim disabled provider retention. Saved simulator messages use database sequence order, including messages with the same timestamp.
+
+Sources: [voice configuration](../../src/modules/voice/config.ts), [voice controls](../../src/modules/voice/VoiceControls.tsx), [voice turns](../../src/modules/voice/turnServer.ts), [participant assistant](../../src/modules/recovery/participantAssistant.ts), [message ordering](../../src/modules/recovery/messageHistory.ts).
 
 ## Configuration and failure behavior
 
 | Condition | Implemented behavior |
 | --- | --- |
-| Browser Supabase URL or publishable key is missing | The read-only repository uses built-in mock data. |
-| Configured browser data returns no hubs | The provider shows a warning, uses the mock fleet and suppresses its persistence calls. |
-| Server Supabase URL or secret key is missing | Server write functions return `persisted: false`. Browser and server configuration are independent. |
-| Optimizer returns an error, is unreachable or exceeds the eight-second HTTP timeout | The Next.js solver wrapper runs the local TypeScript greedy solver and reports the fallback reason. |
-| No available vehicles | The solver wrapper returns all stops as dropped without calling the optimizer. |
-| LLM is absent, fails or produces rejected output | The relevant agent uses its parser, rule-based, offline or template fallback. Free-text understanding is limited in offline mode. |
+| Browser Supabase configuration is absent | View-only mock fleet; no fake successful plan or message save. |
+| Shared database read/write fails | Show an error or unconfirmed save; do not replace the fleet with an optimistically applied plan. |
+| Optimizer is absent, fails or times out | Labeled greedy routing fallback; this does not replace Python's Tower agents. |
+| Native-schema model or Python agent service fails | Tower fails explicitly. No weaker model, provider or keyword fallback. Planner/narrator allow at most one schema repair; heading generation allows one attempt. |
+| Recommendation or critique model fails | Grounded recommendation template or rule-based critique remains available. This is not approval. |
+| Participant interpretation fails | Manual review, not a guessed constraint. |
+| Notice delivery fails after plan commit | Saved plan remains active; unfinished outbox delivery can be retried. |
+| Road geometry is unavailable | Display warnings/omit unavailable road paths; do not invent a drivable connection. |
+| Voice credentials or browser support are absent | Use text. |
 
-Sources: [browser config](../../src/lib/supabase/client.ts#L3-L9), [mock repository](../../src/lib/supabase/repo.ts#L19-L48), [empty-data guard](../../src/shared/store/ControlTower.tsx#L38-L53), [server config](../../src/lib/supabase/server.ts#L5-L9), [write result](../../src/lib/supabase/db.ts#L42-L43), [solver fallback](../../src/modules/routing/engine/solver.ts#L49-L62), [policy fallback](../../src/modules/agents/policyAgent.ts#L39-L49), [Tower fallback](../../src/modules/agents/towerAgent.ts#L49-L90).
+Use [`.env.example`](../../.env.example) for the current variable names. The example sets `LLM_TIMEOUT_MS=45000`; code defaults can differ. Never put server secrets in `NEXT_PUBLIC_*`.
 
-## Trust and persistence limits
+## Deployment
 
-**Approval is a UI control, not a server authorization boundary.** `/api/solutions` forwards the supplied payload to `recordSolution`. This path does not independently verify approval or recompute policy eligibility. The privileged server client bypasses RLS. Do not treat this prototype path as a production authorization design. See [solution endpoint](../../src/app/api/solutions/route.ts#L4-L7) and [server client](../../src/lib/supabase/server.ts#L3-L9).
+[Open the deployment view](index.html#deployment) for commands, environment settings, acceptance steps and hosting sources. Hosting information in that view was checked on **2026-12-05**; app capacity was not measured.
 
-**Solution persistence is not one database transaction.** `recordSolution` inserts the solution first, then related audit rows, issues, delivery and hub updates, the plan snapshot and incident status. It deletes the new solution if the early child-row writes fail. A later failure can leave partial updates. The UI's local state is already changed when the persistence request starts. See [write order](../../src/lib/supabase/db.ts#L42-L70) and [local-first apply](../../src/shared/store/ControlTower.tsx#L87-L93).
+- **Simplest full-app option:** two Railway services, one for Next.js and one for Python. Keep the existing Supabase project. Python is required for AI Tower and runs the heading worker.
+- **Railway cost:** Free includes $5/month in usage credits, 0.5 GB RAM per service and sleeping services. This is not a verified capacity fit. Heading-worker database traffic can prevent sleep. Hobby costs $5/month with $5 included usage; excess usage costs extra. A new-account trial is separate: $5 once for 30 days.
+- **GitHub Pages:** can host this self-contained static guide, not Next.js APIs or Python.
+- **ChatGPT Sites:** needs a repository compatibility check and separate Python planning. OpenAI states hosting is free through January 31, 2027, then plan allowances and overage charges apply. Building/editing uses Codex allowance; external APIs remain separately billed.
 
-**SAP write-back is only a mock log.** `sapLine` creates a string that resembles a PATCH request and explicitly marks it as mock. The browser displays that string; this is not evidence of a real SAP request. See [mock line construction](../../src/modules/routing/engine/solutionPayload.ts#L5-L7).
+Apply required migrations to the existing project before enabling features. See the [root setup guide](../../README.md#6-try-it). Voice adds [voice persistence](../../supabase/migrations/20261205031954_voice_service.sql), [participant exchanges](../../supabase/migrations/20261205032022_participant_conversation_exchanges.sql) and [message ordering](../../supabase/migrations/20261205040212_recovery_message_order.sql). Do not reset or reseed shared data to deploy. The reset feature needs the [safe-delete migration](../../supabase/migrations/20261205014916_reset_demo_safe_deletes.sql) and explicit shared-data deletion confirmation.
 
-## Diagram artifacts and regeneration
+Use an external access gate for both pages and API routes before sharing. Demo identities are not private accounts. Signed proposals, browser IDs and the server's RLS-bypassing credential do not provide end-user authorization. Keep Python private: agent endpoints authenticate requests, but `/optimize` is not an end-user access boundary.
 
-The diagram is static by default: trace motion is not enabled. Keep the HTML, candidate and receipts together in `architecture-r-force-20261203-123358/`.
+**SAP write-back is only mock audit text.** [The payload builder](../../src/modules/routing/engine/solutionPayload.ts) does not call a real SAP service. Customer/driver inbox delivery is simulated; no real SMS or WhatsApp integration is asserted.
 
-From the repository root, run the installed Archify CLI with the paths below. Replace `<archify-cli>` with the installed skill's `bin/archify.mjs` path:
+Sources: [Railway pricing](https://railway.com/pricing), [Railway monorepos](https://docs.railway.com/deployments/monorepo), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [Sites runtime](https://learn.chatgpt.com/docs/sites), [Sites costs](https://learn.chatgpt.com/docs/sites/usage-and-cost).
+
+## Diagram regeneration and checks
+
+Keep the current diagram specifications, HTML and receipts together in `architecture-r-force-20261205-143102/`. Motion is off. From the repository root, replace `<archify-cli>` with the installed skill's `bin/archify.mjs`:
 
 ```bash
-node "<archify-cli>" finalize architecture references/docs/architecture-r-force-20261203-123358/candidate.json references/docs/architecture-r-force-20261203-123358/r-force.html --repo-root . --quality showcase --json
+node "<archify-cli>" finalize architecture references/docs/architecture-r-force-20261205-143102/business.json references/docs/architecture-r-force-20261205-143102/business.html --quality showcase --json
+node "<archify-cli>" finalize architecture references/docs/architecture-r-force-20261205-143102/technical.json references/docs/architecture-r-force-20261205-143102/technical.html --quality showcase --json
 ```
 
-If the candidate changes after browser evidence exists, keep the HTML path and add a fresh evidence directory, such as `--out-dir references/docs/architecture-r-force-20261203-123358/review-2`. Keep the old receipts. Recheck source references when the pinned revision changes.
+For a changed candidate with existing browser evidence, use a new `--out-dir` and retain previous receipts. Do not add a repository pin until the relevant code is committed and its source ranges are checked against that revision.
 
-The finalizer checks the schema and source evidence, delivers the HTML, performs strict artifact checks, then checks the exact HTML in a real browser. Its receipt is not a screenshot review. No perceptual visual review was requested for this diagram.
+`index.html` embeds both generated HTML documents as escaped JSON in `guide-documents`; refresh those embedded bytes after regenerating the standalone diagrams. Keep the deployment view and tab controller. The finalizer checks schema, artifact integrity and browser containment; it does not test the application or prove speech quality.
+
+For implementation checks, use the focused commands defined in [package.json](../../package.json): `npm run check`, `test:roads`, `test:recovery`, `test:tower`, `test:agents`, and `test:voice`. Recovery/Tower/voice integration tests need the disposable local stack described in the root README. Do not point resettable tests at hosted data. Documentation-only validation does not require database writes or billable model/audio calls.

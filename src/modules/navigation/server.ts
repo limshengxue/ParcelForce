@@ -100,7 +100,7 @@ async function fetchRoute(points: MapPoint[], provider: "tomtom" | "osrm", deadl
     : new URL(`/route/v1/driving/${points.map((p) => `${p.lng},${p.lat}`).join(";")}`, process.env.OSRM_URL || "https://router.project-osrm.org");
   if (provider === "tomtom") {
     if (!key) return { error: "TomTom road routing needs a server-side API key." };
-    for (const [name, value] of Object.entries({ key, routeRepresentation: "polyline", instructionsType: "text", language: "en-GB", traffic: "false", departAt: "any", travelMode: "car", avoid: "ferries", computeBestOrder: "false" })) url.searchParams.set(name, value);
+    for (const [name, value] of Object.entries({ key, routeRepresentation: "polyline", instructionsType: "text", language: "en-GB", traffic: "false", travelMode: "car", avoid: "ferries", computeBestOrder: "false" })) url.searchParams.set(name, value);
   } else {
     for (const [name, value] of Object.entries({ geometries: "geojson", overview: "full", steps: "true", alternatives: "false", radiuses: points.map(() => String(MAX_ROAD_SNAP_METERS)).join(";") })) url.searchParams.set(name, value);
   }

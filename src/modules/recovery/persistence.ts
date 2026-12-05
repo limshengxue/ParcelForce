@@ -1,6 +1,6 @@
 import { serverDb } from "@/lib/supabase/server";
 import type { DemoToolsSnapshot } from "@/lib/supabase/db";
-import type { RecoveryMessage, RecoveryRequest, RecoveryState, Participant } from "./types";
+import type { RecoveryMessage, SavedRecoveryMessage, RecoveryRequest, RecoveryState, Participant } from "./types";
 
 export class RecoveryError extends Error {
   constructor(message: string, public readonly status = 400) { super(message); }
@@ -29,7 +29,7 @@ export async function priorOperation(operationId: string, fingerprint: unknown):
 export async function readRequests(ids?: string[], before?: string | null): Promise<{ requests: RecoveryRequest[]; nextCursor: string | null }> {
   return recoveryRpc("recovery_requests_page", { p_ids: ids ?? null, p_before: before ?? null });
 }
-export async function readMessages(participant: Participant, before?: string | null): Promise<{ messages: RecoveryMessage[]; nextCursor: string | null; currentInstruction: RecoveryMessage | null }> {
+export async function readMessages(participant: Participant, before?: string | null): Promise<{ messages: SavedRecoveryMessage[]; nextCursor: string | null; currentInstruction: SavedRecoveryMessage | null }> {
   return recoveryRpc("recovery_messages_page", { p_role: participant.role, p_participant: participant.id, p_before: before ?? null });
 }
 export interface OutboundWork { id: string; operation_id: string; sequence: number; message: RecoveryMessage; status: "pending" | "failed" | "delivered" }

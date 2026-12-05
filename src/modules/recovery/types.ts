@@ -1,4 +1,4 @@
-import type { FleetState, Option, PolicyRule, Weights } from "@/shared/types";
+import type { FleetState, Option, PolicyRule, Vehicle, Weights } from "@/shared/types";
 import type { Problem, SolverOut } from "@/modules/routing/engine/solver";
 
 export type Language = "en" | "ms" | "zh";
@@ -87,7 +87,7 @@ export interface RecoveryMessage {
   id: string;
   participant: Participant;
   direction: "inbound" | "outbound";
-  kind: "message" | "receipt" | "clarification" | "outcome" | "notice" | "instruction";
+  kind: "message" | "receipt" | "clarification" | "outcome" | "notice" | "instruction" | "question" | "answer";
   text: string;
   language: Language;
   createdAt: string;
@@ -99,10 +99,24 @@ export interface RecoveryMessage {
   stops?: DriverStop[];
   removedDeliveryIds?: string[];
 }
+/** Database insertion order is the authority; timestamps can be identical across an exchange. */
+export interface SavedRecoveryMessage extends RecoveryMessage { sequence: number }
 export interface RecoveryPage {
   snapshot: RecoverySnapshot;
-  messages: RecoveryMessage[];
+  messages: SavedRecoveryMessage[];
   nextCursor: string | null;
+}
+export interface ParticipantConversation {
+  kind: "question" | "blocked";
+  language: Language;
+  answer: string;
+}
+export interface PreparedParticipantMessage {
+  kind: "question" | "request" | "blocked";
+  answer?: string;
+  readback: string;
+  language: Language;
+  fingerprint: string;
 }
 export type RecoveryAction =
   | { action: "message"; operationId: string; participant: Participant; text: string; requestId?: string }
@@ -117,6 +131,8 @@ export interface RecoveryPreview {
   recommendedId: string;
   ids: string[];
   approvalToken: string;
+  /** Read-only simulation inputs, including unapproved driver availability reports. */
+  playback: { before: FleetState; proposedVehicles: Vehicle[] };
   explanation: string;
   explanationMeta?: { source: "llm" | "template"; model?: string; error?: string; grounded?: boolean };
   critic?: { flags: { severity: "info" | "warn" | "block"; message: string }[]; review: string; source: "llm" | "rules"; model?: string; error?: string };

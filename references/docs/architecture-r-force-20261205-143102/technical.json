@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "R-Force: runtime responsibilities",
+    "output": "references/docs/architecture-r-force-20261205-143102/technical.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "browser", "type": "frontend", "label": "Browser workspaces", "sublabel": "Fleet / Resolve / Tower / simulators", "tag": "React, maps, playback and voice", "pos": [40, 100], "size": [260, 100] },
+    { "id": "application", "type": "backend", "label": "Application services", "sublabel": "Next.js API + private Python FastAPI", "tag": "Two processes; agent token bridge", "pos": [480, 100], "size": [260, 100] },
+    { "id": "server-providers", "type": "external", "label": "Server-side providers", "sublabel": "Text models, roads, traffic and audio", "tag": "Separate contracts and credentials", "pos": [920, 100], "size": [280, 100] },
+    { "id": "browser-providers", "type": "external", "label": "Browser-side providers", "sublabel": "OSM tiles; OpenAI live WebRTC", "tag": "Audio goes to OpenAI", "pos": [40, 450], "size": [260, 100] },
+    { "id": "storage", "type": "database", "label": "Shared Supabase project", "sublabel": "Fleet, recovery, chat, voice and jobs", "tag": "Server RPC writes; live invalidations", "pos": [480, 450], "size": [260, 100] }
+  ],
+  "connections": [
+    { "id": "browser-requests", "from": "browser", "to": "application", "label": "HTTP / SSE / actions", "variant": "emphasis" },
+    { "id": "provider-requests", "from": "application", "to": "server-providers", "label": "Server-only HTTP calls" },
+    { "id": "browser-provider-requests", "from": "browser", "to": "browser-providers", "label": "Tiles / live audio" },
+    { "id": "shared-persistence", "from": "application", "to": "storage", "label": "Read / atomic RPC / job claims" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Next.js owns control", "items": [
+      "Next.js loads authoritative fleet state, validates policy and recovery constraints, scores D/C/G/R, and issues 15-minute signed proposals.",
+      "Approval verifies the exact feasible choice; a shared transaction rejects changed context and atomically saves the plan, audit and notification outbox.",
+      "Tower executes bounded read-only tools. Signed 10-minute policy and simulation cards need a separate explicit confirmation. Resolve handoff is not approval."
+    ] },
+    { "dot": "emerald", "title": "Python owns solver and native agents", "items": [
+      "POST /optimize runs OR-Tools with a two-second search limit. Next.js uses a labeled greedy fallback after an eight-second HTTP failure or timeout.",
+      "Native-schema planner and narrator endpoints require x-agent-token and reject browser Origin headers. Incompatible output fails closed; no provider fallback is used.",
+      "The FastAPI lifespan also runs the durable heading worker. It claims Supabase jobs, makes one model attempt and publishes only a still-current heading revision."
+    ] },
+    { "dot": "amber", "title": "Maps and voice are separate adapters", "items": [
+      "TomTom or OSRM supplies road geometry, not optimizer costs or delivery promises. OSM supplies tiles. The configured cross-sea link uses port and sea geometry.",
+      "Next.js handles voice admission, transcription, turn receipts and saved playback. OpenAI WebRTC carries live audio; submitted text uses the same Tower or recovery controls.",
+      "Voice cannot activate a policy, confirm an incident simulation, approve a route, acknowledge instructions or confirm custody. Saved-outcome checks prevent blind replay."
+    ] },
+    { "dot": "rose", "title": "Trust, storage and evidence limits", "items": [
+      "One Supabase project holds operational data, shared histories, outbox work, voice admission and heading jobs. Realtime events are reload hints, not authoritative state.",
+      "Service credentials and signed proposals do not authenticate end users. Protect the shared demo externally. SAP output is mock text; participant inbox delivery is simulated.",
+      "This diagram groups the two application processes; it does not claim one deployment unit. It summarizes the current working tree, not a commit-verified source snapshot."
+    ] }
+  ]
+}

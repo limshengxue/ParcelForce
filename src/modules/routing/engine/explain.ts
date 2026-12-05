@@ -10,7 +10,7 @@ export function llmConfig() {
   const orOnly = !process.env.LLM_API_KEY && !!process.env.OPENROUTER_API_KEY;
   const baseUrl = (process.env.LLM_BASE_URL ?? (orOnly ? "https://openrouter.ai/api/v1" : "https://api.openai.com/v1")).replace(/\/+$/, "");
   const isOpenRouter = baseUrl.includes("openrouter.ai");
-  const model = process.env.LLM_MODEL ?? process.env.OPENROUTER_MODEL ?? (isOpenRouter ? "openai/gpt-4o-mini" : "gpt-4o-mini");
+  const model = process.env.LLM_MODEL ?? process.env.OPENROUTER_MODEL ?? (baseUrl === "https://api.openai.com/v1" ? "gpt-6.2-astra" : isOpenRouter ? "openai/gpt-4o-mini" : "gpt-4o-mini");
   return { key, baseUrl, model, isOpenRouter, timeoutMs: Number(process.env.LLM_TIMEOUT_MS ?? 15000) };
 }
 

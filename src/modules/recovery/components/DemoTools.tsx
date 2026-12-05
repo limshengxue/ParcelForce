@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useRecovery } from "../client";
 import type { RecoveryAction } from "../types";
+import { getLiveVoiceThreshold, LIVE_VOICE_THRESHOLD_DEFAULT, setLiveVoiceThreshold, subscribeLiveVoiceThreshold } from "../../voice/preferences";
 import "./review.css";
 
 function DemoToolsDialog({ onClose }: { onClose: () => void }) {
   const { snapshot, error, loading, mutate } = useRecovery();
   const [actionError, setActionError] = useState<string | null>(null);
+  const threshold = useSyncExternalStore(subscribeLiveVoiceThreshold, getLiveVoiceThreshold, () => LIVE_VOICE_THRESHOLD_DEFAULT);
+  const [preferenceError, setPreferenceError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<string | null>(null);
   const [date, setDate] = useState("");
@@ -43,7 +46,7 @@ function DemoToolsDialog({ onClose }: { onClose: () => void }) {
     finally { setBusy(false); }
   };
 
-  return <dialog id="recovery-demo-tools" ref={dialog} className="demo-tools-dialog recovery-demo-tools" aria-labelledby="recovery-clock-heading" aria-describedby="recovery-clock-description" onCancel={(event) => { if (busy) event.preventDefault(); }} onClose={onClose} onClick={(event) => {
+  return <dialog id="recovery-demo-tools" ref={dialog} className="demo-tools-dialog recovery-demo-tools" aria-labelledby="recovery-clock-heading" aria-describedby="recovery-demo-description" onCancel={(event) => { if (busy) event.preventDefault(); }} onClose={onClose} onClick={(event) => {
     if (busy || event.target !== event.currentTarget) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.currentTarget.close();
@@ -56,6 +59,22 @@ function DemoToolsDialog({ onClose }: { onClose: () => void }) {
   }}>
     <header className="demo-dialog-header"><h3 id="recovery-clock-heading">Demo Tools</h3><button type="button" className="demo-close" aria-label="Close demo tools" autoFocus disabled={busy} onClick={() => dialog.current?.close()}>Close</button></header>
     <div className="demo-dialog-body">
+      <p id="recovery-demo-description" className="recovery-muted">Voice preferences are local to this browser. Clock and reset affect the shared demo.</p>
+      <section className="recovery-live-voice" aria-labelledby="recovery-live-voice-heading">
+        <h4 id="recovery-live-voice-heading">Live voice</h4>
+        <label htmlFor="recovery-live-voice-threshold">Microphone threshold <output htmlFor="recovery-live-voice-threshold">{threshold}%</output></label>
+        <input id="recovery-live-voice-threshold" type="range" min="0" max="100" step="1" value={threshold} aria-valuetext={`${threshold}% microphone level`} aria-describedby={`recovery-live-voice-help recovery-live-voice-scale${preferenceError ? " recovery-live-voice-error" : ""}`} onChange={(event) => {
+          try {
+            setLiveVoiceThreshold(event.currentTarget.valueAsNumber);
+            setPreferenceError(null);
+          } catch {
+            setPreferenceError("Microphone threshold was not saved or applied. Allow browser storage and try again.");
+          }
+        }} />
+        <p id="recovery-live-voice-help" className="recovery-muted">Ignore microphone audio below this level. Microphone level, not speaker volume; this browser only. Dictation unchanged.</p>
+        <p id="recovery-live-voice-scale" className="recovery-muted">Logarithmic level: −60 to 0 dBFS. Default 70% = −18 dBFS.</p>
+        {preferenceError && <p id="recovery-live-voice-error" role="alert" className="recovery-error">{preferenceError}</p>}
+      </section>
       <p id="recovery-clock-description" className="recovery-muted">Asia/Kuala_Lumpur · advancing time does not approve a route</p>
       <h4>Simulation clock</h4>
       {!snapshot && <p role="status">{loading ? "Loading saved simulation clock…" : "Simulation clock is unavailable. Close and reopen Demo Tools to retry."}</p>}

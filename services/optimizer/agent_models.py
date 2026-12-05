@@ -279,6 +279,7 @@ class PlanInput(Contract):
     incidentTemplates: list[IncidentTemplate] = Field(max_length=100)
     resolvedMentions: list[ResolvedMention] = Field(default_factory=list, max_length=90)
     mentionOverview: bool = False
+    responseLanguage: Literal["en"] | None = None
 
     @model_validator(mode="after")
     def bounded_context(self) -> Self:
@@ -310,6 +311,7 @@ class NarrateInput(Contract):
     unsupported: str | None = Field(max_length=2000)
     resolvedMentions: list[ResolvedMention] = Field(default_factory=list, max_length=90)
     mentionOverview: bool = False
+    responseLanguage: Literal["en"] | None = None
 
     @model_validator(mode="after")
     def overview_coverage(self) -> Self:

@@ -10,13 +10,13 @@ import { prepareChatTool } from "./chatTools";
 import { makeChatAction, registerChatRun } from "./chatActions";
 import { ChatError, entitiesOf } from "./chatValidation";
 import type { AgentStep } from "@/shared/types";
-import type { AgentPlan, ChatEvent, ChatResult, ChatRunInput, PolicyCompilation } from "./chatTypes";
+import type { AgentPlan, AgentPlanResponse, ChatEvent, ChatResult, ChatRunInput, PolicyCompilation } from "./chatTypes";
 
 const TOOL_LABELS = { state_summary: "Checking fleet overview", entity_summary: "Checking selected entities", list_deliveries: "Finding deliveries", explain_delivery: "Checking delivery cause", what_if: "Running hypothetical disruption", resolve: "Comparing corrective plans" } as const;
 export function publicChatError(error: unknown): string {
   return error instanceof ChatError || error instanceof AgentServiceError || error instanceof DemoToolsDatabaseError || error instanceof DemoToolsError ? error.message : "The request could not be completed. No successful action was confirmed. Retry or reload the fleet.";
 }
-export async function runConversation(input: ChatRunInput, emit: (event: ChatEvent) => void, signal: AbortSignal): Promise<ChatResult> {
+export async function runConversation(input: ChatRunInput, emit: (event: ChatEvent) => void, signal: AbortSignal, preparedPlan?: AgentPlanResponse, responseLanguage?: "en"): Promise<ChatResult> {
   registerChatRun(input.threadId, input.runId);
   const messageId = input.assistantId ?? randomUUID(), original = input.state.clarification?.request ?? input.messages[input.messages.length - 1].content;
   const requestText = input.state.clarification ? `${original}\nClarifications: ${input.state.clarification.answers.join("; ")}` : original;
@@ -55,10 +55,10 @@ export async function runConversation(input: ChatRunInput, emit: (event: ChatEve
     // A tag-only request is explicitly read-only and covers every verified selection.
     // Narration still uses the real native structured provider below.
     if (input.mentionOverview && !input.resolvedMentions?.length) throw new ChatError("The selected entity context is missing. Send the tags again.", 422);
-    const planned = input.mentionOverview ? null : await step("Interpreting your request", () => planConversation({
+    const planned = input.mentionOverview ? null : preparedPlan ?? await step("Interpreting your request", () => planConversation({
       request: original, history: input.messages.map(({ role, content, parts }) => ({ role, content, ...(parts === undefined ? {} : { parts }) })),
       clarification: input.state.clarification ?? null, entities: entitiesOf(input.state.fleet),
-      resolvedMentions: input.resolvedMentions, mentionOverview: false,
+      resolvedMentions: input.resolvedMentions, mentionOverview: false, responseLanguage,
     }, signal));
     if (planned) output.model = planned.model;
     const plan: AgentPlan = planned?.plan ?? {
@@ -107,7 +107,7 @@ export async function runConversation(input: ChatRunInput, emit: (event: ChatEve
         }
         try {
           const narration = await step("Preparing checked summary", async () => {
-            const summary = await narrateConversation(requestText, output.results, plan.message, signal, input.resolvedMentions, input.mentionOverview);
+            const summary = await narrateConversation(requestText, output.results, plan.message, signal, input.resolvedMentions, input.mentionOverview, responseLanguage);
             const grounded = groundCheck(summary.answer, numbersIn(output.results));
             if (!grounded.ok) throw new ChatError(`The AI summary contained numbers not supported by the tool results. Unsupported numeric tokens (up to 8, first 40 characters each): ${grounded.unsupportedTokens.join(", ")}.`, 422);
             return summary;
