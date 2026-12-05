@@ -58,6 +58,42 @@ export function FleetWorkspace({ tower }: { tower: ReadyTower }) {
   const actions = useRef<Parameters<FleetSceneProps["onMapReady"]>[0]>(null);
   const search = useRef<HTMLInputElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const layerButton = useRef<HTMLButtonElement>(null), layerMenu = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (panel && panel !== "search") heading.current?.focus({ preventScroll: true }); }, [panel, selectedId]);
+  const panelBody = useRef<HTMLDivElement>(null);
+  const pendingRestore = useRef<{ id: string; scrollTop: number } | null>(null);
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("resume") ?? history.state?.fleetReview;
+    if (!id) return;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("fleet-review-position") ?? "null");
+      if (!saved || saved.id !== id) return;
+      pendingRestore.current = { id, scrollTop: saved.scrollTop };
+      setSelectedId(id);
+      setPanel(saved.panel);
+      setPreviousPanel(saved.previousPanel);
+      setOnlyAffected(saved.onlyAffected);
+      setQuery(saved.query);
+      setMode(saved.mode);
+      setLayers(saved.layers);
+    } catch { /* A discarded browser session starts with the default panel. */ }
+  }, []);
+  useEffect(() => {
+    const saved = pendingRestore.current;
+    if (!saved || saved.id !== selectedId || !panelBody.current) return;
+    pendingRestore.current = null;
+    panelBody.current.scrollTop = saved.scrollTop;
+    (document.getElementById("resolve-" + saved.id) ?? heading.current)?.focus({ preventScroll: true });
+  }, [panel, selectedId]);
+  const resolveHref = (id: string) => "/routes?d=" + encodeURIComponent(id) + "&from=fleet";
+  const rememberQueue = (id: string) => {
+    try {
+      history.replaceState({ ...history.state, fleetReview: id }, "");
+      sessionStorage.setItem("fleet-review-position", JSON.stringify({
+        id, panel, previousPanel, onlyAffected, query, mode, layers,
+        scrollTop: panelBody.current?.scrollTop ?? 0,
+      }));
+    } catch { /* Navigation still works when storage is unavailable. */ }
+  };
   const lastTrigger = useRef<HTMLElement | null>(null);
   const onMapReady = useCallback<FleetSceneProps["onMapReady"]>((next) => { actions.current = next; setMapReady(Boolean(next)); }, []);
   const googleError = useCallback(() => { setProvider("tomtom"); setNotice("Google Maps could not load. Showing the street map instead."); }, []);
@@ -68,7 +104,6 @@ export function FleetWorkspace({ tower }: { tower: ReadyTower }) {
     const target = lastTrigger.current;
     (target?.isConnected && !target.closest(".fleet-map-panel") ? target : search.current)?.focus();
   };
-  useEffect(() => { if (panel && panel !== "search") heading.current?.focus({ preventScroll: true }); }, [panel, selectedId]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (document.querySelector('dialog[open], [role="dialog"]')) return;
@@ -138,8 +173,8 @@ export function FleetWorkspace({ tower }: { tower: ReadyTower }) {
     <span className="fleet-result-icon"><MapIcon name="vehicle" /></span><span className="fleet-result-content"><b>{v.plate}</b><span>{v.driver} · <Status value={v.status} /></span><small>{usedUnits(v.id)} / {v.capacity} parcels · {v.model}</small><Load value={usedUnits(v.id)} max={v.capacity} color={STATUS[v.status]} label={`${v.plate} load`} /></span><MapIcon name="chevron" />
   </button>;
   const deliveryRow = (d: Delivery) => <div key={d.id} className={`fleet-delivery-result${selectedId === d.id ? " selected" : ""}`}><button type="button" className="fleet-result" onClick={() => select(d.id)} aria-pressed={selectedId === d.id}>
-    <span className="fleet-result-icon"><MapIcon name="parcel" /></span><span className="fleet-result-content"><b>{d.id}</b><span>{d.label}</span><small>{d.recovery?.excluded ? `Scheduled ${d.recovery.date} · time not confirmed${d.recovery.returnTo ? " · return to hub pending" : ""}` : <><Status value={del[d.id]} /> · {d.vehicleId}<br />Promise {fmtTime(d.promiseEnd)}{score.perDelivery[d.id]?.eta == null ? " · stranded" : score.perDelivery[d.id].late > 0 ? ` · +${Math.round(score.perDelivery[d.id].late)} min` : ""}</>}</small></span><MapIcon name="chevron" />
-  </button>{(del[d.id] === "delayed" || del[d.id] === "critical") && <Link className="fleet-resolve-link" href={`/routes?d=${encodeURIComponent(d.id)}`}>Resolve delivery<MapIcon name="chevron" /></Link>}</div>;
+    <span className="fleet-result-icon"><MapIcon name="parcel" /></span><span className="fleet-result-content"><b>{d.id}</b><span>{d.label}</span><small>{d.recovery?.excluded ? `Scheduled ${d.recovery.date} · time not confirmed${d.recovery.returnTo ? " · return to hub pending" : ""}` : <><Status value={del[d.id]} /> · {d.vehicleId}<br />Due {fmtTime(d.promiseEnd)}{score.perDelivery[d.id]?.eta == null ? " · no arrival time" : score.perDelivery[d.id].late > 0 ? ` · +${Math.round(score.perDelivery[d.id].late)} min` : ""}</>}</small></span><MapIcon name="chevron" />
+  </button>{(del[d.id] === "delayed" || del[d.id] === "critical") && <Link id={"resolve-" + d.id} className="fleet-resolve-link" href={resolveHref(d.id)} onClick={() => rememberQueue(d.id)}>Resolve delivery<MapIcon name="chevron" /></Link>}</div>;
   const incidentRow = (i: MapIncident) => <button key={i.id} type="button" className={`fleet-result${selectedId === i.id ? " selected" : ""}`} onClick={() => select(i.id)} aria-pressed={selectedId === i.id}>
     <span className="fleet-result-icon warning"><MapIcon name="incident" /></span><span className="fleet-result-content"><b>{i.label}</b><span>{i.source === "tomtom" ? "TomTom traffic report" : "Simulated incident"}</span><small>{i.sourceData?.description ?? i.id}</small></span><MapIcon name="chevron" />
   </button>;
@@ -161,7 +196,7 @@ export function FleetWorkspace({ tower }: { tower: ReadyTower }) {
 
     {panel && <aside id="fleet-map-panel" className="fleet-map-panel" aria-labelledby="fleet-panel-title">
       <div className="fleet-panel-header">{panel === "details" && <button type="button" className="fleet-icon-button" aria-label="Back to results" onClick={() => setPanel(previousPanel)}><MapIcon name="back" /></button>}<div><h2 id="fleet-panel-title" ref={heading} tabIndex={-1}>{title}</h2><p role={panel === "search" ? "status" : undefined}>{panel === "search" ? query.trim() ? `${resultCount} matching results` : "Search by place, plate, driver or delivery ID" : panel === "details" ? selH ? "Hub & distribution centre" : selV ? `${selV.model} · ${selV.id}` : selD ? "Delivery details" : selI ? "Disruption details" : "Road & sea connection" : "Parcel-Force · Malaysia"}</p></div><button type="button" className="fleet-icon-button" aria-label="Close panel" onClick={() => closePanel()}><MapIcon name="close" /></button></div>
-      <div className="fleet-panel-body" key={panel === "details" ? selectedId ?? panel : panel}>
+      <div ref={panelBody} className="fleet-panel-body" key={panel === "details" ? selectedId ?? panel : panel}>
         {panel === "overview" && <>
           <div className="fleet-overview-title"><span className="fleet-live-dot" />Live fleet overview<InfoButton title="Reading the live fleet view"><FleetInfo /></InfoButton></div>
           <div className="fleet-overview-stats"><button type="button" onClick={() => setPanel("vehicles")}><b>{vehicles.filter((v) => v.status === "active").length}</b><span>Active vehicles</span></button><button type="button" onClick={() => setPanel("vehicles")}><b>{vehicles.filter((v) => v.status === "down" || v.status === "idle").length}</b><span>Down / idle</span></button><button type="button" onClick={() => { setOnlyAffected(true); setPanel("deliveries"); }}><b>{affected.filter((d) => del[d.id] === "delayed").length}</b><span>Delayed deliveries</span></button><button type="button" onClick={() => { setOnlyAffected(true); setPanel("deliveries"); }}><b>{affected.filter((d) => del[d.id] === "critical").length}</b><span>Critical deliveries</span></button></div>
@@ -174,11 +209,11 @@ export function FleetWorkspace({ tower }: { tower: ReadyTower }) {
         {panel === "search" && <>{!query.trim() ? <p className="fleet-empty">Find a hub, a vehicle plate, a driver or a delivery.</p> : resultCount === 0 ? <p className="fleet-empty">No matches for “{query}”. Try a name, plate or ID.</p> : <>{foundHubs.length > 0 && <><h3 className="fleet-result-group">Hubs ({foundHubs.length})</h3>{foundHubs.map(hubRow)}</>}{foundVehicles.length > 0 && <><h3 className="fleet-result-group">Vehicles ({foundVehicles.length})</h3>{foundVehicles.map(vehicleRow)}</>}{foundDeliveries.length > 0 && <><h3 className="fleet-result-group">Deliveries ({foundDeliveries.length})</h3>{foundDeliveries.map(deliveryRow)}</>}{foundIncidents.length > 0 && <><h3 className="fleet-result-group">Incidents ({foundIncidents.length})</h3>{foundIncidents.map(incidentRow)}</>}</>}</>}
         {panel === "details" && <>
           <div className="fleet-place-summary"><span className="fleet-place-icon"><MapIcon name={selH ? "hub" : selV ? "vehicle" : selD ? "parcel" : selI ? "incident" : "route"} /></span><div>{selH ? <Status value={selH.status} /> : selV ? <Status value={selV.status} /> : selD ? selD.recovery?.excluded ? <span>Future dispatch</span> : <Status value={del[selD.id]} /> : selI ? <span>Active incident</span> : <span>Intermodal freight</span>}<p>{selD?.label ?? (selV ? `${selV.driver} · ${selV.model}` : selH ? selH.id : selI?.source === "tomtom" ? "TomTom traffic report" : selI ? "Manual simulation" : roads.selectedSeaConnection?.label)}</p></div></div>
-          <div className="fleet-place-actions"><button type="button" onClick={fit}><MapIcon name="fit" />Fit on map</button>{selD && (del[selD.id] === "delayed" || del[selD.id] === "critical") && <Link href={`/routes?d=${encodeURIComponent(selD.id)}`}><MapIcon name="route" />Resolve delivery</Link>}</div>
+          <div className="fleet-place-actions"><button type="button" onClick={fit}><MapIcon name="fit" />Fit on map</button>{selD && (del[selD.id] === "delayed" || del[selD.id] === "critical") && <Link id={"resolve-" + selD.id} href={resolveHref(selD.id)} onClick={() => rememberQueue(selD.id)}><MapIcon name="route" />Resolve delivery</Link>}</div>
           {selH && <div className="fleet-place-facts"><dl><div><dt>Capacity</dt><dd>{capacity(selH)} parcels</dd></div><div><dt>Current load</dt><dd>{percent(selH.load)}% · {Math.round(selH.load * capacity(selH))} parcels</dd></div><div><dt>Operations</dt><dd>{selH.down ? "Offline" : "Operational"}</dd></div></dl><Load value={selH.load * capacity(selH)} max={capacity(selH)} color={STATUS[selH.status]} label="Hub capacity" /></div>}
           {selV && <div className="fleet-place-facts"><dl><div><dt>Driver</dt><dd>{selV.driver}</dd></div><div><dt>Vehicle</dt><dd>{selV.model}</dd></div><div><dt>Load</dt><dd>{usedUnits(selV.id)} / {selV.capacity} parcels</dd></div>{selV.speedFactor > 1 && <div><dt>Driving profile</dt><dd>Fast driver</dd></div>}</dl><Load value={usedUnits(selV.id)} max={selV.capacity} color={STATUS[selV.status]} label="Vehicle capacity" /></div>}
-          {selD && <div className="fleet-place-facts"><dl><div><dt>Assigned vehicle</dt><dd>{selD.vehicleId ?? "Unassigned"}</dd></div><div><dt>Priority</dt><dd>{selD.priority}</dd></div><div><dt>Promise</dt><dd>{fmtTime(selD.promiseEnd)}</dd></div><div><dt>Delivery</dt><dd>{selD.recovery?.excluded ? `Scheduled ${selD.recovery.date} · time not yet confirmed${selD.recovery.returnTo ? " · return to hub pending" : ""}` : score.perDelivery[selD.id]?.eta == null ? "Stranded" : `ETA ${fmtTime(score.perDelivery[selD.id].eta!)}`}</dd></div></dl></div>}
-          {selI && <div className="fleet-place-facts"><p>{selI.sourceData?.description ?? selI.label}</p>{selI.sourceData && <p>{[selI.sourceData.from, selI.sourceData.to, ...selI.sourceData.roadNumbers].filter(Boolean).join(" · ")}<br />Reported delay {(selI.sourceData.delaySeconds / 60).toLocaleString(undefined, { maximumFractionDigits: 2 })} min</p>}{selI.zone && <p>Estimated influence: {selI.zone.radiusKm.toLocaleString(undefined, { maximumFractionDigits: 2 })} km radius. Endpoint approximation; not a verified road match.</p>}</div>}
+          {selD && <div className="fleet-place-facts"><dl><div><dt>Assigned vehicle</dt><dd>{selD.vehicleId ?? "Unassigned"}</dd></div><div><dt>Priority</dt><dd>{selD.priority}</dd></div><div><dt>Due</dt><dd>{fmtTime(selD.promiseEnd)}</dd></div><div><dt>Delivery</dt><dd>{selD.recovery?.excluded ? `Scheduled ${selD.recovery.date} · time not yet confirmed${selD.recovery.returnTo ? " · return to hub pending" : ""}` : score.perDelivery[selD.id]?.eta == null ? "No arrival time" : `ETA ${fmtTime(score.perDelivery[selD.id].eta!)}`}</dd></div></dl></div>}
+          {selI && <div className="fleet-place-facts"><p>{selI.sourceData?.description ?? selI.label}</p>{selI.sourceData && <p>{[selI.sourceData.from, selI.sourceData.to, ...selI.sourceData.roadNumbers].filter(Boolean).join(" · ")}<br />Reported delay {(selI.sourceData.delaySeconds / 60).toLocaleString(undefined, { maximumFractionDigits: 2 })} min</p>}{selI.zone && <p>Estimated affected area: {selI.zone.radiusKm.toLocaleString(undefined, { maximumFractionDigits: 2 })} km radius. This estimate uses the endpoints. The road match is not confirmed.</p>}</div>}
           {(navigation || roads.selectedSeaConnection) && <RoadPanel embedded roads={roads} navigation={navigation} onFit={fit} />}
         </>}
       </div><button type="button" className="fleet-panel-collapse" aria-label="Hide side panel" onClick={() => closePanel(false)}><MapIcon name="back" /></button>

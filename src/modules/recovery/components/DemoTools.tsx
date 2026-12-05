@@ -100,7 +100,7 @@ function DemoToolsDialog({ onClose }: { onClose: () => void }) {
       </section>
       <section className="recovery-reset" aria-labelledby="recovery-reset-heading">
         <h4 id="recovery-reset-heading">Reset demo data</h4>
-        <p>Clear all incidents, customer and driver conversations and requests, delivery notices, and previous rerouting activities. Restore the starting fleet, routes, parcel custody and clock (10:00 AM today, Malaysia time). Saved policies and AI tower chats stay unchanged.</p>
+        <p>Clear all incidents, customer and driver conversations and requests, delivery notices, and previous rerouting activities. Restore the starting fleet, routes, parcel custody and clock (10:00 AM today, Malaysia time). Saved policies and Flow Bot chats stay unchanged.</p>
         {confirmReset ? <div role="group" aria-labelledby="recovery-reset-confirmation">
           <p id="recovery-reset-confirmation"><strong>Reset shared demo data for everyone? This cannot be undone.</strong></p>
           <div className="recovery-decisions">

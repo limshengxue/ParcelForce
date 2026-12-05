@@ -155,7 +155,7 @@ export default function HistoryDrawer({ open, selectedId, refreshKey, disabled, 
     </aside>
     {pendingDelete && <dialog className="tower-delete-dialog" ref={dialog} aria-labelledby="tower-delete-title" aria-describedby="tower-delete-description" onCancel={(event) => { event.preventDefault(); closeDelete(); }}>
       <h3 id="tower-delete-title">Permanently delete this conversation?</h3><p className="tower-delete-name">{pendingDelete.heading || pendingDelete.preview}</p>
-      <p id="tower-delete-description">This permanently removes its transcript and heading jobs. It cannot be undone. Activated policies, applied recoveries and other operational changes are not undone.</p>
+      <p id="tower-delete-description">This permanently deletes the conversation and its title tasks. You cannot undo this deletion. Saved policies and plans remain active.</p>
       {deleteError && <p className="tower-error" role="alert">{deleteError}</p>}
       <div className="tower-controls"><button type="button" ref={cancel} disabled={deleting} onClick={closeDelete}>Cancel</button><button type="button" className="tower-delete-confirm" disabled={deleting} onClick={() => void confirmDelete()}>{deleting ? "Deleting…" : "Delete permanently"}</button></div>
     </dialog>}

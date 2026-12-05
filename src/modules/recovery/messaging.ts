@@ -47,7 +47,7 @@ export function approvalMessages(before: FleetState, after: FleetState, state: R
     const language = lang("driver", vehicle.id);
     const removedDeliveryIds = (previous?.stops?.filter(s => s.kind === "delivery").flatMap(s => s.deliveryIds) ?? old).filter(id => !current.includes(id));
     const removedTasks = previous?.stops?.filter(s => s.kind !== "delivery" && !stops.some(n => stopKey(n) === stopKey(s))).map(s => `${s.kind}: ${s.deliveryIds.join(", ")}`) ?? [];
-    const heading = localized(language, `Saved route revision ${revision}. This replaces your previous instructions.`, `Versi laluan tersimpan ${revision}. Ini menggantikan arahan terdahulu.`, `已保存路线版本 ${revision}。本指令取代之前的路线指令。`);
+    const heading = localized(language, `Saved route version ${revision}. Use this route instead of the previous instructions.`, `Versi laluan tersimpan ${revision}. Ini menggantikan arahan terdahulu.`, `已保存路线版本 ${revision}。本指令取代之前的路线指令。`);
     const empty = localized(language, "No remaining stops. Do not follow the previous route.", "Tiada hentian berbaki. Jangan ikut laluan terdahulu.", "没有剩余站点。请勿继续执行旧路线。");
     const lines = stops.map((stop, index) => {
       const kind = stop.kind === "delivery" ? localized(language, "DELIVER", "HANTAR", "配送") : stop.kind === "collection" ? localized(language, "COLLECT (handover not confirmed)", "AMBIL (serahan belum disahkan)", "取件（交接尚未确认）") : localized(language, "RETURN TO HUB (not confirmed)", "PULANG KE HAB (belum disahkan)", "退回枢纽（尚未确认）");
@@ -66,11 +66,11 @@ export function approvalMessages(before: FleetState, after: FleetState, state: R
     let text: string;
     if (schedule && (schedule.date > state.clock.date || eta == null)) {
       const window = schedule.windowStart === undefined ? "" : ` ${fmtTime(schedule.windowStart)}–${fmtTime(schedule.windowEnd!)}`;
-      text = localized(language, `Parcel ${d.id}: your approved delivery date is ${schedule.date}${window}. Delivery time will be confirmed after route planning.`, `Bungkusan ${d.id}: tarikh penghantaran diluluskan ialah ${schedule.date}${window}. Waktu penghantaran akan disahkan selepas perancangan laluan.`, `包裹 ${d.id}：已批准配送日期为 ${schedule.date}${window}。具体配送时间将在路线规划后确认。`);
+      text = localized(language, `Parcel ${d.id}: approved delivery date ${schedule.date}${window}. The dispatcher must plan the route before confirming the arrival time.`, `Bungkusan ${d.id}: tarikh penghantaran diluluskan ialah ${schedule.date}${window}. Waktu penghantaran akan disahkan selepas perancangan laluan.`, `包裹 ${d.id}：已批准配送日期为 ${schedule.date}${window}。具体配送时间将在路线规划后确认。`);
     } else if (eta != null) {
-      text = localized(language, `Parcel ${d.id}: the saved plan now estimates arrival at ${arrival(state.clock.date, eta)}. This is an estimate, not a guarantee.`, `Bungkusan ${d.id}: pelan tersimpan kini menganggarkan ketibaan pada ${arrival(state.clock.date, eta)}. Ini anggaran, bukan jaminan.`, `包裹 ${d.id}：已保存方案预计于 ${arrival(state.clock.date, eta)} 到达。此时间为估计，并非保证。`);
+      text = localized(language, `Parcel ${d.id}: expected arrival ${arrival(state.clock.date, eta)}. This time is an estimate. It is not guaranteed.`, `Bungkusan ${d.id}: pelan tersimpan kini menganggarkan ketibaan pada ${arrival(state.clock.date, eta)}. Ini anggaran, bukan jaminan.`, `包裹 ${d.id}：已保存方案预计于 ${arrival(state.clock.date, eta)} 到达。此时间为估计，并非保证。`);
     } else {
-      text = localized(language, `Parcel ${d.id}: the approved recovery changed its plan. No delivery ETA is currently available; dispatcher review is required.`, `Bungkusan ${d.id}: pemulihan diluluskan telah mengubah pelan. ETA penghantaran belum tersedia; semakan penghantar diperlukan.`, `包裹 ${d.id}：已批准的恢复方案更改了配送安排。目前暂无预计配送时间，需要调度员进一步审核。`);
+      text = localized(language, `Parcel ${d.id}: the approved plan changed. No arrival time is available. The dispatcher must review this delivery.`, `Bungkusan ${d.id}: pemulihan diluluskan telah mengubah pelan. ETA penghantaran belum tersedia; semakan penghantar diperlukan.`, `包裹 ${d.id}：已批准的恢复方案更改了配送安排。目前暂无预计配送时间，需要调度员进一步审核。`);
     }
     out.push(message({ role: "customer", id: d.id }, state, "notice", text, language, { planRevision: revision, ...(request ? { requestId: request.id } : {}) }));
   }

@@ -12,11 +12,12 @@ import { PRESETS } from "../engine/model";
 import InfoButton from "@/shared/components/InfoButton";
 import AgentTrace from "@/modules/agents/components/AgentTrace";
 import RuleChips from "@/modules/agents/components/RuleChips";
-import { BaselineInfo, ColorsInfo, CriticInfo, FormulaInfo, OptionInfo, PolicyInfo, PresetsInfo, RecommendInfo, SolverInfo, WriteBackInfo } from "./infoContent";
+import OptionComparison from "./OptionComparison";
+import SubmissionHistory from "./SubmissionHistory";
+import { CriticInfo, FormulaInfo, PolicyInfo, PresetsInfo, RecommendInfo, SolverInfo, WriteBackInfo } from "./infoContent";
 
 const RouteMap = dynamic(() => import("./RouteMap"), { ssr: false });
 interface Resp extends RecoveryPreview { trace?: AgentStep[] }
-const PARTS = [["D", "SLA delay", "var(--warning)"], ["C", "Transport", "var(--info)"], ["G", "Hub congestion", "var(--danger)"], ["R", "Change", "var(--text-muted)"]] as const;
 const ICON = { block: "⛔", warn: "⚠", info: "ℹ" } as const;
 
 function SolverBadge({ options }: { options: Option[] }) {
@@ -25,7 +26,7 @@ function SolverBadge({ options }: { options: Option[] }) {
     {fb ? `Fallback solver · ${fb.solverError ?? "service unreachable"}` : `OR-Tools · ${ran.length} solves`}<InfoButton title="Which solver ran?"><SolverInfo /></InfoButton></div>);
 }
 
-export default function ResolveWorkspace() {
+/*  */export default function ResolveWorkspace() {
   const { base, view, apply, log, lastSolution, rules, policies, oneOff, setOneOff, dbWarning, refreshFleet } = useCT();
   const sp = useSearchParams();
   const [sel, setSel] = useState<string[]>([]);
@@ -51,6 +52,7 @@ export default function ResolveWorkspace() {
     appliedFor.current = d;
   }, [sp, affected.length]); // eslint-disable-line
   const targets = sel.filter((id) => affected.some((d) => d.id === id));
+  const selectedVehicleCount = new Set(affected.filter((delivery) => targets.includes(delivery.id)).map((delivery) => delivery.vehicleId)).size;
   const key = targets.join(","), rk = JSON.stringify(rules), requestKey = requestIds.join(",");
   const inputKey = `${key}:${preset}:${rk}:${requestKey}:${requestVersion}:${solveRequest}`;
 
@@ -61,7 +63,7 @@ export default function ResolveWorkspace() {
     fetch("/api/options", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ targets, weights: PRESETS[preset], preset, rules, requestIds }) })
       .then(async (response) => {
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error ?? "Recovery options could not be calculated.");
+        if (!response.ok) throw new Error(result.error ?? "The system could not calculate plans. Try again.");
         return result as Resp;
       }).then((result) => {
         if (ctl.signal.aborted) return;
@@ -69,7 +71,7 @@ export default function ResolveWorkspace() {
         setRes(result); setPick(result.recommendedId); setBusy(false);
       }).catch((error: unknown) => {
         if (ctl.signal.aborted) return;
-        setApplyError(error instanceof Error ? error.message : "Recovery options could not be calculated.");
+        setApplyError(error instanceof Error ? error.message : "The system could not calculate plans. Try again.");
         setBusy(false);
       });
     return () => ctl.abort();
@@ -79,80 +81,90 @@ export default function ResolveWorkspace() {
   const chosen = res?.options.find((o) => o.id === pick);
   const previewIsCurrent = previewContext.current?.fleet === base && previewContext.current?.key === inputKey && previewContext.current?.revision === authorityRevision;
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const affectedVehicles = [...new Set(affected.map((delivery) => delivery.vehicleId))];
+  const toggleVehicle = (vehicleId: string) => {
+    const ids = affected.filter((delivery) => delivery.vehicleId === vehicleId).map((delivery) => delivery.id);
+    setSel((current) => ids.every((id) => current.includes(id))
+      ? current.filter((id) => !ids.includes(id))
+      : [...new Set([...current, ...ids])]);
+  };
 
   const compileSpecial = async () => {
     setCompiling(true);
-    const r = await fetch("/api/agents/policy", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: special, state: { fleet: base, policies, oneOff } }) }).then((x) => x.json()).catch(() => ({ status: "failed", summary: "The policy service could not be reached. Existing one-off rules are unchanged." }));
+    const r = await fetch("/api/agents/policy", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: special, state: { fleet: base, policies, oneOff } }) }).then((x) => x.json()).catch(() => ({ status: "failed", summary: "The policy service is unavailable. Your temporary rules have not changed." }));
     setSpecialInfo(r); setCompiling(false); if (r.status === "ready") setOneOff(r.rules);
   };
 
-  return (<>
-    <h2>Route optimizer</h2>
+  return (<div className="resolve-workspace">
+    <div className="resolve-heading"><h2>Route optimizer</h2>
+    {sp.get("from") === "fleet" && <Link className="resolve-back" href={{ pathname: "/fleet", query: { resume: sp.get("d")?.split(",")[0] ?? "" } }} scroll={false}>← Back to fleet</Link>}
+    </div>
     {dbWarning && <p role="alert">{dbWarning}</p>}
+    <div className="resolve-context-grid">
     <RequestReview selected={requestIds} onSelect={setRequestIds} onVersion={setRequestVersion} onRevision={setAuthorityRevision} />
+    <details className="panel resolve-policies">
+      <summary>Active policies · {rules.length} rule{rules.length === 1 ? "" : "s"}</summary>
+      <InfoButton title="Policies and special requests"><PolicyInfo /></InfoButton>
+      {rules.length ? <RuleChips rules={rules} /> : <small style={{ display: "block", color: "var(--text-muted)", fontSize: 13, lineHeight: "20px", marginTop: 4 }}>No active rules. Add a policy in Flow Bot, or enter a temporary rule below.</small>}
+      <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
+        <input className="tarea" style={{ flex: "1 1 260px", minWidth: 0 }} value={special} onChange={(e) => setSpecial(e.target.value)} onKeyDown={(e) => e.key === "Enter" && special.trim() && !compiling && compileSpecial()} placeholder="Enter a temporary rule, for example: Do not use V-KLG-3" />
+        <button className="btn" disabled={compiling || !special.trim()} onClick={compileSpecial}>{compiling ? "Reading the rule…" : "Use this rule"}</button>
+        {oneOff.length > 0 && <button className="chip" onClick={() => { setOneOff([]); setSpecialInfo(null); }}>Clear temporary rules</button>}
+      </div>
+      {specialInfo && specialInfo.status !== "ready" && <small style={{ display: "block", color: "var(--warning)", marginTop: 6 }}>{specialInfo.question || specialInfo.summary} Use Flow Bot if you need help with the rule.</small>}
+      {specialInfo?.status === "ready" && <div style={{ marginTop: 6 }}>
+        <small style={{ color: "var(--ai)" }}>Rule read by {specialInfo.model}: {specialInfo.rules.length} rule(s) apply until cleared.</small>
+        <RuleChips rules={specialInfo.rules} /></div>}
+    </details>
+    </div>
     <div className="panel weights">
       <b style={{ fontSize: 16, lineHeight: "24px" }}>Priority</b><InfoButton title="Priority presets"><PresetsInfo /></InfoButton>
       {Object.entries(PRESETS).map(([k, p]) => <button key={k} className={`chip ${preset === k ? "on" : ""}`} onClick={() => setPreset(k)}>{p.label}</button>)}
-      <small style={{ color: "var(--text-muted)" }}>J = {PRESETS[preset].w1}·D + {PRESETS[preset].w2}·C + {PRESETS[preset].w3}·G + {PRESETS[preset].w4}·R</small><InfoButton title="The cost formula (J)"><FormulaInfo w={PRESETS[preset]} /></InfoButton>
-      <button className="btn" onClick={() => setSel(affected.map((d) => d.id))} disabled={!affected.length}>Resolve all affected ({affected.length})</button>
-      <button className="chip" disabled={busy || applying || (!targets.length && !requestIds.length)} onClick={() => setSolveRequest((count) => count + 1)}>Recalculate recovery</button>
+      <button className="chip" disabled={busy || applying || (!targets.length && !requestIds.length)} onClick={() => setSolveRequest((count) => count + 1)}>Update plans</button>
     </div>
-    {res && !busy && !previewIsCurrent && <p role="status">Shared context changed. Recalculate recovery before approving. New unrelated messages do not automatically run the solver.</p>}
+    {res && !busy && !previewIsCurrent && <p role="status">The shared data changed. Select Update plans before approval. New unrelated messages do not update plans.</p>}
 
-    <div className="panel">
-      <b style={{ fontSize: 16, lineHeight: "24px" }}>Policies in force</b><InfoButton title="Policies and special requests"><PolicyInfo /></InfoButton>
-      {rules.length ? <RuleChips rules={rules} /> : <small style={{ display: "block", color: "var(--text-muted)", fontSize: 13, lineHeight: "20px", marginTop: 4 }}>None. Add standing rules on the AI tower page, or a one-off request below.</small>}
-      <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
-        <input className="tarea" style={{ flex: 1, minWidth: 260 }} value={special} onChange={(e) => setSpecial(e.target.value)} onKeyDown={(e) => e.key === "Enter" && special.trim() && !compiling && compileSpecial()} placeholder="Special request for this resolve, e.g. don't use V-KLG-3 and keep priority-3 parcels with their drivers" />
-        <button className="btn" disabled={compiling || !special.trim()} onClick={compileSpecial}>{compiling ? "Compiling…" : "Apply request"}</button>
-        {oneOff.length > 0 && <button className="chip" onClick={() => { setOneOff([]); setSpecialInfo(null); }}>Clear one-off</button>}
-      </div>
-      {specialInfo && specialInfo.status !== "ready" && <small style={{ display: "block", color: "var(--warning)", marginTop: 6 }}>{specialInfo.question || specialInfo.summary} For a conversational clarification, use the AI tower.</small>}
-      {specialInfo?.status === "ready" && <div style={{ marginTop: 6 }}>
-        <small style={{ color: "var(--ai)" }}>One-off request compiled by {specialInfo.model}: {specialInfo.rules.length} rule(s) apply until cleared.</small>
-        <RuleChips rules={specialInfo.rules} /></div>}
-    </div>
+
 
     <div className="grid2">
-      <div className="panel" style={{ maxHeight: 640, overflow: "auto" }}>
+      <div className="panel resolve-queue">
         <b style={{ fontSize: 16, lineHeight: "24px" }}>Affected deliveries</b>
-        {affected.length === 0 && <p style={{ color: "var(--text-muted)" }}>No delayed deliveries. Select ready requests above, or simulate an incident on Live fleet.</p>}
+        {base.incidents.length > 0 && <div className="resolve-incident-summary" aria-label="Active incidents">{base.incidents.map((incident) => <p key={incident.id}>{incident.label}</p>)}</div>}
+        <p className="resolve-selection-count">{targets.length} selected · {selectedVehicleCount} vehicle{selectedVehicleCount === 1 ? "" : "s"}</p>
+        <button className="chip" onClick={() => setSel(affected.map((d) => d.id))} disabled={!affected.length || applying}>Select all affected ({affected.length})</button>
+        <div className="resolve-vehicles" role="group" aria-label="Select affected deliveries by vehicle">
+          {affectedVehicles.map((vehicleId) => {
+            const deliveries = affected.filter((delivery) => delivery.vehicleId === vehicleId);
+            const selected = deliveries.filter((delivery) => sel.includes(delivery.id)).length;
+            return <label key={vehicleId}><input type="checkbox"
+              aria-label={`Select affected deliveries for ${vehicleId}`}
+              checked={selected === deliveries.length}
+              ref={(input) => { if (input) input.indeterminate = selected > 0 && selected < deliveries.length; }}
+              onChange={() => toggleVehicle(vehicleId)} />{vehicleId}<small>{selected}/{deliveries.length}</small></label>;
+          })}
+        </div>
+        {affected.length === 0 && <p style={{ color: "var(--text-muted)" }}>No delayed deliveries. Select a ready request above, or simulate an incident on Live fleet.</p>}
         {affected.map((d) => { const p = view.score.perDelivery[d.id]; return (
           <label key={d.id} className="row"><input type="checkbox" checked={sel.includes(d.id)} onChange={() => toggle(d.id)} />
             <i className="dot" style={{ background: view.del[d.id] === "critical" ? "var(--danger)" : "var(--warning)" }} />
-            <div style={{ flex: 1 }}><b>{d.id}</b><span style={{ marginLeft: 8, color: view.del[d.id] === "critical" ? "var(--danger)" : "var(--warning)", background: view.del[d.id] === "critical" ? "var(--danger-soft)" : "var(--warning-soft)", borderRadius: 999, padding: "2px 8px", fontSize: 13, lineHeight: "20px" }}>{view.del[d.id] === "critical" ? "Critical" : "Delayed"}</span><small>{d.vehicleId} · promise {fmtTime(d.promiseEnd)}{p?.eta == null ? " · stranded" : ` · ETA ${fmtTime(p.eta)}`}</small></div></label>); })}
+            <div style={{ flex: 1 }}><b>{d.id}</b><span style={{ marginLeft: 8, color: view.del[d.id] === "critical" ? "var(--danger)" : "var(--warning)", background: view.del[d.id] === "critical" ? "var(--danger-soft)" : "var(--warning-soft)", borderRadius: 999, padding: "2px 8px", fontSize: 13, lineHeight: "20px" }}>{view.del[d.id] === "critical" ? "Critical" : "Delayed"}</span><small>{d.vehicleId} · due {fmtTime(d.promiseEnd)}{p?.eta == null ? " · no arrival time" : ` · ETA ${fmtTime(p.eta)}`}</small></div></label>); })}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}>
-        {applying && <div className="panel" role="status">Saving the submitted solution…</div>}
+        {applying && <div className="panel" role="status">Saving the plan…</div>}
         {lastSolution && <div className="panel" role="status" aria-live="polite" style={{ color: lastSolution.persisted ? "var(--success)" : "var(--warning)" }}>
-          <b>{lastSolution.persisted ? `Saved to Supabase · solution ${lastSolution.id}` : "Solution save not confirmed"}</b>
+          <b>{lastSolution.persisted ? `Plan saved · receipt ${lastSolution.id}` : "Plan save not confirmed"}</b>
           <small style={{ display: "block", fontSize: 13, lineHeight: "20px", marginTop: 6 }}>Submitted “{lastSolution.context.optionTitle}” ({lastSolution.context.optionId}) · {lastSolution.context.preset} · targets: {lastSolution.context.targets.join(", ")}</small>
-          {!lastSolution.persisted && <small style={{ display: "block", fontSize: 13, lineHeight: "20px", marginTop: 6 }}>A local plan is not proof of persistence. Reload the saved fleet before retrying; some changes may have been saved.</small>}
+          {!lastSolution.persisted && <small style={{ display: "block", fontSize: 13, lineHeight: "20px", marginTop: 6 }}>The server has not confirmed the save. Reload the saved fleet before you retry. Some changes may already be saved.</small>}
         </div>}
-        {applyError && <div className="panel" role="alert" style={{ color: "var(--danger)" }}>{applyError} <button className="chip" disabled={busy || applying} onClick={() => { void refreshFleet().catch((cause: unknown) => setApplyError(cause instanceof Error ? cause.message : "Saved state could not be loaded.")); }}>Reload saved state</button></div>}
-        {!res && <div className="panel" role="status">{busy ? "Agents are evaluating the selected inputs…" : "Select affected deliveries or ready customer and driver requests to resolve."}</div>}
+        {applyError && <div className="panel" role="alert" style={{ color: "var(--danger)" }}>{applyError} <button className="chip" disabled={busy || applying} onClick={() => { void refreshFleet().catch((cause: unknown) => setApplyError(cause instanceof Error ? cause.message : "The system could not load the saved data. Try again.")); }}>Reload saved data</button></div>}
+        {!res && <div className="panel" role="status">{busy ? "Calculating plans for your selection…" : "Select affected deliveries or a ready request to calculate plans."}</div>}
         {res && <>
-          <div className="panel"><SolverBadge options={res.options} /><b style={{ fontSize: 16, lineHeight: "24px" }}>Agent recommendation{busy ? " (updating…)" : ""}</b><InfoButton title="How the recommendation is made"><RecommendInfo /></InfoButton><p style={{ margin: "6px 0 0" }}>{res.explanation}</p>
-            {res.explanationMeta && <small style={{ color: res.explanationMeta.source === "llm" ? "var(--ai)" : "var(--warning)" }}>{res.explanationMeta.source === "llm" ? `Written by ${res.explanationMeta.model} · numbers verified against the data` : `Template text (LLM not used: ${res.explanationMeta.error})`}</small>}</div>
-          {res.critic && <div className="panel"><b style={{ fontSize: 16, lineHeight: "24px" }}>Critic agent</b><InfoButton title="The critic agent"><CriticInfo /></InfoButton>
-            {res.critic.flags.map((f, i) => <div key={i} className="flag" style={{ color: f.severity === "block" ? "var(--danger)" : f.severity === "warn" ? "var(--warning)" : "var(--info)", background: f.severity === "block" ? "var(--danger-soft)" : f.severity === "warn" ? "var(--warning-soft)" : "var(--info-soft)", padding: "6px 8px", borderRadius: 6, fontSize: 13, lineHeight: "20px" }}><span>{ICON[f.severity]}</span><span>{f.message}</span></div>)}
-            <p style={{ margin: "6px 0 0" }}>{res.critic.review}</p>
-            <small style={{ color: res.critic.source === "llm" ? "var(--ai)" : "var(--text-muted)" }}>{res.critic.source === "llm" ? `Review by ${res.critic.model}` : `Rule-based review${res.critic.error ? ` (LLM not used: ${res.critic.error})` : ""}`}</small></div>}
-          <div className="optgrid">
-            {res.options.map((o) => (
-              <div key={o.id} className={`opt ${pick === o.id ? "sel" : ""}`} onClick={() => setPick(o.id)}>
-                <b style={{ fontSize: 16, lineHeight: "24px" }}>{o.title}</b>{o.id === res.recommendedId && <span className="badge">Recommended</span>}<InfoButton title={o.title}>{o.id === "none" ? <BaselineInfo /> : <OptionInfo id={o.id} />}</InfoButton>
-                {o.violations?.length ? <small style={{ color: "var(--danger)", fontSize: 13, lineHeight: "20px" }}>⛔ Rejected by policy: {o.violations.slice(0, 2).join("; ")}</small> : null}
-                <small style={{ fontSize: 13, lineHeight: "20px" }}>{o.note}</small>
-                <div className="j">J = RM {o.score.total.toFixed(0)} {o.savings >= 1 && <span className="okc">saves RM {o.savings.toFixed(0)}</span>}<InfoButton title="Reading J and the colour bar"><ColorsInfo /></InfoButton></div>
-                <div className="costbar">{PARTS.map(([k, , c]) => <div key={k} style={{ width: `${(o.score[k] / (o.score.total || 1)) * 100}%`, background: c }} />)}</div>
-                <small style={{ fontSize: 13, lineHeight: "20px" }}>{PARTS.map(([k, , c]) => <span key={k} style={{ marginRight: 8 }}><i className="dot" style={{ background: c, width: 8, height: 8, marginRight: 4 }} />{k} {o.score[k].toFixed(0)}</span>)} (weighted)</small>
-                <small style={{ fontSize: 13, lineHeight: "20px" }}>Real cost RM {o.score.raw.toFixed(0)} (unweighted, comparable across presets)</small>
-                <small style={{ fontSize: 13, lineHeight: "20px" }}>Peak driver load {Math.round(o.score.peakDriver * 100)}% · peak hub load {Math.round(o.score.peakHub * 100)}%</small>
-                <small style={{ fontSize: 13, lineHeight: "20px" }}>{o.score.onTime}/{o.score.n} on time · {o.score.failed} failed · {o.changes.length} changes{o.solver ? ` · ${o.solver === "ortools" ? "OR-Tools" : "fallback solver"}` : ""}</small>
-              </div>))}
-          </div>
-          {chosen && <div className="panel">
+          <OptionComparison options={res.options} recommendedId={res.recommendedId} selectedId={pick} onSelect={setPick} disabled={applying || busy} />
+          {chosen && <div className="panel resolve-approval">
+            <p className="resolve-decision"><b>{approvedOption === chosen ? "Submitted plan" : "Selected plan"} · {chosen.title}</b><small>{chosen.changes.length} changes · {chosen.score.failed} not served · {chosen.score.onTime}/{chosen.score.n} on time</small></p>
+            {chosen.score.failed > 0 && <p className="resolve-risk">{chosen.score.failed} deliveries have no service. Arrange another plan for these deliveries.</p>}
+            {chosen.score.peakDriver >= 0.95 && <p className="resolve-risk">Driver capacity is {Math.round(chosen.score.peakDriver * 100)}% used. Check the spare capacity before approval.</p>}
+            {chosen.score.peakHub >= 0.95 && <p className="resolve-risk">Hub capacity is {Math.round(chosen.score.peakHub * 100)}% used. Check the remaining space before approval.</p>}
             <button className="btn" disabled={applying || busy || !previewIsCurrent || (!targets.length && !requestIds.length) || !res.approvalToken || approvedOption === chosen || !!chosen.violations?.length} onClick={async () => {
               if (approvalPending.current || busy || !previewIsCurrent || (!targets.length && !requestIds.length) || !res.approvalToken || approvedOption === chosen || chosen.violations?.length) return;
               const submittedOption = chosen;
@@ -161,24 +173,41 @@ export default function ResolveWorkspace() {
               setApplying(true); setApplyError(null);
               try {
                 const saved = await apply(submittedOption, submittedContext);
-                if (saved) { setApprovedOption(submittedOption); setRequestIds([]); } else setApplyError("The solution save was not confirmed. Reload the saved fleet before retrying.");
-              } catch (cause) { setApplyError(cause instanceof Error ? cause.message : "The solution save was not confirmed. Reload the saved fleet before retrying."); }
+                if (saved) { setApprovedOption(submittedOption); setRequestIds([]); } else setApplyError("The server has not confirmed the plan save. Reload the saved fleet before you retry.");
+              } catch (cause) { setApplyError(cause instanceof Error ? cause.message : "The server has not confirmed the plan save. Reload the saved fleet before you retry."); }
               finally { approvalPending.current = false; setApplying(false); }
             }}>
-              {applying ? "Saving solution…" : chosen.id === "none" ? "Confirm “Do nothing” (monitor only)" : `Approve “${chosen.title}” and write back to SAP`}</button><InfoButton title="What “write back to SAP” does"><WriteBackInfo changes={chosen.changes} /></InfoButton>
-            {chosen.violations?.length ? <small style={{ display: "block", color: "var(--danger)", fontSize: 13, lineHeight: "20px", marginTop: 6 }}>This option breaks an active policy and cannot be approved. Disable the policy or pick another option.</small> : null}
-            {chosen.changes.slice(0, 6).map((c) => <small key={c.id} style={{ display: "block", color: "var(--text-muted)", fontSize: 13, lineHeight: "20px", marginTop: 4 }}>{c.id}: {c.text}</small>)}
-            <p style={{ color: "var(--text-muted)", fontSize: 13 }}>After the approved plan is saved, affected customers and drivers receive updates automatically. View <Link href="/customer">Customer simulator</Link> or <Link href="/driver">Driver simulator</Link>. Inbox delivery, driver acknowledgement, and parcel handover are separate outcomes.</p>
+              {applying ? "Submitting…" : chosen.id === "none" ? "Confirm “Do nothing” (monitor only)" : `Approve and save “${chosen.title}”`}</button><InfoButton title="What approval saves"><WriteBackInfo changes={chosen.changes} /></InfoButton>
+            {chosen.violations?.length ? <small style={{ display: "block", color: "var(--danger)", fontSize: 13, lineHeight: "20px", marginTop: 6 }}>This plan breaks an active policy. Select another plan, or review the policy before approval.</small> : null}
+            <details className="resolve-impact-details"><summary>Review delivery changes ({chosen.changes.length})</summary>
+              {chosen.changes.map((c) => <small key={c.id} style={{ display: "block", color: "var(--text-muted)", fontSize: 13, lineHeight: "20px", marginTop: 4 }}>{c.id}: {c.text}</small>)}
+              <p style={{ color: "var(--text-muted)", fontSize: 13 }}>The system sends updates after it saves the approved plan. Open <Link href="/customer">Customer simulator</Link> or <Link href="/driver">Driver simulator</Link>. A saved message does not confirm that the driver read it. Driver confirmation does not confirm parcel handover.</p>
+            </details>
           </div>}
-          <AgentTrace trace={res.trace ?? []} title="Agent trace for this decision" />
+          <details className="panel resolve-evidence"><summary>Why this plan?</summary>
+          <div className="panel"><b style={{ fontSize: 16, lineHeight: "24px" }}>AI recommendation · {res.options.find(option => option.id === res.recommendedId)?.title ?? "No eligible recommendation"}</b><InfoButton title="How the system selects a plan"><RecommendInfo /></InfoButton><p style={{ margin: "6px 0 0" }}>{res.explanation}</p>
+          </div>
+          {res.critic && <div className="panel"><b>Checks before approval</b>
+            {res.critic.flags.map((f, i) => <div key={i} className="flag" style={{ color: f.severity === "block" ? "var(--danger)" : f.severity === "warn" ? "var(--warning)" : "var(--info)", padding: "6px 0", fontSize: 13, lineHeight: "20px" }}><span>{ICON[f.severity]}</span><span>{f.message}</span></div>)}
+            <p style={{ margin: "6px 0 0" }}>{res.critic.review}</p>
+          </div>}
+          </details>
           <div className="mapbox" style={{ minHeight: 380 }}>
-            <div style={{ position: "absolute", bottom: 12, left: 12, zIndex: 500, display: "flex", gap: 12, flexWrap: "wrap", padding: "6px 10px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: 13, lineHeight: "20px", pointerEvents: "none" }}><span>Solid: proposed routes</span><span>Dashed: prior plan</span></div>
+            <div style={{ position: "absolute", bottom: 12, left: 12, zIndex: 500, display: "flex", gap: 12, flexWrap: "wrap", padding: "6px 10px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: 13, lineHeight: "20px", pointerEvents: "none" }}><span>Solid line: selected plan</span><span>Dashed line: current plan</span></div>
             <RouteMap vehicles={view.eff.vehicles} deliveries={(chosen ?? res.options[0]).deliveries} beforeDeliveries={base.deliveries} before={base.plan} after={(chosen ?? res.options[0]).plan} beforeTasks={base.routeTasks} afterTasks={(chosen ?? res.options[0]).routeTasks} focus={new Set(res.ids)} />
           </div>
-          <small style={{ color: "var(--text-muted)" }}>Road routes follow the displayed stop order. Road driving times exclude service stops; scores and delivery ETAs use the simulation model.</small>
+          <small style={{ color: "var(--text-muted)" }}>The map shows the stop order. Road times exclude stops for service. Delivery arrival times use the simulation model.</small>
+          <details className="panel resolve-evidence"><summary>Calculation details</summary>
+          <div className="panel"><SolverBadge options={res.options} />
+            <p>Priority score: J = {PRESETS[preset].w1}·D + {PRESETS[preset].w2}·C + {PRESETS[preset].w3}·G + {PRESETS[preset].w4}·R<InfoButton title="The cost formula (J)"><FormulaInfo w={PRESETS[preset]} /></InfoButton></p>
+            {res.explanationMeta && <small style={{ color: res.explanationMeta.source === "llm" ? "var(--ai)" : "var(--warning)" }}>{res.explanationMeta.source === "llm" ? `Explanation by ${res.explanationMeta.model} · numbers checked against the data` : `Standard text (AI not used: ${res.explanationMeta.error})`}</small>}</div>
+          {res.critic && <div className="panel"><b style={{ fontSize: 16, lineHeight: "24px" }}>Critic agent</b><InfoButton title="The critic agent"><CriticInfo /></InfoButton>
+            <small style={{ color: res.critic.source === "llm" ? "var(--ai)" : "var(--text-muted)" }}>{res.critic.source === "llm" ? `Review by ${res.critic.model}` : `Rule-based review${res.critic.error ? ` (LLM not used: ${res.critic.error})` : ""}`}</small></div>}
+          <AgentTrace trace={res.trace ?? []} title="Calculation steps" />
+          </details>
         </>}
-        {log.length > 0 && <div className="panel"><b style={{ fontSize: 16, lineHeight: "24px" }}>SAP write-back log</b><InfoButton title="Reading the write-back log"><WriteBackInfo changes={base.deliveries.length ? log.slice(0, 1).map((l) => { const m = l.match(/(DLV-\d+)\s+\{ (.*) \}/); return m ? { id: m[1], text: m[2] } : { id: "", text: l }; }) : []} /></InfoButton>{log.slice(0, 8).map((l, i) => <code key={i} style={{ display: "block", fontSize: 13, lineHeight: "20px", color: "var(--text-muted)", marginTop: 4 }}>{l}</code>)}</div>}
+        <SubmissionHistory log={log} />
       </div>
     </div>
-  </>);
+  </div>);
 }

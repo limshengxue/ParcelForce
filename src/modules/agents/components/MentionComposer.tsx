@@ -479,10 +479,10 @@ function ComposerEditor({ composerRef, ...props }: MentionComposerProps & { comp
         aria-expanded={!!picker} aria-controls={picker ? listId : undefined}
         aria-activedescendant={picker && !loading && !searchError && page.items[active] ? `${listId}-option-${active}` : undefined}
         aria-invalid={invalid || undefined} aria-describedby={`${helpId}${invalid ? ` ${errorId}` : ""}`} aria-disabled={props.disabled}
-        spellCheck={true} />} placeholder={<span className="tower-mention-placeholder">Ask AI tower… Type @ to tag an entity</span>} ErrorBoundary={LexicalErrorBoundary} />
+        spellCheck={true} />} placeholder={<span className="tower-mention-placeholder">Ask Flow Bot… Type @ to select a record</span>} ErrorBoundary={LexicalErrorBoundary} />
       <HistoryPlugin externalHistoryState={history} />
-      <span className="tower-mention-sr-only" id={helpId}>Type @ to search entities. Alt+Up focuses categories; arrow keys change category. Tab and Shift+Tab move normally between controls. Enter sends when the picker is closed; Shift+Enter adds a new line. Up to 10 tags and 4000 characters.</span>
-      {invalid && <div className="tower-mention-error" id={errorId} role="alert">{editError || "Some tagged entities need attention. Remove or replace the marked tags."}</div>}
+      <span className="tower-mention-sr-only" id={helpId}>Type @ to search records. Press Alt+Up to select a category. Use arrow keys to change the category. Use Tab and Shift+Tab to move between controls. Press Enter to send when the list is closed. Press Shift+Enter for a new line. The limit is 10 tags and 4000 characters.</span>
+      {invalid && <div className="tower-mention-error" id={errorId} role="alert">{editError || "Some selected records need review. Remove or replace the marked tags."}</div>}
     </div>
   </MentionIssuesContext.Provider>;
 }

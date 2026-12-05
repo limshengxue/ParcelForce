@@ -25,7 +25,7 @@ function DeliveryTable({ rows }: { rows: DeliveryRow[] }) {
 }
 
 function OptionTable({ rows, recommendedId }: { rows: OptionRow[]; recommendedId?: string }) {
-  return <div className="tower-table-scroll" tabIndex={0} role="region" aria-label="Route option results"><table><caption className="tower-sr-only">Verified route option comparison</caption><thead><tr><th>Option</th><th>Score J</th><th>Cost RM</th><th>On time</th><th>Failed</th><th>Moves</th><th>Peak driver / hub</th></tr></thead><tbody>{rows.slice(0, 8).map((row) => <tr key={row.id}><th scope="row">{row.title}{row.id === recommendedId && <small>Recommended</small>}{!!row.violations?.length && <small>{row.violations.slice(0, 8).join("; ")}</small>}</th><td>{row.J}</td><td>{row.realCostRM}</td><td>{row.onTime}</td><td>{row.failed}</td><td>{row.moves}</td><td>{row.peakDriverPct}% / {row.peakHubPct}%</td></tr>)}</tbody></table></div>;
+  return <div className="tower-table-scroll" tabIndex={0} role="region" aria-label="Route option results"><table><caption className="tower-sr-only">Verified route option comparison</caption><thead><tr><th>Option</th><th>Score J</th><th>Cost estimate · RM</th><th>On time</th><th>Not served</th><th>Changes</th><th>Peak driver / hub</th></tr></thead><tbody>{rows.slice(0, 8).map((row) => <tr key={row.id}><th scope="row">{row.title}{row.id === recommendedId && <small>Recommended plan</small>}{!!row.violations?.length && <small>{row.violations.slice(0, 8).join("; ")}</small>}</th><td>{row.J}</td><td>{row.realCostRM}</td><td>{row.onTime}</td><td>{row.failed}</td><td>{row.moves}</td><td>{row.peakDriverPct}% / {row.peakHubPct}%</td></tr>)}</tbody></table></div>;
 }
 
 export default function ChatResults({ results }: { results: ChatToolResult[] }) {
@@ -40,7 +40,7 @@ export default function ChatResults({ results }: { results: ChatToolResult[] }) 
           <h5>{MENTION_LABELS[ref.kind]} · {ref.label}</h5>
           <p><b>ID:</b> {ref.id}{ref.kind === "driver" ? ` · Driver–vehicle assignment: ${ref.assignment}` : ""}</p>
           <dl className="tower-metrics">{Object.entries(record).map(([key, value]) => <div key={key}><dt>{key.replace(/([a-z])([A-Z])/g, "$1 $2")}</dt><dd>{value === null ? "Not recorded" : typeof value === "boolean" ? value ? "Yes" : "No" : String(value)}</dd></div>)}</dl>
-          <p><b>Related deliveries:</b> {relatedDeliveryCount}{relatedDeliveryIds.length ? ` · ${relatedDeliveryIds.join(", ")}` : ""}{relatedDeliveryCount > relatedDeliveryIds.length ? " · IDs shown are a bounded sample" : ""}</p>
+          <p><b>Related deliveries:</b> {relatedDeliveryCount}{relatedDeliveryIds.length ? ` · ${relatedDeliveryIds.join(", ")}` : ""}{relatedDeliveryCount > relatedDeliveryIds.length ? " · Some related IDs are shown" : ""}</p>
         </div>)}
         {tool.tool === "state_summary" && <>
           <dl className="tower-metrics">{[["Hubs / centres", result.totalHubs], ["Vehicles", result.totalVehicles], ["Deliveries", result.deliveries], ["Scheduled / held", result.scheduledDeliveries], ["On time", result.ok], ["Delayed", result.delayed], ["Critical", result.critical], ["System score J", result.systemJ]].map(([label, value]) => <div key={String(label)}><dt>{String(label)}</dt><dd>{typeof value === "number" ? value : "—"}</dd></div>)}</dl>
@@ -48,7 +48,7 @@ export default function ChatResults({ results }: { results: ChatToolResult[] }) 
           {!!result.incidents?.length && <div><b>Active incidents</b><ul>{result.incidents.slice(0, 20).map((incident) => <li key={incident.id}>{incident.label} · {incident.source === "tomtom" ? "TomTom report" : "Confirmed simulation"}</li>)}</ul></div>}
           {!!result.busiestHubs?.length && <div><b>Busiest hubs</b><ul>{result.busiestHubs.slice(0, 4).map((hub) => <li key={hub.id}>{hub.name} ({hub.id}): {hub.loadPct}% load{hub.down ? " · offline" : ""}</li>)}</ul></div>}
           <b>Active saved policies</b>{result.activePolicies?.length ? <ul>{result.activePolicies.slice(0, 24).map((policy) => <li key={policy.id}>{policy.text}</li>)}</ul> : <p>None</p>}
-          {!!result.oneOffConstraints?.length && <div><b>One-off constraints</b><ul>{result.oneOffConstraints.slice(0, 24).map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>}
+          {!!result.oneOffConstraints?.length && <div><b>Temporary rules</b><ul>{result.oneOffConstraints.slice(0, 24).map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>}
         </>}
         {tool.tool === "list_deliveries" && <><p>Showing {result.shown ?? 0} of {result.matching ?? 0} matching deliveries.</p>{Array.isArray(result.deliveries) && <DeliveryTable rows={result.deliveries} />}</>}
         {tool.tool === "explain_delivery" && <><p>{result.why}</p><DeliveryTable rows={[result]} /><p>{result.atHub ? "At hub" : "On route"}{result.units !== undefined ? ` · ${result.units} units` : ""}</p></>}
@@ -58,8 +58,8 @@ export default function ChatResults({ results }: { results: ChatToolResult[] }) 
           {!!result.sample?.length && <p>Sample: {result.sample.slice(0, 6).map((d) => `${d.id} (${d.status})`).join(", ")}</p>}
         </>}
         {tool.tool === "resolve" && <>
-          {result.targets !== undefined && <p>{result.targets} target deliveries · {result.preset}</p>}
-          {!!result.rulesApplied?.length && <><b>Constraints applied</b><ul>{result.rulesApplied.slice(0, 24).map((rule, i) => <li key={i}>{rule}</li>)}</ul></>}
+          {result.targets !== undefined && <p>{result.targets} selected deliveries · {result.preset}</p>}
+          {!!result.rulesApplied?.length && <><b>Active rules</b><ul>{result.rulesApplied.slice(0, 24).map((rule, i) => <li key={i}>{rule}</li>)}</ul></>}
           {!!result.topChanges?.length && <><b>Proposed changes</b><ul>{result.topChanges.slice(0, 6).map((change, i) => <li key={`${change.id}-${i}`}><b>{change.id}:</b> {change.text}</li>)}</ul></>}
         </>}
         {!!result.options?.length && <OptionTable rows={result.options} recommendedId={result.recommendedId ?? result.recommended?.id} />}

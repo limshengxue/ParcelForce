@@ -10,7 +10,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/client";
 const items = [
   { href: "/fleet", label: "Live fleet", icon: "M3 6h11v11H3z M14 10h4l3 4v3h-7 M5 17v3h3v-3 M16 17v3h3v-3" },
   { href: "/routes", label: "Route optimizer", icon: "M5 4v4h4V4z M15 16v4h4v-4z M7 8v5a3 3 0 0 0 3 3h7 M17 16v-5a3 3 0 0 0-3-3h-1" },
-  { href: "/tower", label: "AI tower", icon: "M12 3v18 M7 21h10 M8 11l4-8 4 8 M6 8a8 8 0 0 0 0 8 M18 8a8 8 0 0 1 0 8" },
+  { href: "/tower", label: "Flow Bot", icon: "M12 3v18 M7 21h10 M8 11l4-8 4 8 M6 8a8 8 0 0 0 0 8 M18 8a8 8 0 0 1 0 8" },
   { href: "/policies", label: "Manage Policy", icon: "M9 4H5v17h14V4h-4 M9 3h6v4H9z M8 11h8 M8 15h5" },
   { href: "/driver", label: "Driver simulator", icon: "M3 7h12v10H3z M15 10h3l3 4v3h-6 M5 17v3h3v-3 M16 17v3h3v-3 M7 7V4h4v3" },
   { href: "/customer", label: "Customer simulator", icon: "M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10 M7 5l10 4" },
