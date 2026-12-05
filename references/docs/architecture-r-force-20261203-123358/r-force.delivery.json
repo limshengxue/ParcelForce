@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "40fcf752-7c91-4f7d-a782-bc8d3fbfe139",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Sheng Xue\\Documents\\UltimateParcelLastSeen\\references\\docs\\architecture-r-force-20261203-123358\\candidate.json",
+  "output": "C:\\Users\\Sheng Xue\\Documents\\UltimateParcelLastSeen\\references\\docs\\architecture-r-force-20261203-123358\\r-force.html",
+  "specification": {
+    "sha256": "75676cea7adaf8d4fdb5cba2fc761746cb4f8d8e93c924a010dbcd01ae72624f",
+    "bytes": 6399
+  },
+  "artifact": {
+    "sha256": "669f3a971cabfa2738ad87e4dfcf1349fb1a206a9562aa394beb83422942e912",
+    "bytes": 762013
+  }
+}

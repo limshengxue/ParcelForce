@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "R-Force: dispatcher-led disruption recovery",
+    "output": "references/docs/architecture-r-force-20261203-123358/r-force.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/WJG01/UltimateParcelSolution.git",
+      "revision": "899a1ddb9c7792fa316ba83718a8658ddeb659ca",
+      "provider": "github",
+      "link_mode": "web"
+    }
+  },
+  "components": [
+    {
+      "id": "dispatch-workspace",
+      "type": "frontend",
+      "label": "Dispatcher workspace",
+      "sublabel": "Fleet / Resolve / Tower",
+      "tag": "UI approval; SAP log only",
+      "pos": [40, 100],
+      "size": [220, 84],
+      "sources": [
+        { "path": "src/shared/store/ControlTower.tsx", "line": 38, "end_line": 94, "label": "State, incidents, local apply and persistence" },
+        { "path": "src/modules/routing/components/ResolveWorkspace.tsx", "line": 130, "end_line": 144, "label": "Approval gate and draft-only notices" },
+        { "path": "src/lib/supabase/repo.ts", "line": 19, "end_line": 48, "label": "Direct browser reads or mock repository" }
+      ]
+    },
+    {
+      "id": "next-orchestrator",
+      "type": "backend",
+      "label": "Next.js API + engine",
+      "sublabel": "Policy-aware J scoring + agents",
+      "pos": [460, 100],
+      "size": [240, 84],
+      "sources": [
+        { "path": "src/app/api/options/route.ts", "line": 11, "end_line": 22, "label": "Solver then parallel explanation and critic" },
+        { "path": "src/modules/routing/engine/options.ts", "line": 15, "end_line": 61, "label": "Candidate plans, policy checks and selection" },
+        { "path": "src/modules/routing/engine/explain.ts", "line": 18, "end_line": 62, "label": "Chat transport and grounded explanation" }
+      ]
+    },
+    {
+      "id": "python-routing",
+      "type": "backend",
+      "label": "FastAPI + OR-Tools",
+      "sublabel": "Capacity + delivery time windows",
+      "tag": "Optional; 2 s solver limit",
+      "pos": [880, 100],
+      "size": [220, 84],
+      "sources": [
+        { "path": "services/optimizer/main.py", "line": 16, "end_line": 21, "label": "POST /optimize executes the solver" },
+        { "path": "services/optimizer/solver.py", "line": 9, "end_line": 61, "label": "Capacity, soft deadlines and bounded search" },
+        { "path": "src/modules/routing/engine/solver.ts", "line": 49, "end_line": 62, "label": "HTTP request with local greedy fallback" }
+      ]
+    },
+    {
+      "id": "fleet-database",
+      "type": "database",
+      "label": "Supabase data store",
+      "sublabel": "Fleet, plans, incidents + audit",
+      "tag": "Configured mode only",
+      "pos": [40, 420],
+      "size": [220, 84],
+      "sources": [
+        { "path": "src/lib/supabase/repo.ts", "line": 24, "end_line": 48, "label": "Reference data and active state reads" },
+        { "path": "src/lib/supabase/db.ts", "line": 42, "end_line": 70, "label": "Decision audit and fleet state writes" },
+        { "path": "src/lib/supabase/db.ts", "line": 100, "end_line": 117, "label": "Stored policies and agent traces" }
+      ]
+    },
+    {
+      "id": "server-persistence",
+      "type": "backend",
+      "label": "Server persistence",
+      "sublabel": "Privileged database client",
+      "tag": "Multi-step; not transactional",
+      "pos": [460, 420],
+      "size": [240, 84],
+      "sources": [
+        { "path": "src/lib/supabase/db.ts", "line": 42, "end_line": 70, "label": "Actual solution and assignment writes" },
+        { "path": "src/lib/supabase/server.ts", "line": 3, "end_line": 9, "label": "Server-only secret-key client" },
+        { "path": "src/app/api/solutions/route.ts", "line": 4, "end_line": 7, "label": "Payload is forwarded without approval checks" }
+      ]
+    },
+    {
+      "id": "language-endpoint",
+      "type": "external",
+      "label": "Compatible LLM API",
+      "sublabel": "Rules, narration + draft messages",
+      "tag": "Optional; offline fallbacks",
+      "pos": [880, 420],
+      "size": [220, 84],
+      "sources": [
+        { "path": "src/modules/routing/engine/explain.ts", "line": 7, "end_line": 62, "label": "Provider settings, chat and fallback text" },
+        { "path": "src/modules/agents/policyAgent.ts", "line": 39, "end_line": 49, "label": "Validated rules or offline parser" },
+        { "path": "src/modules/agents/commsAgent.ts", "line": 21, "end_line": 34, "label": "Customer drafts or templates" }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "workspace-requests", "from": "dispatch-workspace", "to": "next-orchestrator", "label": "POST /api/*", "variant": "emphasis" },
+    { "id": "remote-optimization", "from": "next-orchestrator", "to": "python-routing", "label": "POST /optimize" },
+    { "id": "browser-selects", "from": "dispatch-workspace", "to": "fleet-database", "label": "SELECT if configured" },
+    { "id": "server-write-dispatch", "from": "next-orchestrator", "to": "server-persistence", "label": "Audit; UI-approved plans" },
+    { "id": "persistent-dml", "from": "server-persistence", "to": "fleet-database", "label": "DML if configured" },
+    { "id": "optional-language", "from": "next-orchestrator", "to": "language-endpoint", "label": "Optional chat", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dispatcher journey",
+      "items": [
+        "Simulate an incident, then select affected deliveries.",
+        "Compare policy-valid options; the engine selects by J.",
+        "The UI blocks approval of policy-violating options.",
+        "Approval updates local state before persistence completes."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Fallbacks and boundaries",
+      "items": [
+        "No browser database config: use built-in mock fleet data.",
+        "Optimizer request fails: run the TypeScript greedy solver.",
+        "LLM failure: use parser, rule or template fallbacks.",
+        "SAP output is a mock log; no SAP request is sent."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Prototype limits",
+      "items": [
+        "Approval is a UI gate, not server-side authorization.",
+        "The solution endpoint trusts the submitted payload.",
+        "Database writes can partially complete on failure.",
+        "Customer messages are drafts; nothing is sent."
+      ]
+    }
+  ]
+}
