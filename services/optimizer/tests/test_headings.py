@@ -415,7 +415,12 @@ def test_native_heading_treats_saved_messages_as_data_and_returns_plain_title():
     asyncio.run(scenario())
 
 
-def test_wake_authentication_and_lifespan_publish_without_exposing_secrets(monkeypatch):
+@pytest.mark.parametrize("serverless", [False, True])
+def test_wake_authentication_and_lifespan_publish_without_exposing_secrets(monkeypatch, serverless):
+    if serverless:
+        monkeypatch.setenv("VERCEL", "1")
+    else:
+        monkeypatch.delenv("VERCEL", raising=False)
     monkeypatch.setenv("LLM_API_KEY", CONFIG.key)
     monkeypatch.setenv("AGENT_SERVICE_SECRET", CONFIG.secret)
     monkeypatch.setenv("LLM_BASE_URL", CONFIG.base_url)

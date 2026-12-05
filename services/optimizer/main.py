@@ -1,10 +1,11 @@
+import os
 import time
 from contextlib import asynccontextmanager
 from functools import partial
 
 import httpx
 from openai import AsyncOpenAI
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.exceptions import RequestValidationError
@@ -31,7 +32,10 @@ async def lifespan(app: FastAPI):
         ) as model_client:
             worker = HeadingWorker(HeadingRPC(http, store), partial(generate_heading, config=config, client=model_client))
             app.state.heading_worker = worker
-            worker.start()
+            # Vercel can suspend an instance after its response finishes. Run
+            # queued headings inside the wake request's ASGI background work.
+            if not os.environ.get("VERCEL"):
+                worker.start()
             try:
                 yield
             finally:
@@ -45,11 +49,14 @@ app.include_router(agent_router)
 
 
 @app.post("/agents/history/wake", status_code=202)
-async def wake_headings(request: Request, _config=Depends(authenticate)):
+async def wake_headings(request: Request, background_tasks: BackgroundTasks, _config=Depends(authenticate)):
     worker = request.app.state.heading_worker
     if worker is None:
         raise HTTPException(503, "Heading worker storage or model is not configured")
-    worker.wake()
+    if os.environ.get("VERCEL"):
+        background_tasks.add_task(worker.drain_pending)
+    else:
+        worker.wake()
     return {"accepted": True}
 
 

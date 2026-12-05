@@ -1,0 +1,24 @@
+# Supply environment variables through Vercel's private settings only.
+.env
+.env.*
+**/.env
+**/.env.*
+*.pem
+*.key
+
+# Local metadata, dependencies, generated output, and development artifacts.
+.git/
+.vercel/
+.next/
+node_modules/
+.agents/
+.scratch/
+.venv/
+**/__pycache__/
+**/*.pyc
+*.log
+*.tsbuildinfo
+tests/artifacts/
+references/
+docs/
+services/
