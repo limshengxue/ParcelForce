@@ -43,8 +43,8 @@ async function participantFacts(participant: Participant, ctx: RecoveryContext):
     const current = history.messages.find(m => m.kind === "instruction" && m.active);
     if (!current) {
       const plan = (ctx.fleet.route?.plan ?? {}) as Record<string, string[]>;
-      const stops = (plan[participant.id] ?? []).map(id => { const d = deliveryFromRow(ctx.fleet.deliveries.find(row => row.id === id)!); return { id, label: d.label }; });
-      facts.push({ id: "route", text: `Saved remaining route for ${participant.id}: ${stops.map(s => `${s.id} ${s.label}`).join(" → ") || "no remaining delivery stops"}. No confirmed ETA is available. No recovery instruction has been issued.`, data: stops });
+      const stops = (plan[participant.id] ?? []).map((id, index) => { const d = deliveryFromRow(ctx.fleet.deliveries.find(row => row.id === id)!); return { stopNumber: index + 1, id, label: d.label }; });
+      facts.push({ id: "route", text: `Saved remaining route for ${participant.id} (${stops.length} stops): ${stops.map(s => `${s.stopNumber}. ${s.id} ${s.label}`).join(" → ") || "no remaining delivery stops"}. No confirmed ETA is available. No recovery instruction has been issued.`, data: stops });
     }
     const tasks = ctx.state.tasks.filter(t => t.vehicleId === participant.id);
     for (const task of tasks.slice(0, 12)) facts.push({ id: `task:${task.id}`, text: `Recovery ${task.kind} task ${task.id}: ${task.deliveryIds.join(", ")}; ${task.fromId} → ${task.toId}; ${task.status}. Physical custody confirmation requires the existing on-screen control.`, data: task });

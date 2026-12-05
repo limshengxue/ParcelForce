@@ -127,7 +127,10 @@ test("future booking saves exact date, preserves promise/custody, and requires e
   assert.deepEqual(state.custody.find(c => c.deliveryId === "D1"), { deliveryId: "D1", holderType: "vehicle", holderId: "V1" });
   assert.equal(Object.values(approved.body.fleet.plan).flat().includes("D1"), false);
   assert.equal((await db.query("select promise_end from deliveries where id='D1'")).rows[0].promise_end, originalPromise);
-  const customer = await page({ role: "customer", id: "D1" }); assert.ok(customer.messages.some(m => m.kind === "notice" && m.text.includes(date) && m.text.includes("after route planning")));
+  assert.equal(state.schedules.find(schedule => schedule.deliveryId === "D1")?.date, date);
+  const customer = await page({ role: "customer", id: "D1" });
+  const notice = customer.messages.find(message => message.kind === "notice" && message.requestId === req.id);
+  assert.ok(notice?.text.includes(date));
   assert.equal((await action({ action: "confirm_task", operationId: randomUUID(), participant: { role: "driver", id: "V2" }, taskId: task.id })).status, 409);
   const moved = await action({ action: "clock", operationId: randomUUID(), date, minute: 600, revision: state.revision }); assert.equal(moved.status, 200);
   assert.equal(Object.values(moved.body.snapshot.fleet.plan).flat().includes("D1"), false);
