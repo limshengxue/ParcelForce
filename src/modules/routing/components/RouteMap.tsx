@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from "react-leaflet";
+import StreetMap from "@/shared/components/StreetMap";
 import type { Delivery, Plan, RouteStop, Vehicle } from "@/shared/types";
 import { navigationStops } from "@/modules/navigation/planStops";
 import { useRoadRoutes } from "@/modules/navigation/useRoadRoutes";
@@ -33,8 +34,8 @@ export default function RouteMap({ vehicles, deliveries, beforeDeliveries, befor
   const owner: Record<string, number> = {}; used.forEach((v, i) => (after[v.id] ?? []).forEach((id) => (owner[id] = i)));
   const pts: RoadPosition[] = [...requests.flatMap((r) => [...(roads.results[r.id]?.route?.positions ?? []), ...r.points.map((p): RoadPosition => [p.lat, p.lng])]), ...[...focus].flatMap((id): RoadPosition[] => dl[id] ? [[dl[id].lat, dl[id].lng]] : [])];
   return <>
-    <MapContainer center={[3.07, 101.5]} zoom={10} zoomAnimation={false} fadeAnimation={false} markerZoomAnimation={false} style={{ position: "absolute", inset: 0 }}>
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
+    <MapContainer className="street-map" center={[3.07, 101.5]} zoom={10} zoomControl={false} zoomAnimation={false} fadeAnimation={false} markerZoomAnimation={false} style={{ position: "absolute", inset: 0 }}>
+      <StreetMap onFit={() => setRevision((n) => n + 1)} />
       <Fit pts={pts} revision={revision} />
       {used.map((v) => roads.results[`before:${v.id}`]?.route ? <Polyline key={`b${v.id}`} positions={roads.results[`before:${v.id}`].route!.positions} pathOptions={{ color: "#64748B", weight: 3, dashArray: "6 8" }}><Tooltip>{v.id} · prior road route</Tooltip></Polyline> : null)}
       {used.map((v, i) => roads.results[`after:${v.id}`]?.route ? <Polyline key={`a${v.id}`} positions={roads.results[`after:${v.id}`].route!.positions} pathOptions={{ color: ROUTE_COLORS[i % 6], weight: 5, opacity: 0.85 }}><Tooltip>{v.id} · proposed road route</Tooltip></Polyline> : null)}
