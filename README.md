@@ -4,11 +4,11 @@
 
 Built for the **SEA OpenAI Hackathon** · Theme: **AI-Native Products & Operations**
 
-R-Force is a working prototype of an **autonomous multi-agent layer that sits outside SAP**. It senses real-world disruption (truck breakdowns, traffic jams, floods, hub outages), works out *which deliveries are hurt*, compares corrective actions with a transparent cost formula and Google OR-Tools, lets dispatchers steer it in **plain language**, and writes the approved fix back through SAP APIs.
+R-Force is a working prototype of an **autonomous multi-agent layer that sits outside SAP**. It senses real-world disruption (truck breakdowns, traffic jams, floods, hub outages), works out *which deliveries are hurt*, compares corrective actions with a transparent cost formula and Google OR-Tools, lets dispatchers steer it in **plain language**, and records the approved fix with a simulated SAP write-back.
 
 > This is a hackathon prototype running on **simulated data**. Names such as SAP, Shopee and SPX are used for context only; the project is not affiliated with or endorsed by them.
 
-**Docs:** [Business logic and results](docs/BUSINESS_LOGIC.md) · [Demo user manual](docs/USER_MANUAL.md) · [Handoff spec](SPEC.md)
+**Docs:** [Business logic and results](references/BUSINESS_LOGIC.md) · [Demo user manual](references/USER_MANUAL.md) · [Handoff spec](references/SPEC.md) · [Architecture guide](references/docs/README.md)
 
 ---
 
@@ -75,7 +75,7 @@ flowchart LR
 
 | Capability | Status |
 |---|---|
-| Live fleet oversight: 3D globe / 2D map, KPIs, hub and driver load, per-delivery status | Built |
+| Live fleet oversight: 3D globe / 2D Google Maps or street map, KPIs, hub and driver load, per-delivery status | Built |
 | Randomized incident simulator (12 rows: breakdown, traffic, flood, hub outage) | Built |
 | Demo Tools: current TomTom incidents, impact preview, shared injection, refresh and scoped clearing | Built |
 | Impact detection per delivery ID, persisted with the incident | Built |
@@ -114,9 +114,11 @@ The weights `w1..w4` come from a dispatcher preset (Balanced, Speed-first, Cost-
 | **Re-assign** | OR-Tools may also rebalance parcels between working drivers when the saving beats the change cost | Jams, floods, breakdowns |
 | **Hub redirect** | Moves parcels waiting at a down or congested hub to a nearby healthy hub, then re-plans | Hub outages |
 
-**Decision rule:** recommend the lowest-J option that obeys every active policy and beats *Do nothing* by at least RM 1; otherwise recommend holding.
+**Decision rule.** Rank eligible options by J. When **Do nothing** is eligible, a change needs at least one J point of savings. When the baseline is ineligible, recommend the lowest-J eligible option without applying the savings threshold. If all options are ineligible, there is no recommendation.
 
-### Results on the seeded demo (OR-Tools, Balanced preset)
+### Historical seeded demo results (OR-Tools, Balanced preset)
+
+These figures are from an earlier benchmark run. Current shared state, policies and solver results can differ.
 
 | ID | Incident | Deliveries affected | Do nothing (J) | Best fix | Best fix (J) | On time, before → after |
 |---|---|---|---|---|---|---|
@@ -140,7 +142,7 @@ What the numbers show:
 - **Flood:** slows roads *and* shrinks hub capacity. Re-assign helps most; redirecting is worse when the backup hub is also affected.
 - **Hub outage:** drivers cannot fix parcels stuck at an offline hub. Re-sequence and re-assign change almost nothing; **only a hub redirect works** (HUB-1: J 750 to 283, on time 14/20 to 20/20). This is why a network-level view matters.
 
-Full scenario table, worked examples, preset and policy effects: **[docs/BUSINESS_LOGIC.md](docs/BUSINESS_LOGIC.md)**.
+Full scenario table, worked examples, preset and policy effects: **[references/BUSINESS_LOGIC.md](references/BUSINESS_LOGIC.md)**.
 
 ## 5. Architecture
 
@@ -182,7 +184,7 @@ Supabase (Postgres): master data, incident log, delivery issues, solutions, poli
 
 ## 6. Try it
 
-**Prerequisites:** Node.js 22+, Python 3.11+. Live fleet and deterministic routing can use mock data without credentials. AI tower requires configured Supabase server credentials, the Python service, and a model endpoint that supports native JSON Schema output.
+**Prerequisites:** Node.js 22+, Python 3.11+. Live fleet can display mock data without credentials. Route previews and approvals require migrated Supabase. OR-Tools is optional for routing because the engine has a greedy fallback. AI Tower also requires the Python service and a model endpoint with native JSON Schema output.
 
 ```bash
 # 1) App
@@ -196,11 +198,19 @@ pip install -r requirements.txt
 python -m uvicorn main:app --port 8000
 ```
 
-Key settings in `.env.local` (full list in `.env.example`): `OPTIMIZER_URL=http://127.0.0.1:8000`, `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, and optionally `AGENT_SERVICE_SECRET`. Next and Python must use the same model credentials and agent secret. Python reads project-root `.env.local` then `.env` without overriding environment variables. Native structured output is required; an unsupported model or unavailable service produces an explicit error, not a weaker fallback. For persistence configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`. For a new database, apply the base schema, seed and TomTom migration. Apply [the unified-chat action migration](supabase/migrations/20261203112754_unified_chat_actions.sql) for atomic AI tower approvals; existing databases do not need reseeding. Demo Tools also requires a server-side `TOMTOMAPI_KEY` with Traffic API access.
+Set `OPTIMIZER_URL=http://127.0.0.1:8000`, `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` in `.env.local`. If you set `AGENT_SERVICE_SECRET`, use the same value in Next.js and Python. Python reads the repository-root `.env.local` then `.env` without overriding process variables. AI Tower requires an endpoint with native JSON Schema output.
 
-Apply [the shared-chat history migration](supabase/migrations/20261204020548_shared_chat_history.sql) after the unified-chat action migration before using AI tower. The existing Python service also runs durable heading jobs; it needs the same Supabase URL and server key as Next. Those credentials must never use a browser-public variable. Queued jobs survive page closure and are discovered at startup or by a bounded wake/sweep.
+For the shared demo, configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and server-only `SUPABASE_SECRET_KEY`. Python heading jobs also need the Supabase URL and server key. On a fresh database run [the base schema](supabase/schema.sql), [the seed](supabase/seed.sql) and [the TomTom migration](supabase/migration_tomtom.sql), then apply these migrations in order:
 
-Apply [the entity-mention migration](supabase/migrations/20261204053158_ai_tower_entity_mentions.sql) after the shared-chat history migration before using @ tags. It adds bounded live lookup and safe tagged-message storage without new parcel or driver master records. After the recovery migration, also apply [the recovery-aware mention migration](supabase/migrations/20261204090354_ai_tower_recovery_mentions.sql) so tagged records respect scheduled parcels, custody, and driver availability without changing operational data.
+1. [Unified chat actions](supabase/migrations/20261203112754_unified_chat_actions.sql)
+2. [Shared chat history](supabase/migrations/20261204020548_shared_chat_history.sql)
+3. [Customer and driver recovery](supabase/migrations/20261204044538_customer_driver_recovery.sql)
+4. [AI Tower entity mentions](supabase/migrations/20261204053158_ai_tower_entity_mentions.sql)
+5. [Recovery-aware entity mentions](supabase/migrations/20261204090354_ai_tower_recovery_mentions.sql)
+6. [Shared demo reset](supabase/migrations/20261205012128_reset_demo_data.sql)
+7. [Reset safe deletes](supabase/migrations/20261205014916_reset_demo_safe_deletes.sql)
+
+For existing databases, apply missing migrations in sequence. Rerunning the seed resets fleet data. Live incident scans require server-side `TOMTOMAPI_KEY` with Traffic API access.
 
 **Health checks:** the sidebar shows OR-Tools, LLM and data status. Details at `/api/solver-status`, `/api/llm-status?test=1` and `/api/db-status`.
 
@@ -224,7 +234,7 @@ Setup references: [Google Maps JavaScript API keys](https://developers.google.co
 
 ### Customer and driver recovery messages
 
-Apply [the recovery migration](supabase/migrations/20261204044538_customer_driver_recovery.sql) after the existing chat migrations before using these pages. The new tables preserve the existing fleet and conversation history; do not reset the shared database to enable messaging.
+Complete the database setup above before using the simulator inboxes and request approvals.
 
 1. Open **Customer simulator** and select a parcel, or **Driver simulator** and select a driver. These are shared demo identities, not private accounts. Participants can start messages before receiving a notice.
 2. Send a receiving-date/window request, breakdown estimate, traffic-delay report, or recovery report. Original text remains visible. Incomplete or ambiguous messages receive one clarification question; unsupported or failed interpretations need manual review rather than a guessed constraint.
@@ -232,7 +242,7 @@ Apply [the recovery migration](supabase/migrations/20261204044538_customer_drive
 4. A confirmed save automatically delivers affected customer updates and full versioned driver routes. Previous instructions remain in history. **Acknowledge** records acceptance of the current instruction; it does not activate a plan or confirm parcel movement.
 5. Open the **Demo Tools** icon at the bottom of the sidebar, beside the light/dark mode icon, to use the shared **Simulation clock** in Malaysia time and **Simulate incident** controls from any page. Incident scenarios, Random incident and Clear all incidents are available there. Active incidents and customer/driver requests stay on Route optimizer. Future-date parcels enter a dated dispatch queue without an invented ETA. Vehicles become available automatically at approved repair estimates, but new routes still need approval.
 6. Confirm required **return to hub** and **collection/handover** tasks in Driver simulator. A reassigned parcel does not physically move until handover is confirmed; collection travel is included in route timing. A deferred parcel cannot be dispatched from hub stock before its return is confirmed.
-7. To start a fresh demo, apply [the latest demo reset migration](supabase/migrations/20261205014916_reset_demo_safe_deletes.sql), then open **Demo Tools → Reset demo data** and confirm. This clears shared incidents, customer/driver conversations and requests, notices, recovery tasks, and rerouting history. It restores the seeded fleet, routes, custody, and today's 10:00 AM Malaysia clock. Saved policies and AI tower chats are kept.
+7. To start a fresh demo after applying both reset migrations, open **Demo Tools → Reset demo data** and confirm. This clears shared incidents, customer/driver conversations and requests, notices, recovery tasks, agent runs, and rerouting history. It restores the seeded fleet, routes, custody, and today's 10:00 AM Malaysia clock. Saved policies and AI tower chats are kept.
 
 Inbox delivery is simulated inside the app; no real SMS or WhatsApp messages are sent. Conversations and request outcomes survive reloads. Open views receive small live invalidations, and history loads in pages instead of frequent full-fleet polling. If communication fails after plan persistence, retry the pending notices without applying the plan again.
 
@@ -259,10 +269,10 @@ For isolated verification, install `services/optimizer/requirements-dev.txt` in 
 
 ### Live Traffic Incident Scanning
 
-1. Open **Scan Live Incident** at the top-right of **Live fleet**, then select **Scan Now**. Scanning does not save or inject incidents.
+1. On **Live fleet**, open the map’s **Incidents** panel, select **Scan live incidents**, then select **Scan now**. Scanning does not save or inject incidents.
 2. Review the reported delay and estimated delivery impact. Select one or more reports, inspect their combined preview, then select **Confirm injection**. Saved incidents appear in both map modes and use the normal Resolve workflow.
 3. Use **Refresh active incidents** to scan and preview changes to existing reports. Only **Confirm refresh** saves those changes. Failed or uncovered areas never justify removing a report.
-4. Use **Clear selected** or **Clear all TomTom incidents** to remove active TomTom effects without clearing manual simulations. History and approved plans remain. The original fleet **Clear all** still clears all sources.
+4. Use **Clear selected** or **Clear all TomTom incidents** to remove active TomTom effects without clearing manual simulations. History and approved plans remain. **Clear all incidents** in the sidebar’s **Demo Tools** clears all incident sources.
 
 These are shared Supabase changes, not a private sandbox. Other clients load them on reload. No browser-storage persistence or background polling is used.
 
@@ -285,13 +295,13 @@ For UI checks, `npm run demo:test-app` serves a separate app at `http://127.0.0.
 
 ### Five-minute walkthrough
 
-1. **Live fleet:** see the whole network. Press **Truck breakdown**; four deliveries turn red.
-2. **Resolve:** open the Route optimizer, compare the four options with their D/C/G/R breakdown, and read the Recommender and Critic.
+1. **Live fleet:** see the whole network. Open **Demo Tools** in the sidebar and select **Truck breakdown**.
+2. **Resolve:** open the Route optimizer, compare the available options with their D/C/G/R breakdown, and read the Recommender and Critic.
 3. **Policy as text:** on **AI Tower**, type *"Do not use V-KLG-3 today"*, check "Understood as", activate, and watch the recommendation change.
 4. **Ask the tower:** *"What if the Klang hub goes offline?"*
 5. **Approve:** see the mock SAP write-back log and saved solution, then open the customer and driver simulator inboxes. Send a reply, review the request in Route optimizer, and approve a recovery.
 
-The complete, scripted pitch flow is in **[docs/USER_MANUAL.md](docs/USER_MANUAL.md)**.
+The complete, scripted pitch flow is in **[references/USER_MANUAL.md](references/USER_MANUAL.md)**.
 
 ## 7. Honest limits
 
@@ -319,7 +329,7 @@ The complete, scripted pitch flow is in **[docs/USER_MANUAL.md](docs/USER_MANUAL
 ## Repository map
 
 ```
-src/app/                 pages (/fleet, /routes, /tower) and API routes
+src/app/                 fleet, routes, tower, customer and driver pages, plus API routes
 src/modules/fleet/       globe, 2D map, dashboard
 src/modules/routing/     engine (formula, solver, options, policy, explain) and resolve UI
 src/modules/agents/      Policy, Planner/Narrator, Critic, Comms agents and Tower UI
@@ -327,6 +337,5 @@ src/config/simulation.ts every simulated variable: costs, presets, rules, incide
 src/lib/                 Supabase data layer (read-only client, server-side writes) and mock data
 services/optimizer/      FastAPI + OR-Tools VRPTW service
 supabase/                schema, seed and migrations
-docs/                    business logic, user manual
-SPEC.md                  full handoff specification
+references/              business logic, demo manual, handoff spec and architecture guide
 ```
