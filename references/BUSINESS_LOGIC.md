@@ -1,10 +1,10 @@
 # Business logic, formula and scenario results
 
-All numbers in this document were measured on the seeded demo data (60 deliveries, 15 drivers, 10 hubs) with the OR-Tools service running and the **Balanced** preset unless stated. The solver is a heuristic with a 2-second limit, so a re-run can differ slightly. Every constant lives in `src/config/simulation.ts`.
+The scenario and preset tables preserve historical measurements on the seeded demo data (60 deliveries, 15 drivers, 10 hubs) with the OR-Tools service running and the **Balanced** preset unless stated. The solver is a heuristic with a 2-second limit, so a re-run can differ slightly. Every constant lives in `src/config/simulation.ts`.
 
 ## 1. The decision in one sentence
 
-When an incident hurts deliveries, score every corrective option on one scale **J** and recommend the option with the lowest J that obeys every active policy and beats "do nothing" by at least RM 1; otherwise recommend holding.
+Rank eligible options by J. When **Do nothing** is eligible, a change needs at least one J point of savings. When the baseline is ineligible, recommend the lowest-J eligible option without applying the savings threshold. If all options are ineligible, there is no recommendation. See [option generation and ranking](../src/modules/routing/engine/options.ts).
 
 ## 2. The formula
 
@@ -52,10 +52,16 @@ A hub redirect is only offered when a target's hub is down or at 75% load or mor
 - **Driver capacity (hard):** 6 parcel units for a Ford Transit, 8 for an Isuzu NPR. Every 7th parcel is bulky (2 units). Policies can lower the usable share.
 - **Hub capacity:** 12 to 30 parcels per hub. **Hub load = parcels on hand + parcels redirected in − out, divided by usable capacity.** Redirecting parcels fills the backup hub, so its G rises. A flood cuts usable capacity (to 50% to 58%), so the same parcels give a higher load.
 - **Travel time:** 30 km/h × driver speed factor (fast drivers 1.3×), multiplied by the zone factor of any traffic (2.0 to 2.5×) or flood (3.0 to 3.5×) zone the leg touches.
-- **Promise times:** free-flow ETA plus 45 minutes (20 minutes for priority-3 parcels). Simulated clock: 10:00.
+- **Promise times:** free-flow ETA plus 45 minutes (20 minutes for priority-3 parcels). The shared simulation starts at 10:00 Malaysia time and can advance from Demo Tools.
 - **Statuses:** *delayed* = projected ETA after the promise; *critical* = stranded, more than 30 minutes late, or a priority-3 parcel that is late. Hubs: amber at 75% load, red at 90% or when down.
 
-## 5. Scenario results (12 incident rows)
+### Dated recovery and custody
+
+Approved receiving windows constrain the plan. Future parcels enter the dated dispatch queue without an ETA. Driver acknowledgement records receipt of instructions. Physical return, collection and handover tasks require separate confirmation before custody changes. Collection travel contributes to route timing. An approved repair estimate can make a driver available as the clock advances. Route changes still require approval. See [recovery planning](../src/modules/recovery/planning.ts).
+
+Live TomTom reports contribute numeric delay estimates where simulated trip endpoints intersect the buffered report area. Provider geometry and directions are map previews. Scoring uses simulated distance and time. See [incident impact](../src/modules/incidents/impact.ts).
+
+## 5. Historical scenario results (12 incident rows)
 
 Each category has three variants; clicking an incident rolls one at random.
 
@@ -170,7 +176,7 @@ Measured effects:
 | "Fill drivers to at most 80% of capacity" | TRF-1 | No change: the recommended plan already peaks at 75%. |
 | "No hub redirects" | HUB-1 | The only working fix is removed; **Do nothing** is recommended (J 692 against 694 for the alternatives). Note the baseline differs from the unconstrained 750 because the scope now excludes the backup hub's parcels. |
 
-Rules that break the formula's meaning are blocked: an LLM output is validated against the table above, and unknown or malformed rules are dropped with a warning shown to the user.
+Policy input is interpreted with native structured output and compiled against supported capabilities. Unresolved, unsupported or malformed clauses block activation of the entire policy. Ineligible route options cannot be approved.
 
 ## 8. Reading the results: FAQ
 
@@ -185,6 +191,6 @@ Rules that break the formula's meaning are blocked: an LLM output is validated a
 1. **Failure versus lateness.** A very late parcel is capped at the same D as a failed one, so the solver may abandon a parcel it cannot deliver on time. Making the failure penalty larger than the lateness cap would fix this.
 2. **Heuristic solver.** OR-Tools runs for 2 seconds per option: near-optimal, not provably optimal.
 3. **Simplified geography.** Straight-line distance × 1.3, one average speed, no real road network or time-dependent traffic.
-4. **Static incident window.** An incident is "active now"; durations are not modeled.
+4. **Static incident window.** The seeded scenarios use active incidents at the initial clock. Dated recovery also supports approved availability estimates and delivery windows.
 5. **Simulation units.** Capacities and cost rates are assumptions chosen to make effects visible.
 6. **Scope effects.** The set of parcels scored depends on the scope (hubs of the affected parcels, and the backup hub if one is offered), so "Do nothing" J can differ slightly between runs with different options.

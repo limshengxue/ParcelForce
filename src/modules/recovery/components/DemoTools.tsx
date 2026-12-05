@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { INCIDENT_CATEGORIES } from "@/config/simulation";
+import { useCT } from "@/shared/store/ControlTower";
 import { useRecovery } from "../client";
 import type { RecoveryAction } from "../types";
 import { getLiveVoiceThreshold, LIVE_VOICE_THRESHOLD_DEFAULT, setLiveVoiceThreshold, subscribeLiveVoiceThreshold } from "../../voice/preferences";
 import "./review.css";
 
 function DemoToolsDialog({ onClose }: { onClose: () => void }) {
-  const { snapshot, error, loading, mutate } = useRecovery();
+  const { snapshot, error, loading, mutate, refresh } = useRecovery();
+  const { base, inject, injectRandom, clear, operationError } = useCT();
   const [actionError, setActionError] = useState<string | null>(null);
   const threshold = useSyncExternalStore(subscribeLiveVoiceThreshold, getLiveVoiceThreshold, () => LIVE_VOICE_THRESHOLD_DEFAULT);
   const [preferenceError, setPreferenceError] = useState<string | null>(null);
@@ -44,6 +47,18 @@ function DemoToolsDialog({ onClose }: { onClose: () => void }) {
       setOutcome(action.action === "reset" ? "Demo data reset. Incidents, customer and driver conversations, requests, and rerouting history cleared. Starting fleet, routes and clock restored." : "Simulation clock saved. New routes still require approval.");
     } catch (cause) { setActionError(cause instanceof Error ? cause.message : "The action could not be saved. Refresh before retrying."); }
     finally { setBusy(false); }
+  };
+
+  const simulate = async (action: () => Promise<void>) => {
+    if (busy || loading || !base) return;
+    setBusy(true); setActionError(null); setOutcome(null); setConfirmReset(false);
+    try {
+      await action();
+      // Incident writes also advance the shared revision used by clock/reset actions.
+      await refresh();
+    } catch (cause) {
+      setActionError(cause instanceof Error ? cause.message : "The incident action could not be saved.");
+    } finally { setBusy(false); }
   };
 
   return <dialog id="recovery-demo-tools" ref={dialog} className="demo-tools-dialog recovery-demo-tools" aria-labelledby="recovery-clock-heading" aria-describedby="recovery-demo-description" onCancel={(event) => { if (busy) event.preventDefault(); }} onClose={onClose} onClick={(event) => {
@@ -88,9 +103,23 @@ function DemoToolsDialog({ onClose }: { onClose: () => void }) {
         <label>Time<input type="time" required value={time} onChange={(event) => { setTime(event.target.value); setClockDirty(true); }} /></label>
         <button className="chip" disabled={busy || loading}>Advance simulation clock</button>
       </form>}
+      <section className="recovery-incident-simulation" aria-labelledby="recovery-incident-heading">
+        <h4 id="recovery-incident-heading">Simulate incident</h4>
+        <p className="recovery-muted">Choose a scenario to apply it to the shared fleet. Select the same category again to roll a different incident.</p>
+        <div className="chips" role="group" aria-label="Incident simulation scenarios">
+          {INCIDENT_CATEGORIES.map((category) => {
+            const active = !!base?.incidents.some((incident) => incident.source !== "tomtom" && incident.id === category.id);
+            return <button type="button" key={category.id} className={`chip${active ? " on" : ""}`} aria-pressed={active} disabled={busy || loading || !base} onClick={() => void simulate(() => inject(category.id))}>{category.label}</button>;
+          })}
+          <button type="button" className="chip" disabled={busy || loading || !base} onClick={() => void simulate(injectRandom)}>Random incident</button>
+          <button type="button" className="chip" disabled={busy || loading || !base?.incidents.length} onClick={() => void simulate(clear)}>Clear all incidents</button>
+        </div>
+        <p className="recovery-muted" role="status">{busy ? "Saving demo changes…" : base ? `${base.incidents.length} active incident${base.incidents.length === 1 ? "" : "s"}` : "Loading saved fleet…"}</p>
+        {operationError && <p className="recovery-error" role="alert">{operationError}</p>}
+      </section>
       <section className="recovery-reset" aria-labelledby="recovery-reset-heading">
         <h4 id="recovery-reset-heading">Reset demo data</h4>
-        <p>Clear all incidents, customer and driver conversations and requests, delivery notices, and previous rerouting activities. Restore the starting fleet, routes, parcel custody and clock (10:00 AM today, Malaysia time). Saved policies and AI tower chats stay unchanged.</p>
+        <p>Clear all incidents, customer and driver conversations and requests, delivery notices, and previous rerouting activities. Restore the starting fleet, routes, parcel custody and clock (10:00 AM today, Malaysia time). Saved policies and Flow Bot chats stay unchanged.</p>
         {confirmReset ? <div role="group" aria-labelledby="recovery-reset-confirmation">
           <p id="recovery-reset-confirmation"><strong>Reset shared demo data for everyone? This cannot be undone.</strong></p>
           <div className="recovery-decisions">

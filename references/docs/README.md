@@ -2,15 +2,24 @@
 
 [Open the Business, Technical and Deployment guide](index.html)
 
-Updated **2026-12-05** against the current working tree of [ParcelForce](https://github.com/limshengxue/ParcelForce). The checkout base is `15bcdfe52c4057156d60d79c05a5672354116e21`. Recovery, voice and route-playback changes include uncommitted files, so this guide does **not** claim that all described behavior exists at that commit. Source links below refer to this checkout.
+The [technical handoff](../SPEC.md) documents the runtime, API contracts and persistence. The [project README](../../README.md) contains setup and the migration order.
 
-## Documentation
+The current diagrams were generated **2026-12-05** from a working tree based on `15bcdfe52c4057156d60d79c05a5672354116e21`, including recovery, voice and route-playback additions. They are not commit-pinned release evidence. Current source also includes later `main` updates; use the source links for current behavior.
+
+| Workflow | Current source |
+|---|---|
+| Fleet views and incident controls | [Fleet dashboard](../../src/modules/fleet/components/FleetDashboard.tsx), [TomTom API](../../src/app/api/demo-tools/route.ts), [shared Demo Tools](../../src/modules/recovery/components/DemoTools.tsx) |
+| Recovery preview and approval | [Resolve workspace](../../src/modules/routing/components/ResolveWorkspace.tsx), [recovery service](../../src/modules/recovery/server.ts), [options engine](../../src/modules/routing/engine/options.ts) |
+| Inbox delivery, dated dispatch and custody | [Recovery API](../../src/app/api/recovery/route.ts), [recovery planning](../../src/modules/recovery/planning.ts), [persistence](../../src/modules/recovery/persistence.ts) |
+| Flow Bot, action confirmation and history | [Chat API](../../src/app/api/agents/chat/route.ts), [actions API](../../src/app/api/agents/actions/route.ts), [history API](../../src/app/api/agents/history/route.ts), [Python service](../../services/optimizer/main.py) |
+
+## Guides and diagram artifacts
 
 - [Current project setup and feature guide](../../README.md)
 - [Current business diagram](architecture-r-force-20261205-143102/business.html) · [specification](architecture-r-force-20261205-143102/business.json)
 - [Current technical diagram](architecture-r-force-20261205-143102/technical.html) · [specification](architecture-r-force-20261205-143102/technical.json)
 - [Business validation receipt](architecture-r-force-20261205-143102/business.finalize-summary.json) · [technical validation receipt](architecture-r-force-20261205-143102/technical.finalize-summary.json)
-- Earlier project context: [overview](../README.md), [business logic and historical scenario results](../BUSINESS_LOGIC.md), [demo manual](../USER_MANUAL.md), [handoff specification](../SPEC.md). These older documents are not the current feature inventory.
+- Project context: [overview](../README.md), [business logic and scenario results](../BUSINESS_LOGIC.md), [demo manual](../USER_MANUAL.md), [technical handoff](../SPEC.md). Use current source for details changed after their updates.
 
 The current diagrams summarize inspected working-tree code. They have no commit-pinned source-evidence claim. Their receipts check the generated artifacts, not the runtime behavior of the app. The [older pinned diagram](architecture-r-force-20261203-123358/r-force.html) and its receipts remain unchanged as historical artifacts.
 
@@ -24,7 +33,7 @@ The current diagrams summarize inspected working-tree code. They have no commit-
 | Manage Policy (`/policies`) | Inspect, enable/disable and delete standing policies. New policy activation needs explicit confirmation. |
 | Customer and Driver simulators (`/customer`, `/driver`) | Shared participant inboxes, typed information questions and recovery requests, clarification, saved notices and versioned driver instructions. Drivers separately acknowledge instructions and confirm custody tasks. |
 | Voice | Dictation, live conversation and saved-reply playback in Tower and both simulators. Voice submits reviewed requests; it does not perform final operational approvals. |
-| Demo Tools | Shared Malaysia-time simulation clock, traffic scan/injection/refresh/clearing, and a confirmed demo-data reset. Reset is destructive shared-demo maintenance, not a deployment step. |
+| Demo Tools | Shared Malaysia-time simulation clock, manual incident simulation, browser-local live microphone threshold and a confirmed demo-data reset. Traffic scans open from the fleet map's Incidents panel. Reset is destructive shared-demo maintenance, not a deployment step. |
 
 ## Runtime responsibilities
 
@@ -78,7 +87,7 @@ The engine evaluates `J = w1*D + w2*C + w3*G + w4*R`: delay, transport, congesti
 
 **Road maps are not the scoring model.** The server selects TomTom when a routing key is present, otherwise OSRM, unless `ROAD_ROUTING_PROVIDER` overrides it. Routes are cached for six hours, temporary provider failures retry once within a 45-second total budget, and road snapping is bounded to 5 km. Provider times do not replace simulated costs or delivery ETAs. Use a self-hosted OSRM endpoint for sustained usage.
 
-**3D playback** compares Prior and Proposed plans with a driver filter, follow mode, time slider, Play/Pause, Restart and 1×–120× speed. It starts paused at 60× and follows simulation ETAs, waiting and service time, not live GPS. Switching plans pauses at the same time; changing driver keeps playback running. Missing road geometry stays stationary with a warning; a renderer failure returns to 2D. Playback cannot change the shared clock, approve a plan, record delivery or confirm custody.
+**3D playback** compares Current and Selected plans with a driver filter, follow mode, time slider, Play/Pause, Restart and 1×–120× speed. It starts paused at 60× and follows simulation ETAs, waiting and service time, not live GPS. Switching plans pauses at the same time; changing driver keeps playback running. Missing road geometry stays stationary with a warning; a renderer failure returns to 2D. Playback cannot change the shared clock, approve a plan, record delivery or confirm custody.
 
 The configured Shah Alam–Kuching display uses road → departure port → sea → arrival port → road. It is not a cross-sea road request or an implemented sailing schedule in the optimizer.
 
@@ -103,9 +112,11 @@ Tower, Customer and Driver share a voice launcher beside **Send**. Supported voi
 - **Dictate message** records speech and appends recognized text without replacing existing text or tags. Review it, then use normal Send.
 - **Start voice mode** opens a focused voice frame. Completed utterances send directly; replies play automatically. Speaking can interrupt playback. Change requests and proposals are read back before voice confirmation submits them for review.
 - Voice cannot activate policies, confirm simulations, approve routes, acknowledge driver instructions or confirm custody. Those actions still need their existing buttons.
-- English, Bahasa Malaysia, Mandarin and mixed speech use automatic detection with a manual language override. Typed participant information questions use the same saved facts.
+- Dictation supports English, Bahasa Malaysia, Mandarin and mixed speech with automatic detection or a manual language override. Live voice is English-only and replies in English. Typed participant information questions use the same saved facts.
 - **Mute** stops live microphone transmission. **End voice** releases capture and playback. Leaving/hiding the page, changing participant or starting a new Tower chat ends voice. Restart explicitly; no live turn is automatically replayed.
 - After an uncertain submission, use **Check saved outcome** or inspect saved history before repeating it. **Reconnect** does not authorize replay.
+- Reply playback uses accessible Play/Stop icon buttons. A fresh reply after dictation plays automatically.
+- **Demo Tools → Live voice** sets this browser's microphone threshold from 0–100%, default 70%. It gates live microphone audio before transmission, not dictation or reply playback; changes also affect active live sessions.
 
 Voice credentials use `OPENAI_VOICE_API_KEY`, then `OPENAI_API_KEY`, then `LLM_API_KEY` only for the exact OpenAI text endpoint. Third-party text keys are not reused. Current defaults use `gpt-realtime-2.1`, `gpt-transcribe` and voice `marin`; recorded dictation requires `gpt-transcribe`. Voice does not replace the text-model or Python configuration.
 
@@ -132,6 +143,8 @@ Sources: [voice configuration](../../src/modules/voice/config.ts), [voice contro
 Use [`.env.example`](../../.env.example) for the current variable names. The example sets `LLM_TIMEOUT_MS=45000`; code defaults can differ. Never put server secrets in `NEXT_PUBLIC_*`.
 
 ## Deployment
+
+Use the [Vercel deployment guide](../../docs/deployment.md) for the current projects and redeployment steps. The options below are earlier hosting research, not the current deployment configuration.
 
 [Open the deployment view](index.html#deployment) for commands, environment settings, acceptance steps and hosting sources. Hosting information in that view was checked on **2026-12-05**; app capacity was not measured.
 
@@ -162,3 +175,11 @@ For a changed candidate with existing browser evidence, use a new `--out-dir` an
 `index.html` embeds both generated HTML documents as escaped JSON in `guide-documents`; refresh those embedded bytes after regenerating the standalone diagrams. Keep the deployment view and tab controller. The finalizer checks schema, artifact integrity and browser containment; it does not test the application or prove speech quality.
 
 For implementation checks, use the focused commands defined in [package.json](../../package.json): `npm run check`, `test:roads`, `test:recovery`, `test:tower`, `test:agents`, and `test:voice`. Recovery/Tower/voice integration tests need the disposable local stack described in the root README. Do not point resettable tests at hosted data. Documentation-only validation does not require database writes or billable model/audio calls.
+
+## Historical diagram
+
+The diagram and its generated evidence describe the earlier prototype at UltimateParcelSolution commit `899a1ddb9c7792fa316ba83718a8658ddeb659ca`. Use the current source above for approval, persistence, mapping and agent behavior.
+
+- [Interactive diagram](architecture-r-force-20261203-123358/r-force.html)
+- [Diagram specification](architecture-r-force-20261203-123358/candidate.json)
+- [Validation and browser receipt](architecture-r-force-20261203-123358/r-force.finalize-summary.json)

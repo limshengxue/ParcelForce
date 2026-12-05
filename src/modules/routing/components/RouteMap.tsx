@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
-import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from "react-leaflet";
+import StreetMap from "@/shared/components/StreetMap";
 import type { Delivery, FleetState, Plan, RouteStop, Vehicle } from "@/shared/types";
 import { fmtTime } from "@/shared/geo";
 import { navigationStops } from "@/modules/navigation/planStops";
@@ -118,7 +119,10 @@ export default function RouteMap({ fleet, proposedVehicles, deliveries, after, a
     used.forEach((v) => (after[v.id] ?? []).forEach((id) => result.set(id, v.id)));
     return result;
   }, [used, after]);
-  const pts = useMemo(() => requests.flatMap((r) => [...(roads.results[r.id]?.route?.positions ?? []), ...r.points.map((p): RoadPosition => [p.lat, p.lng])]), [requests, roads.results]);
+  const pts = useMemo(() => [
+    ...requests.flatMap((r) => [...(roads.results[r.id]?.route?.positions ?? []), ...r.points.map((p): RoadPosition => [p.lat, p.lng])]),
+    ...focusKey.split("|").flatMap((id): RoadPosition[] => dl[id] ? [[dl[id].lat, dl[id].lng]] : []),
+  ], [requests, roads.results, focusKey, dl]);
   const visibleErrors = roads.errors.filter((r) => mode === "2d" || r.id.startsWith(`${plan}:`) && (driver === "all" || r.id === `${plan}:${driver}`));
 
   return <section className="route-preview-shell" aria-label="Route plan preview">
@@ -129,8 +133,8 @@ export default function RouteMap({ fleet, proposedVehicles, deliveries, after, a
       </div>
       {mode === "3d" && <>
         <div className="route-view-switch" role="group" aria-label="Animated plan">
-          <button type="button" aria-pressed={plan === "before"} onClick={() => switchPlan("before")}>Prior</button>
-          <button type="button" aria-pressed={plan === "after"} onClick={() => switchPlan("after")}>Proposed</button>
+          <button type="button" aria-pressed={plan === "before"} onClick={() => switchPlan("before")}>Current</button>
+          <button type="button" aria-pressed={plan === "after"} onClick={() => switchPlan("after")}>Selected</button>
         </div>
         <label className="route-driver-select">Driver
           <select aria-label="Playback driver" value={driver} onChange={(e) => setDriver(e.target.value)}>
@@ -138,8 +142,8 @@ export default function RouteMap({ fleet, proposedVehicles, deliveries, after, a
             {used.map((v) => <option value={v.id} key={v.id}>{v.id} · {v.driver}</option>)}
           </select>
         </label>
+        <button type="button" className="route-fit" onClick={() => { setFollow(false); setRevision((n) => n + 1); }}>Fit routes</button>
       </>}
-      <button type="button" className="route-fit" onClick={() => { setFollow(false); setRevision((n) => n + 1); }}>Fit routes</button>
       {mode === "3d" && driver !== "all" && <button type="button" aria-pressed={follow} onClick={() => setFollow((v) => !v)}>Follow truck {follow ? "on" : "off"}</button>}
     </div>
     {sceneError && <p className="route-preview-message road-warning" role="alert">{sceneError} The 2D map remains available. Select 3D playback to try again.</p>}
@@ -148,21 +152,24 @@ export default function RouteMap({ fleet, proposedVehicles, deliveries, after, a
         <RouteScene tracks={tracks} timeRef={timeRef} followId={follow && driver !== "all" ? driver : null} fitRevision={revision} onUnavailable={onUnavailable} onReady={onReady} />
         <a className="route-scene-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
       </> : <>
-        <MapContainer center={[3.07, 101.5]} zoom={10} zoomAnimation={false} fadeAnimation={false} markerZoomAnimation={false} style={{ position: "absolute", inset: 0 }}>
-          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
+        <MapContainer className="street-map" center={[3.07, 101.5]} zoom={10} zoomControl={false} zoomAnimation={false} fadeAnimation={false} markerZoomAnimation={false} style={{ position: "absolute", inset: 0 }}>
+          <StreetMap onFit={() => setRevision((n) => n + 1)} />
           <Fit pts={pts} revision={revision} />
-          {used.map((v) => roads.results[`before:${v.id}`]?.route ? <Polyline key={`b${v.id}`} positions={roads.results[`before:${v.id}`].route!.positions} pathOptions={{ color: "#64748B", weight: 3, dashArray: "6 8" }}><Tooltip>{v.id} · prior road route</Tooltip></Polyline> : null)}
-          {used.map((v) => roads.results[`after:${v.id}`]?.route ? <Polyline key={`a${v.id}`} positions={roads.results[`after:${v.id}`].route!.positions} pathOptions={{ color: colors[v.id], weight: 5, opacity: 0.85 }}><Tooltip>{v.id} · proposed road route</Tooltip></Polyline> : null)}
-          {used.map((v) => <CircleMarker key={`v${v.id}`} center={[v.lat, v.lng]} radius={9} pathOptions={{ color: "#FFFFFF", weight: 2, fillColor: beforeEff.vehicles.find((x) => x.id === v.id)?.broken ? "#B91C1C" : colors[v.id], fillOpacity: 1 }}><Tooltip>{v.id} · {v.driver}</Tooltip></CircleMarker>)}
+          {used.map((v) => roads.results[`before:${v.id}`]?.route ? <Polyline key={`b${v.id}`} positions={roads.results[`before:${v.id}`].route!.positions} pathOptions={{ color: "#64748B", weight: 3, dashArray: "6 8" }}><Tooltip>{v.id} · current route</Tooltip></Polyline> : null)}
+          {used.map((v) => roads.results[`after:${v.id}`]?.route ? <Polyline key={`a${v.id}`} positions={roads.results[`after:${v.id}`].route!.positions} pathOptions={{ color: colors[v.id], weight: 5, opacity: 0.85 }}><Tooltip>{v.id} · selected route</Tooltip></Polyline> : null)}
+          {used.map((v) => {
+            const broken = beforeEff.vehicles.find((x) => x.id === v.id)?.broken;
+            return <CircleMarker key={`v${v.id}`} center={[v.lat, v.lng]} radius={9} pathOptions={{ color: "#FFFFFF", weight: 2, fillColor: broken ? "#B91C1C" : colors[v.id], fillOpacity: 1 }}><Tooltip>{v.id} · {v.driver}{broken ? " (down)" : ""}</Tooltip></CircleMarker>;
+          })}
           {[...focus].filter((id) => dl[id]).map((id) => <CircleMarker key={id} center={[dl[id].lat, dl[id].lng]} radius={5} pathOptions={{ color: "#FFFFFF", weight: 1, fillColor: owner.has(id) ? colors[owner.get(id)!] : "#B91C1C", fillOpacity: 1 }}><Tooltip>{id}{owner.has(id) ? "" : " (unassigned)"}</Tooltip></CircleMarker>)}
         </MapContainer>
-        <div className="route-map-legend"><span>Solid: proposed routes</span><span>Dashed: prior plan</span></div>
+        <div className="route-map-legend"><span>Solid line: selected plan</span><span>Dashed line: current plan</span></div>
       </>}
     </div>
     <div className="route-preview-status" role="status">
-      <span>{roads.loading ? "Finding road routes…" : "Road routes · full stop order"}</span>
-      {visibleErrors.map((r) => <span className="road-warning" key={r.id}>{r.id.replace("before:", "Prior · ").replace("after:", "Proposed · ")} unavailable: {roads.results[r.id]?.error}</span>)}
-      {!!visibleErrors.some((r) => roads.results[r.id]?.retryable !== false) && <button type="button" onClick={roads.retry}>Retry roads</button>}
+      <span>{roads.loading ? "Finding road routes…" : "Road routes · all stops"}</span>
+      {visibleErrors.map((r) => <span className="road-warning" key={r.id}>{r.id.replace("before:", "Current · ").replace("after:", "Selected · ")} unavailable: {roads.results[r.id]?.error}</span>)}
+      {!!visibleErrors.some((r) => roads.results[r.id]?.retryable !== false) && <button type="button" onClick={roads.retry}>Reload routes</button>}
     </div>
     {mode === "3d" && <div className="route-playback-controls">
       <div className="route-playback-actions">

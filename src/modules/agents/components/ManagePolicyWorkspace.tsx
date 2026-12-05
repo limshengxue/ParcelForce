@@ -16,7 +16,7 @@ export default function ManagePolicyWorkspace() {
     setPolicyBusy(id); setError(""); setAnnouncement("");
     try {
       const success = await (remove ? removePolicy(id) : togglePolicy(id));
-      if (!success) throw new Error("The policy change was not saved. Existing policies remain unchanged.");
+      if (!success) throw new Error("The system did not save the change. Your saved policies have not changed.");
       setAnnouncement(remove ? "Policy deleted." : "Policy status updated.");
       if (remove) heading.current?.focus();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "The policy change failed."); }
@@ -27,8 +27,8 @@ export default function ManagePolicyWorkspace() {
     <h2 ref={heading} tabIndex={-1}>Manage Policy</h2>
     <section className="panel policy-manager" aria-label="Saved policies">
       <div className="tower-policy-row">
-        <div><b>{policies.filter((policy) => policy.active).length} active · {policies.length} saved</b><p className="tower-muted">Active policies apply to every Resolve. Chat previews do not activate them.</p></div>
-        <Link className="chip" href="/tower">Create policy in AI tower</Link>
+        <div><b>{policies.filter((policy) => policy.active).length} active · {policies.length} saved</b><p className="tower-muted">Active policies apply to each plan calculation. A chat preview does not activate a policy.</p></div>
+        <Link className="chip" href="/tower">Create policy in Flow Bot</Link>
       </div>
       {error && <p className="tower-error" role="alert">{error}</p>}
       <p role="status" className={announcement ? "tower-muted" : "tower-sr-only"}>{announcement}</p>

@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import BotIcon from "@/shared/components/BotIcon";
 import InfoButton from "@/shared/components/InfoButton";
 import { useCT } from "@/shared/store/ControlTower";
 import { AgentsInfo } from "@/modules/routing/components/infoContent";
@@ -90,7 +91,7 @@ export default function TowerWorkspace() {
             const snapshot = restoreMessages([retained.recovery.message])[0];
             setSession({ ...retained, messages: retained.messages.some((message) => message.id === snapshot.id) ? retained.messages.map((message) => message.id === snapshot.id ? snapshot : message) : [...retained.messages, snapshot] });
           }
-          setError("This tab contains unsaved recovery content. It has not been replaced by the shared archive. New submissions are paused.");
+          setError("This tab has unsaved content. The saved history has not replaced it. New messages are paused.");
           return;
         }
         if (!retained.messages.length && !retained.persisted) return;
@@ -105,10 +106,10 @@ export default function TowerWorkspace() {
         if (!controller.signal.aborted) {
           if (cause instanceof HistoryClientError && cause.status === 404 && retained.persisted) {
             setSession({ ...newChatSession(), ...draftOf(retained) });
-            setAnnouncement("The saved conversation was deleted. Your draft has been retained in a blank chat.");
+            setAnnouncement("The saved conversation was deleted. Your draft is in a new chat.");
           } else {
             setSavePaused(true);
-            setError(`Shared history could not be restored. Local content and your draft are retained; submissions are paused. ${cause instanceof Error ? cause.message : ""}`);
+            setError(`The saved history is unavailable. Your local content and draft are still available. New messages are paused. ${cause instanceof Error ? cause.message : ""}`);
           }
         }
       } finally {
@@ -146,6 +147,7 @@ export default function TowerWorkspace() {
     context.current = { base, policies, oneOff };
     if (old.base === base && old.policies === policies && old.oneOff === oneOff) return;
     setAutoReply(null);
+    dictatedDrafts.current.clear();
     setVoiceGeneration((value) => value + 1);
     setSession((current) => current ? { ...current, messages: current.messages.map((message) => message.result ? { ...message, result: { ...message.result, actions: message.result.actions.map((action) => action.status === "done" ? action : { ...action, status: "stale" as const }) } } : message) } : current);
   }, [base, policies, oneOff]);
@@ -227,14 +229,14 @@ export default function TowerWorkspace() {
     catch (cause) {
       setSavePaused(true);
       setSession((current) => current ? { ...current, unsaved: true } : current);
-      setError(`The interrupted response could not be saved. Local recovery is retained. ${cause instanceof Error ? cause.message : ""}`);
+      setError(`The system could not save the stopped reply. A local copy is still available. ${cause instanceof Error ? cause.message : ""}`);
       running.current = false; setBusy(false); setHistoryLoading(false); return;
     }
     activeIdentity.current = null; activeRun.current = null; running.current = false;
     setBusy(false); setHistoryLoading(false); setError(""); setMentionIssues([]); setActionMessages({}); setOlderCursor(null); setForkNotice("");
     if (session) drafts.current.set(session.threadId, draftOf(session));
     followLog.current = true; setSession(newChatSession());
-    setAnnouncement("New chat started. Submitted history, fleet and saved policies are unchanged.");
+    setAnnouncement("New chat started. Saved history, fleet data and policies have not changed.");
     composer.current?.focus();
   };
   const openConversation = async (threadId: string) => {
@@ -252,7 +254,7 @@ export default function TowerWorkspace() {
       const messages = restoreMessages(page.messages);
       setSession({ ...newChatSession(), threadId: page.thread.id, revision: page.thread.revision, persisted: true, messages, clarification: lastClarification(messages), ...(drafts.current.get(threadId) ?? { draft: "" }) });
       setOlderCursor(page.olderCursor); setActionMessages({}); setForkNotice("");
-      setAnnouncement("Saved conversation opened. Historical results and action outcomes are read-only.");
+      setAnnouncement("Saved conversation opened. You can read old results and outcomes, but you cannot change them.");
       if (window.matchMedia("(max-width: 800px)").matches) { setHistoryOpen(false); requestAnimationFrame(() => composer.current?.focus()); }
     } catch (cause) {
       activeIdentity.current = null; activeRun.current = null; running.current = false; setBusy(false);
@@ -283,7 +285,7 @@ export default function TowerWorkspace() {
     const current = latestSession.current;
     if (!current || recoveryBusy || (!current.recovery && current.unsaved && !discard)) return;
     setAutoReply(null);
-    if (discard && !window.confirm("Discard the unsaved local response and reload only the saved conversation? This cannot restore unsaved output. Your draft will be kept.")) return;
+    if (discard && !window.confirm("Discard the unsaved reply and load the saved conversation? The discarded reply cannot be restored. Your draft will remain.")) return;
     setRecoveryBusy(true); setError("");
     try {
       const page = current.recovery && !discard
@@ -295,18 +297,20 @@ export default function TowerWorkspace() {
       const messages = restoreMessages(page.messages);
       setSession({ ...current, ...draftOf(latestSession.current ?? current), threadId: page.thread.id, revision: page.thread.revision, persisted: true, unsaved: false, recovery: undefined, messages, clarification: lastClarification(messages) });
       setOlderCursor(page.olderCursor); setSavePaused(false); setHistoryRefresh((value) => value + 1);
-      setAnnouncement(current.recovery && !discard ? "The retained response is now saved. No new AI request was made." : "Saved conversation restored. Your local draft has been kept.");
+      setAnnouncement(current.recovery && !discard ? "The reply is now saved. The system did not send a new AI request." : "Saved conversation restored. Your draft is still available.");
     } catch (cause) {
       if (discard && cause instanceof HistoryClientError && cause.status === 404) {
         setSession({ ...newChatSession(), ...draftOf(latestSession.current ?? current) }); setOlderCursor(null); setSavePaused(false);
-        setAnnouncement("Unsaved response discarded. The deleted conversation was not recreated. Your draft is kept.");
+        setAnnouncement("Unsaved reply discarded. The deleted conversation remains deleted. Your draft is still available.");
       } else setError(`Local recovery is retained. ${cause instanceof Error ? cause.message : "Save recovery failed."}`);
     } finally { setRecoveryBusy(false); }
   };
   const startNewRequest = () => {
     setSession((current) => current ? { ...invalidateChatActions(current), clarification: undefined } : current);
     interruptVoice();
-    setAnnouncement("Clarification closed. Your next message starts a new request.");
+    setAutoReply(null);
+    if (latestSession.current) dictatedDrafts.current.delete(latestSession.current.threadId);
+    setAnnouncement("Question closed. Your next message starts a new request.");
     composer.current?.focus();
   };
 
@@ -333,7 +337,7 @@ export default function TowerWorkspace() {
     const messages = chatRequestMessages(session.messages, userMessage);
     const clarification = session.clarification ? { ...session.clarification, answers: [...session.clarification.answers, request] } : undefined;
     if (clarification && clarification.answers.length > 8) {
-      activeRun.current = null; activeIdentity.current = null; running.current = false; setBusy(false); setError("This request has reached the clarification limit. Start a new request with the complete instruction."); return;
+      activeRun.current = null; activeIdentity.current = null; running.current = false; setBusy(false); setError("This request has reached the question limit. Start a new request with all the details."); return;
     }
     const speakReply = dictatedDrafts.current.delete(session.threadId);
     const requestContext = context.current;
@@ -389,7 +393,7 @@ export default function TowerWorkspace() {
         setSession((current) => current ? { ...current, threadId: admittedThreadId, revision: event.value.thread.revision, persisted: true, unsaved: false, clarification: undefined, messages: live } : current);
         setOlderCursor(event.value.olderCursor ?? null); setHistoryRefresh((value) => value + 1);
         if (event.value.forked) {
-          const notice = "Another participant was responding in that chat. Your question continues in a separate saved conversation from the last completed exchange.";
+          const notice = "Another user was replying in that chat. Your question starts a separate chat after the last completed exchange.";
           setForkNotice(notice); setAnnouncement(notice);
         }
       } else if (event.type === "CUSTOM" && event.name === "history.saved") {
@@ -416,7 +420,7 @@ export default function TowerWorkspace() {
         if (!recoveryReceived) update((message) => ({ ...message, status: "failed", progress: [...(message.progress ?? []), event.message.slice(0, 900)].slice(-64) }));
         setError(event.message); setAnnouncement(`Request failed: ${event.message}`);
       } else if (event.type === "RUN_FINISHED") {
-        if (!receivedResult && !duplicate) throw new Error("The tower ended without a validated result. Completed tool results are retained.");
+        if (!receivedResult && !duplicate) throw new Error("Flow Bot stopped without a valid reply. Completed results are still available.");
         finished = true;
         if (!duplicate) update((message) => ({ ...message, status: message.result?.status === "failed" ? "failed" : "complete" }));
         setAnnouncement("Tower response complete.");
@@ -433,7 +437,7 @@ export default function TowerWorkspace() {
       if (generation.current !== currentGeneration) return;
       if (terminalError && !recoveryReceived) setSession((current) => current ? { ...current, ...keepRequestDraft(current) } : current);
       if (speakReply && admitted && saved && finished && receivedResult && !duplicate && !terminalError && !recoveryReceived && context.current === requestContext) {
-        setAutoReply({ threadId: admittedThreadId, messageId: assistantId, key: `tower:${admittedThreadId}:${assistantId}:${runId}`, generation: currentGeneration, context: requestContext });
+        setAutoReply({ threadId: admittedThreadId, messageId: assistantId, key: `tower:${participant}:${admittedThreadId}:${assistantId}:${runId}`, generation: currentGeneration, context: requestContext });
       }
     } catch (cause) {
       if (generation.current !== currentGeneration) return;
@@ -448,17 +452,17 @@ export default function TowerWorkspace() {
             const restored = restoreMessages(page.messages);
             setSession({ ...retired, threadId: page.thread.id, revision: page.thread.revision, persisted: true, messages: restored, ...keepRequestDraft(latestSession.current), unsaved: false, clarification: lastClarification(restored) });
             setOlderCursor(page.olderCursor);
-            setAnnouncement("The saved conversation has newer messages. It was refreshed and your draft was kept. Review before sending again.");
-          } catch (refreshError) { setSavePaused(true); setError(`Your draft is retained, but the latest conversation could not be loaded. ${refreshError instanceof Error ? refreshError.message : ""}`); }
+            setAnnouncement("The chat has new messages. Your draft is still available. Read the new messages before you send it.");
+          } catch (refreshError) { setSavePaused(true); setError(`Your draft is still available. The system could not load the latest chat. ${refreshError instanceof Error ? refreshError.message : ""}`); }
         } else if (cause.status === 404) {
           const replacement = { ...newChatSession(), ...kept };
           if (speakReply && kept.draft === request) dictatedDrafts.current.add(replacement.threadId);
           setSession(replacement); setOlderCursor(null);
-          setAnnouncement("That saved conversation no longer exists. Your draft is retained in a new blank chat.");
+          setAnnouncement("The saved chat was deleted. Your draft is in a new chat.");
         }
         return;
       }
-      const message = controller.signal.aborted ? "Request interrupted or timed out. Completed results are retained; no action was automatically confirmed." : cause instanceof Error ? cause.message : "The tower could not complete this request.";
+      const message = controller.signal.aborted ? "The request stopped or timed out. Completed results are still available. No action was confirmed." : cause instanceof Error ? cause.message : "The tower could not complete this request.";
       if (!recoveryReceived) update((reply) => ({ ...reply, status: controller.signal.aborted ? "interrupted" : "failed", progress: [...(reply.progress ?? []), message].slice(-64) }));
       setError(message); setAnnouncement(message);
       if (!recoveryReceived) setSession((current) => current ? { ...current, ...keepRequestDraft(current) } : current);
@@ -515,7 +519,7 @@ export default function TowerWorkspace() {
         } catch {
           setSavePaused(true);
           setSession((current) => current ? { ...current, unsaved: true } : current);
-          setError("The action was acknowledged, but the saved conversation revision could not be refreshed. Further submissions are paused; do not repeat the action.");
+          setError("The server confirmed the action, but the chat could not reload. New messages are paused. Do not repeat the action.");
         }
       }
       if (action.status === "stale") {
@@ -526,25 +530,25 @@ export default function TowerWorkspace() {
           setAnnouncement(response.message);
           if (action.kind === "activate_policy") {
             try { await refreshPolicies(); }
-            catch { setError("This policy was already saved, but the policy list could not be refreshed. Reload before making another change."); }
+            catch { setError("The policy is saved, but the list could not reload. Reload the page before another change."); }
           }
           return;
         }
         if (response.valid !== true) throw new Error(response.message || "This preview is no longer valid. Send a new request.");
         mark("pending");
-        setActionMessages((notes) => ({ ...notes, [action.id]: "Checked against current context. Review the preview, then confirm separately." }));
+        setActionMessages((notes) => ({ ...notes, [action.id]: "The system checked the current data. Review the preview. Then confirm the action." }));
         setAnnouncement("Action checked. A separate confirmation is required.");
         return;
       }
       if (action.kind !== "open_resolve" && response.persisted !== true) throw new Error(response.message || "The change was not saved. Send a new request.");
-      if (action.kind === "open_resolve" && (!Array.isArray(response.targets) || !Array.isArray(response.rules))) throw new Error("Resolve targets or constraints are missing. Send a new request.");
+      if (action.kind === "open_resolve" && (!Array.isArray(response.targets) || !Array.isArray(response.rules))) throw new Error("The plan is missing deliveries or rules. Send a new request.");
       mark("done");
       if (response.fleet) replaceFleet(response.fleet);
       setActionMessages((notes) => ({ ...notes, [action.id]: response.message }));
       setAnnouncement(response.message);
       if (action.kind === "activate_policy") {
         try { await refreshPolicies(); }
-        catch { setError("Policy was saved, but the saved-policy list could not be refreshed. Reload before making another policy change."); }
+        catch { setError("The policy is saved, but the list could not reload. Reload the page before another policy change."); }
       }
       if (action.kind === "open_resolve") {
         setOneOff(response.rules!);
@@ -552,7 +556,7 @@ export default function TowerWorkspace() {
       }
     } catch (cause) {
       mark("stale", true);
-      const message = controller.signal.aborted ? "Action confirmation timed out. Its outcome is uncertain; refresh operational data and request a new preview. Do not repeat this confirmation." : cause instanceof Error ? cause.message : "The action could not be confirmed. Request a new preview.";
+      const message = controller.signal.aborted ? "Confirmation timed out. The result is unknown. Refresh the fleet data. Request a new preview. Do not repeat this confirmation." : cause instanceof Error ? cause.message : "The action could not be confirmed. Request a new preview.";
       setActionMessages((notes) => ({ ...notes, [action.id]: message })); setError(message); setAnnouncement(message);
     } finally {
       clearTimeout(timeout); activeAction.current = null; confirming.current = false; setActionBusy(null);
@@ -560,17 +564,17 @@ export default function TowerWorkspace() {
   };
 
   return <>
-    <h2>AI tower <InfoButton title="The agent crew"><AgentsInfo /></InfoButton></h2>
+    <h2>Flow Bot <InfoButton title="How the AI works"><AgentsInfo /></InfoButton></h2>
     <div className={`tower-workspace${historyOpen ? " history-open" : ""}`}>
       <section className={`panel tower-chat${voiceLive ? " voice-mode-active" : ""}`} aria-label="Tower conversation">
-        <div className="tower-chat-heading"><div><h3>One conversation. Explicit decisions.</h3><p className="tower-muted">Create policies, inspect the fleet, or compare a what-if. Nothing changes without confirmation.</p></div><div className="tower-controls">
+        <div className="tower-chat-heading"><div><h3>Fleet questions and policies</h3><p className="tower-muted">Check the fleet, compare plans, or create a policy. Review each proposed change before you confirm it.</p></div><div className="tower-controls">
           <button type="button" disabled={!session || !!actionBusy || historyLoading || savePaused} onClick={() => void reset()}>New chat</button>
           <button type="button" ref={historyToggle} aria-expanded={historyOpen} aria-controls="tower-history" onClick={() => { if (!historyOpen) interruptVoice(); setHistoryOpen((open) => !open); }}>History</button>
         </div></div>
         {storageError && <p className="tower-error" role="alert">{storageError}</p>}
         {historyLoading && <p className="tower-muted" role="status">Loading saved conversation…</p>}
         {forkNotice && <p className="tower-clarification" role="status">{forkNotice}</p>}
-        {savePaused && <div className="tower-error" role="status"><b>{session?.unsaved ? "Unsaved recovery" : "Shared history unavailable"} · submissions paused</b><p>Local content will not be replaced silently. Keep this tab open or download a recovery copy.</p>{(session?.recovery || !session?.unsaved) && <button type="button" disabled={recoveryBusy || busy} onClick={() => void retrySave()}>{recoveryBusy ? "Recovering…" : session?.recovery ? "Retry save" : "Retry loading saved history"}</button>}{session?.unsaved && <button type="button" disabled={recoveryBusy || busy} onClick={() => void retrySave(true)}>Discard unsaved response…</button>}<button type="button" onClick={() => {
+        {savePaused && <div className="tower-error" role="status"><b>{session?.unsaved ? "Unsaved recovery" : "Shared history unavailable"} · submissions paused</b><p>Your unsaved content is still in this tab. Keep the tab open, or download a copy.</p>{(session?.recovery || !session?.unsaved) && <button type="button" disabled={recoveryBusy || busy} onClick={() => void retrySave()}>{recoveryBusy ? "Recovering…" : session?.recovery ? "Retry save" : "Retry loading saved history"}</button>}{session?.unsaved && <button type="button" disabled={recoveryBusy || busy} onClick={() => void retrySave(true)}>Discard unsaved response…</button>}<button type="button" onClick={() => {
           if (!session) return;
           const safe = session.messages.map(({ result, ...message }) => ({ ...message, ...(result ? { result: { ...result, actions: result.actions.map(({ token: _token, ...action }) => action) } } : {}) }));
           const url = URL.createObjectURL(new Blob([JSON.stringify({ messages: safe, ...draftOf(session) }, null, 2)], { type: "application/json" }));
@@ -582,38 +586,37 @@ export default function TowerWorkspace() {
           onKeyDown={(event) => { if (event.key === "ArrowUp" || event.key === "PageUp" || event.key === "Home") followLog.current = false; }}
           onScroll={() => { const node = log.current; if (node && node.scrollHeight - node.scrollTop - node.clientHeight < 80) followLog.current = true; }}>
           {olderCursor !== null && <button type="button" disabled={olderLoading || historyLoading} onClick={() => void loadOlder()}>{olderLoading ? "Loading older messages…" : "Load older messages"}</button>}
-          {!session?.messages.length && <div className="tower-welcome"><b>What would you like to understand or change?</b><p>Ask a fleet question or describe a business rule. Review verified results and approve any operational action separately.</p></div>}
+          {!session?.messages.length && <div className="tower-welcome"><b>What do you need to check?</b><p>Ask about the fleet or enter a business rule. Review the results. Confirm each change separately.</p></div>}
           {session?.messages.map((message) => <article className={`tower-message tower-message-${message.role}`} key={message.id} aria-label={message.role === "user" ? "User message" : "Tower reply"}>
-            <div className="tower-message-meta"><b>{message.role === "user" ? "User" : "AI tower"}</b>{message.historical && <span>Historical · read-only</span>}{message.status === "running" && <span>Working…</span>}{message.status === "interrupted" && <span>Interrupted — not resumed</span>}{message.status === "failed" && <span>{message.result?.results.length ? "Summary failed · verified results retained" : "Request failed"}</span>}</div>
+            <div className="tower-message-meta">{message.role === "user" ? <b>User</b> : <BotIcon label="Flow Bot" />}{message.historical && <span>Historical · read-only</span>}{message.status === "running" && <span>Working…</span>}{message.status === "interrupted" && <span>Interrupted — not resumed</span>}{message.status === "failed" && <span>{message.result?.results.length ? "Summary failed · verified results retained" : "Request failed"}</span>}</div>
             {message.result?.policy?.status !== "ready" && !!(message.result?.answer || message.content) && <p className="tower-message-text">{message.parts ? <MessageParts parts={message.parts} /> : message.result?.answer || message.content}</p>}
-            {!voiceLive && message.role === "assistant" && message.status !== "running" && <VoicePlayback text={message.result?.answer || message.content} contextKey={session.threadId} autoPlayKey={autoReply?.threadId === session.threadId && autoReply.messageId === message.id && autoReply.generation === generation.current && autoReply.context.base === base && autoReply.context.policies === policies && autoReply.context.oneOff === oneOff && message.status === "complete" && message.result?.status !== "failed" && !message.historical && !session.unsaved ? autoReply.key : undefined} />}
-            {message.status === "interrupted" && <p className="tower-muted">The run did not finish. Completed results below are retained; request a new preview before acting.</p>}
+            {!voiceLive && message.role === "assistant" && message.status !== "running" && <VoicePlayback text={message.result?.answer || message.content} label="Play Flow Bot reply" contextKey={session.threadId} autoPlayKey={autoReply?.threadId === session.threadId && autoReply.messageId === message.id && autoReply.generation === generation.current && autoReply.context.base === base && autoReply.context.policies === policies && autoReply.context.oneOff === oneOff && message.status === "complete" && message.result?.status !== "failed" && !message.historical && !session.unsaved ? autoReply.key : undefined} />}
+            {message.status === "interrupted" && <p className="tower-muted">The request stopped. Completed results remain below. Request a new preview before you act.</p>}
             {message.result?.policy && <section className="tower-result" aria-label="Policy interpretation"><h4>{message.result.policy.status === "ready" ? "Policy preview · not activated" : "No policy created"}</h4>{!!message.result.policy.descriptions.length && <ul>{message.result.policy.descriptions.map((description, i) => <li key={i}>{description}</li>)}</ul>}{message.result.policy.status !== "ready" && <p>Existing saved policies are unchanged.</p>}</section>}
             {!!message.result?.results.length && <ChatResults results={message.result.results} />}
-            {!!message.historicalActions?.length && <div className="tower-actions">{message.historicalActions.filter((action) => message.historical || action.outcome).map((action) => <div className="tower-action" key={action.id}><b>{action.label}</b><p>{action.outcome?.message || (action.status === "done" ? "Completed action recorded in this conversation." : "Historical preview only — not an executable approval.")}</p><small>{action.status === "done" ? "Recorded outcome" : "Request a fresh verified preview before acting."}</small></div>)}</div>}
+            {!!message.historicalActions?.length && <div className="tower-actions">{message.historicalActions.filter((action) => message.historical || action.outcome).map((action) => <div className="tower-action" key={action.id}><b>{action.label}</b><p>{action.outcome?.message || (action.status === "done" ? "Completed action recorded in this conversation." : "Old preview. You cannot approve this version.")}</p><small>{action.status === "done" ? "Recorded outcome" : "Request a new preview before you act."}</small></div>)}</div>}
             {!message.historical && !!message.result?.actions.length && <div className="tower-actions">{message.result.actions.map((action) => {
               const invalid = session?.invalidatedActions.includes(action.id) ?? true;
               const blocked = invalid || action.status === "done" || busy || voiceBusy || !!actionBusy || message.status === "running" || savePaused || historyLoading;
-              return <div className="tower-action" key={action.id}><b>{action.label}</b><p>{action.kind === "activate_policy" ? "Activation saves a policy for future Resolve decisions." : action.kind === "simulate_incident" ? "Confirmation changes the live simulated fleet." : "Open Resolve to review and approve a route plan there."}</p>
-                <button type="button" className={action.status === "stale" ? "chip" : "btn"} disabled={blocked} onClick={() => void confirmAction(action)}>{actionBusy === action.id ? "Checking…" : action.status === "done" ? "Completed" : invalid ? "Superseded — request a new preview" : action.status === "stale" ? "Check action" : action.kind === "activate_policy" ? "Activate policy" : action.kind === "simulate_incident" ? "Confirm simulation" : "Open in Resolve"}</button>
-                {action.status === "stale" && !invalid && <small>Historical or changed context. Check first, then confirm separately.</small>}
+              return <div className="tower-action" key={action.id}><b>{action.label}</b><p>{action.kind === "activate_policy" ? "Activation saves the policy for future plan calculations." : action.kind === "simulate_incident" ? "Confirmation changes the live simulated fleet." : "Open Route optimizer to review the plan. Approve the plan there."}</p>
+                <button type="button" className={action.status === "stale" ? "chip" : "btn"} disabled={blocked} onClick={() => void confirmAction(action)}>{actionBusy === action.id ? "Checking…" : action.status === "done" ? "Completed" : invalid ? "Replaced · request a new preview" : action.status === "stale" ? "Check action" : action.kind === "activate_policy" ? "Activate policy" : action.kind === "simulate_incident" ? "Confirm simulation" : "Open Route optimizer"}</button>
+                {action.status === "stale" && !invalid && <small>The preview is old or its data changed. Check the action first. Then confirm it.</small>}
                 {actionMessages[action.id] && <p>{actionMessages[action.id]}</p>}
               </div>;
             })}</div>}
-            {!!message.progress?.length && (message.status === "running" ? <p className="tower-progress">{message.progress[message.progress.length - 1]}</p> : <details className="tower-details"><summary>Execution progress</summary><ul>{message.progress.map((step, i) => <li key={i}>{step}</li>)}</ul></details>)}
             {!!message.result?.details.length && <details className="tower-details"><summary>Details</summary><ul>{message.result.details.map((detail, i) => <li key={i}>{detail}</li>)}</ul>{message.result.policy && <pre className="raw">{JSON.stringify(message.result.policy, null, 2).slice(0, 24000)}</pre>}</details>}
           </article>)}
         </div>
         <div data-voice-text hidden={voiceLive} role="status" aria-atomic="true" className="tower-sr-only">{announcement}</div>
         {error && <p data-voice-text hidden={voiceLive} className="tower-error" role="alert">{error}</p>}
-        {session?.clarification && <div data-voice-text hidden={voiceLive} className="tower-clarification"><b>One clarification before we continue</b><p>{session.clarification.question}</p><small>Answering continues your original request: “{session.clarification.request}”</small><button type="button" disabled={busy || !!actionBusy || historyLoading || savePaused} onClick={startNewRequest}>Start new request</button></div>}
+        {session?.clarification && <div data-voice-text hidden={voiceLive} className="tower-clarification"><b>More information needed</b><p>{session.clarification.question}</p><small>Answering continues your original request: “{session.clarification.request}”</small><button type="button" disabled={busy || !!actionBusy || historyLoading || savePaused} onClick={startNewRequest}>Start new request</button></div>}
         <form className="tower-composer" onSubmit={(event) => { event.preventDefault(); void send(); }}>
           <div data-voice-text hidden={voiceLive} className="tower-composer-heading">
-            <label htmlFor="tower-message">{session?.clarification ? "Your clarification answer" : "Message the tower"}</label>
+            <label htmlFor="tower-message">{session?.clarification ? "Your answer" : "Message the tower"}</label>
             {!session?.clarification && <div className="tower-examples" aria-label="Suggested questions">{EXAMPLES.map((example) => <button type="button" key={example.text} title={example.text} aria-label={example.text} disabled={busy || !!actionBusy || historyLoading} onClick={() => { editDraft(example.text); composer.current?.focus(); }}>{example.label}</button>)}</div>}
           </div>
           <div className="tower-composer-row">
-            <div className="tower-composer-input" data-voice-text hidden={voiceLive}><MentionComposer key={session?.threadId} ref={composer} value={session?.draft ?? ""} parts={session?.draftParts} onChange={editDraft} onSend={() => void send()} disabled={!base || !session || !!actionBusy || historyLoading} issues={mentionIssues} label={session?.clarification ? "Your clarification answer" : "Message the tower"} /></div>
+            <div className="tower-composer-input" data-voice-text hidden={voiceLive}><MentionComposer key={session?.threadId} ref={composer} value={session?.draft ?? ""} parts={session?.draftParts} onChange={editDraft} onSend={() => void send()} disabled={!base || !session || !!actionBusy || historyLoading} issues={mentionIssues} label={session?.clarification ? "Your answer" : "Message the tower"} /></div>
             <div className="voice-composer-actions">
               {session && <VoiceControls key={voiceGeneration} context={{ screen: "tower", threadId: session.threadId, oneOff }} disabled={!base || busy || !!actionBusy || historyLoading || savePaused} onDictation={acceptDictation} onResult={acceptVoiceResult} onBusyChange={setVoiceBusy} onLiveChange={(live) => { if (live) setAutoReply(null); setVoiceLive(live); }} />}
               {busy && <button type="button" onClick={() => activeRun.current?.abort()}>Stop</button>}
@@ -630,7 +633,7 @@ export default function TowerWorkspace() {
         if (latestSession.current?.threadId === threadId) {
           generation.current++; activeRun.current?.abort(); activeIdentity.current = null; activeRun.current = null; running.current = false;
           setBusy(false); setSession(newChatSession()); setOlderCursor(null); setActionMessages({}); setError(""); setMentionIssues([]); setForkNotice("");
-          setAnnouncement("Conversation permanently deleted. Operational changes are unchanged.");
+          setAnnouncement("Conversation permanently deleted. Saved policies and plans have not changed.");
         }
       }} />
     </div>

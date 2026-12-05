@@ -14,6 +14,30 @@
 .recovery-simulator textarea { resize: vertical; min-height: 112px; line-height: 1.6; }
 .recovery-clock { flex-shrink: 0; color: var(--text-secondary); font-size: 13px; }
 .recovery-clock strong { color: var(--text); }
+.driver-picker { position: relative; }
+.driver-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; }
+.driver-picker-trigger strong, .driver-picker-trigger span span { display: block; }
+.driver-picker-trigger span span { color: var(--text-secondary); font-size: 12px; margin-top: 4px; }
+.driver-picker-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 100%; z-index: 600; border: 1px solid var(--border-control); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 32px #0005; padding: 12px; }
+.driver-picker-search { display: flex; gap: 8px; }
+.driver-picker-search input { width: 100%; min-width: 0; min-height: 40px; border: 1px solid var(--border-control); border-radius: 6px; padding: 8px 10px; color: var(--text); background: var(--surface); }
+.driver-picker-panel p { font-size: 12px; color: var(--text-secondary); }
+.driver-picker-levels { display: grid; grid-template-columns: 1.2fr 1fr 1fr; margin-top: 12px; }
+.driver-picker-levels section { min-width: 0; padding: 0 8px; border-left: 1px solid var(--border); }
+.driver-picker-levels section:first-child { border-left: 0; padding-left: 0; }
+.driver-picker-levels h4 { font-size: 12px; margin: 0 0 8px; color: var(--text-secondary); }
+.driver-picker-options, .driver-search-results { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+.driver-picker-options button, .driver-search-results button { flex: 0 0 auto; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 8px; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+.driver-picker-options button:hover, .driver-search-results button:hover { background: var(--surface-subtle); }
+.driver-picker-options button[aria-pressed="true"], .driver-search-results button[aria-pressed="true"] { background: var(--info-soft); border-color: var(--info); }
+.driver-picker-options small, .driver-search-results span, .driver-search-results small { display: block; font-size: 12px; margin-top: 3px; }
+.driver-picker-hint { margin-bottom: 0 !important; border-top: 1px solid var(--border); padding-top: 10px; }
+@media (max-width: 640px) {
+  .driver-picker-panel { max-height: min(65vh, 540px); overflow: auto; }
+  .driver-picker-levels { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .driver-picker-levels section { border-left: 0; padding: 0; }
+  .driver-picker-options { max-height: 130px; }
+}
 .recovery-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
 .recovery-context { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .recovery-panel { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
@@ -24,6 +48,14 @@
 .recovery-tag { display: inline-block; padding: 3px 8px; border-radius: 5px; color: var(--text-secondary); background: var(--surface-subtle); border: 1px solid var(--border); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
 .recovery-change-added { color: var(--success); background: var(--success-soft); border-color: var(--success); }
 .recovery-change-reordered { color: var(--info); background: var(--info-soft); border-color: var(--info); }
+.recovery-priority { color: var(--warning); background: var(--warning-soft); border-color: var(--warning); }
+.recovery-stops p .recovery-priority { margin-left: 8px; }
+.recovery-attention-text { color: var(--warning); }
+.recovery-route-notice { border-left: 2px solid var(--warning); padding-left: 10px; font-size: 13px; color: var(--text-secondary); }
+.recovery-simulator .recovery-route-details { border-top: 1px solid var(--border); padding-top: 4px; margin-top: 12px; }
+.recovery-simulator .recovery-route-details > summary { color: var(--text-secondary); font-size: 12px; }
+.recovery-route-details li { color: var(--text-secondary); font-size: 12px; margin: 6px 0; overflow-wrap: anywhere; }
+.recovery-simulator .recovery-task-empty { color: var(--text-secondary); font-size: 13px; margin: 4px 0 0; }
 .recovery-stops { padding-left: 24px; margin: 16px 0; }
 .recovery-stops > li { padding: 0 0 14px 4px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
 .recovery-stops > li:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
@@ -53,11 +85,9 @@
 .recovery-empty { color: var(--text-secondary); padding: 16px 0; }
 .recovery-simulator details { margin-top: 12px; }
 .recovery-simulator summary { color: var(--info); cursor: pointer; min-height: 40px; padding: 9px 0; font-weight: 500; }
-.recovery-request-history { border-top: 1px solid var(--border); padding-top: 8px; }
-.recovery-request-history ul { list-style: none; padding: 0; }
-.recovery-request-history li { margin-bottom: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
 .recovery-composer { border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
 .recovery-composer label { margin: 4px 0 0; }
+.recovery-bot-status { display: flex; align-items: center; gap: 8px; margin: 0; }
 .recovery-composer .btn { align-self: flex-start; }
 @media (max-width: 1200px) { .recovery-layout { grid-template-columns: minmax(0, 1fr); } .recovery-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 @media (max-width: 640px) { .recovery-page-header, .recovery-selector-bar { flex-direction: column; align-items: stretch; } .recovery-context { display: flex; flex-direction: column; } .recovery-context > section { width: 100%; } .recovery-panel { padding: 14px; } .recovery-message { max-width: 100%; } .recovery-message-inbound { margin-left: 8px; } .recovery-message-outbound { margin-right: 8px; } .recovery-clock { margin-bottom: 0; } .recovery-composer .btn { width: 100%; } }

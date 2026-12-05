@@ -1,4 +1,6 @@
 .recovery-review { display: grid; gap: 14px; margin: 14px 0; }
+.recovery-attention { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 6px; color: var(--warning); background: var(--warning-soft); font-size: 12px; font-weight: 600; line-height: 20px; }
+.resolve-context > summary .recovery-attention { margin-left: 8px; }
 .recovery-review h3 { margin: 0; font-size: 16px; line-height: 24px; }
 .recovery-review .recovery-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 :is(.recovery-review, .recovery-demo-tools) .recovery-muted { color: var(--text-muted); }
@@ -9,11 +11,19 @@
 .recovery-review input:focus-visible, .recovery-review button:focus-visible, .recovery-review summary:focus-visible, .recovery-review a:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
 .recovery-review .recovery-requests { display: grid; gap: 12px; }
 .recovery-review .recovery-request { padding: 14px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.recovery-request-status { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.recovery-request-facts { margin: 14px 0; display: grid; gap: 12px; }
+.recovery-request-facts dt { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
+.recovery-request-facts dd { margin: 0; line-height: 1.5; }
+.recovery-request-facts .recovery-question { border-left: 2px solid var(--warning); padding-left: 10px; }
+.recovery-request-facts .recovery-question dt { color: var(--warning); }
+.recovery-message-details { border-top: 1px solid var(--border); margin: 12px 0; }
+.recovery-message-details > summary { color: var(--text-secondary); font-size: 12px; }
 .recovery-review .recovery-request blockquote { white-space: pre-wrap; border-left: 3px solid var(--border); padding-left: 12px; margin: 12px 0; }
 .recovery-review .recovery-selection { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
 .recovery-review .recovery-selection input { width: 18px; height: 18px; flex-shrink: 0; }
 :is(.recovery-review, .recovery-demo-tools) .recovery-decisions { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
-.recovery-review .recovery-decisions label { flex: 1 1 260px; }
+.recovery-review .recovery-decisions label { flex: 1 1 100%; min-width: 0; font-size: 12px; color: var(--text-secondary); }
 :is(.recovery-review, .recovery-demo-tools) .recovery-error { color: var(--danger); }
 .recovery-review .recovery-delivery-status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
 .recovery-review summary { cursor: pointer; padding: 8px 0; }
@@ -26,4 +36,7 @@
 .recovery-demo-tools .recovery-live-voice output { font-variant-numeric: tabular-nums; }
 .recovery-demo-tools .recovery-live-voice input[type="range"] { width: 100%; margin: 0; padding: 0; border: 0; background: transparent; accent-color: var(--info); }
 .recovery-demo-tools .recovery-live-voice input:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
+.recovery-demo-tools .recovery-incident-simulation { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
+.recovery-demo-tools .recovery-incident-simulation h4 { margin: 0; }
+.recovery-demo-tools .recovery-incident-simulation button { min-height: 44px; }
 @media (max-width: 600px) { .recovery-review .recovery-request { padding: 10px; } .recovery-review .recovery-decisions label { flex-basis: 100%; } }

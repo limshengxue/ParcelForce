@@ -18,7 +18,7 @@ interface CT {
   refreshPolicies: () => Promise<void>; togglePolicy: (id: string) => Promise<boolean>; removePolicy: (id: string) => Promise<boolean>;
   recovery: RecoverySnapshot | null;
   replaceFleet: (fleet: FleetState) => void; refreshFleet: () => Promise<void>;
-  inject: (category: IncidentCategory) => void; injectRandom: () => void; clear: () => void;
+  inject: (category: IncidentCategory) => Promise<void>; injectRandom: () => Promise<void>; clear: () => Promise<void>;
   apply: (o: Option, ctx: DecisionCtx & { approvalToken: string }) => Promise<boolean>;
 }
 const Ctx = createContext<CT>(null!);
@@ -123,8 +123,8 @@ export function ControlTowerProvider({ children }: { children: React.ReactNode }
     if (!result.persisted) { setOperationError(result.error ?? "The incident save was not confirmed. No local-only change was applied."); return; }
     try { await reloadFleet(); setOperationError(null); } catch { setOperationError("The incident was saved, but the fleet could not reload. Refresh this page."); }
   };
-  const inject = (category: IncidentCategory, by: "manual" | "random" = "manual") => {
-    const t = pickTemplate(catalog, category, base?.incidents.find((i) => i.source !== "tomtom" && i.id === category)?.templateId); if (t) injectFrom(t, by);
+  const inject = async (category: IncidentCategory, by: "manual" | "random" = "manual") => {
+    const t = pickTemplate(catalog, category, base?.incidents.find((i) => i.source !== "tomtom" && i.id === category)?.templateId); if (t) await injectFrom(t, by);
   };
   const injectRandom = () => inject(INCIDENT_CATEGORIES[Math.floor(Math.random() * INCIDENT_CATEGORIES.length)].id, "random");
   const clear = async () => {

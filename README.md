@@ -16,11 +16,11 @@ Built for the **SEA OpenAI Hackathon** · Theme: **AI-Native Products & Operatio
 | --- | --- |
 | **Live fleet** · `/fleet` | View the globe or 2D map, delivery status, hub/driver load, road routes and traffic incidents. |
 | **Route optimizer** · `/routes` | Review incidents and participant requests, compare recovery options, preview routes and approve a plan. |
-| **AI Tower** · `/tower` | Ask fleet questions, draft supported policies, review verified results and open shared conversation history. |
+| **Flow Bot (AI Tower)** · `/tower` | Ask fleet questions, draft supported policies, review verified results and open shared conversation history. |
 | **Manage Policy** · `/policies` | Inspect, enable/disable or delete saved policies. |
 | **Customer simulator** · `/customer` | Read parcel updates, ask questions and request a delivery date or receiving window. |
 | **Driver simulator** · `/driver` | Report problems, read current route instructions, acknowledge them and confirm custody tasks. |
-| **Demo Tools** · sidebar icon | Scan traffic, adjust the shared Malaysia-time clock, set the local microphone threshold or reset demo data. |
+| **Demo Tools** · sidebar icon | Simulate incidents, adjust the shared Malaysia-time clock, set the local microphone threshold or reset demo data. |
 
 Voice input is available in Tower and both simulators. **Dictation is multilingual; live voice is English-only.**
 
@@ -71,6 +71,24 @@ The sidebar shows solver, model and data status:
 - `/api/solver-status` — optimizer connectivity.
 - `/api/db-status` — database connectivity.
 - `/api/llm-status?test=1` — model check; **can make a billable request**.
+
+### Fleet map and optional Google Maps
+
+`/fleet` shows its heading above the map. Fleet summaries and active incidents are available in the map panels; incident simulation lives in **Demo Tools** in the sidebar. The map has a floating search bar. **Hubs**, **Vehicles**, **Deliveries** and **Incidents** open one results panel. Select an item for its details; vehicle stops and turn-by-turn directions appear in the same panel. Close the panel with **X** or Escape, or use its edge arrow to hide it while retaining the selected route. On small screens the panel becomes a bottom sheet. **Layers** contains the map source, light/dark appearance, 2D/3D view, vehicle/connection visibility and map key. The search matches hub names, plates, drivers, parcel IDs and incidents.
+
+For Google cartography and native Street View, configure a browser key in your active `.env` or `.env.local`:
+
+```dotenv
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_browser_key
+# Optional: your Google Cloud JavaScript map ID. Local prototypes use DEMO_MAP_ID.
+NEXT_PUBLIC_GOOGLE_MAP_ID=
+```
+
+Enable the **Maps JavaScript API** for the key's Google Cloud project and attach billing. Restrict this browser key to **Maps JavaScript API** and website HTTP referrers, including `http://localhost:3000/*` and your deployed origin. This is intentionally a public browser key; keep server credentials private. Restart `npm run dev` after changing it; deployed builds need rebuilding because `NEXT_PUBLIC_` settings are compiled into the client.
+
+Google Maps is selected automatically when the key is present. Without one, the same interface uses the TomTom street map, then OpenStreetMap if those tiles are unavailable. A Google script/authentication failure switches back to the street map and shows a notice. Fleet state, incident actions, road geometry and optimizer scoring are shared across map renderers; changing map sources does not create a new fleet or save operational changes.
+
+Setup references: [Google Maps JavaScript API keys](https://developers.google.com/maps/documentation/javascript/get-api-key), [advanced markers and map IDs](https://developers.google.com/maps/documentation/javascript/advanced-markers/migration).
 
 ## Database setup
 
@@ -160,14 +178,14 @@ The Python heading worker needs the same Supabase URL and private server key as 
 
 > This walkthrough changes shared POC data. All visitors use the same demo state and conversations.
 
-1. **Inspect the fleet.** Open Live fleet and simulate a truck breakdown.
+1. **Inspect the fleet.** Open Live fleet, then **Demo Tools** in the sidebar and select **Truck breakdown**.
 2. **Compare plans.** Open Route optimizer, select affected deliveries and compare cost, delay, constraints and agent commentary.
-3. **Try a policy.** In AI Tower, enter “Do not use V-KLG-3 today.” Review the supported meaning, then explicitly select **Activate policy**.
+3. **Try a policy.** In Flow Bot, enter “Do not use V-KLG-3 today.” Review the supported meaning, then explicitly select **Activate policy**.
 4. **Ask a what-if question.** Try “What if the Klang hub goes offline?” A preview alone does not change the fleet.
 5. **Approve a recovery.** Return to Route optimizer and approve the exact reviewed option. Inspect the saved result, mock SAP log and simulator notices.
 6. **Continue as a participant.** Open Customer or Driver simulator, send a request, then review and approve it through Route optimizer.
 
-See the [demo manual](references/USER_MANUAL.md) for the earlier scripted pitch flow and the [current implementation guide](references/docs/README.md) for feature controls.
+See the [demo manual](references/USER_MANUAL.md) for the scripted pitch flow and the [implementation guide](references/docs/README.md) for feature controls.
 
 ## Feature guide
 
@@ -185,11 +203,11 @@ Customers and drivers can start a conversation before receiving a notice. They c
 
 Open **Demo Tools → Simulation clock** to change shared Malaysia time. Future-date parcels enter a dated dispatch queue without an invented ETA. Vehicles become available at approved repair estimates, but new routes still need approval. A deferred parcel cannot leave hub stock before its return is confirmed.
 
-**Reset demo data** is destructive shared maintenance: it clears incidents, participant conversations/requests, notices, recovery tasks and rerouting history, then restores the seeded fleet and today's 10:00 AM Malaysia clock. Saved policies and Tower chats remain. Use it only after explicit confirmation, not during deployment.
+**Reset demo data** is destructive shared maintenance: it clears incidents, participant conversations/requests, notices, recovery tasks, agent runs and rerouting history, then restores the seeded fleet and today's 10:00 AM Malaysia clock. Saved policies and Tower chats remain. Use it only after explicit confirmation, not during deployment.
 
 Inbox delivery is simulated; no SMS or WhatsApp messages are sent. Histories survive reloads, use paged reads and receive small live invalidations instead of frequent full-fleet polling.
 
-### AI Tower and policies
+### Flow Bot, AI Tower and policies
 
 Ask fleet questions and describe policies in one conversation. Progress reflects actual agent/tool work. The assistant asks one clarification at a time; **Start new request** leaves a pending clarification.
 
@@ -283,12 +301,12 @@ On Live fleet, select a vehicle or parcel to see its complete road route, number
 
 In Route optimizer, select an option and switch to **3D playback**:
 
-- **Prior / Proposed** compares plans; **Driver** filters affected drivers.
+- **Current / Selected** compares plans; **Driver** filters affected drivers.
 - Use **Fit routes**, rotate/pan/zoom, or select one driver and enable **Follow truck**.
 - **Play/Pause**, **Restart**, the time slider and **1×–120×** speed control the preview.
 - Playback starts paused at **60×**: one simulated hour per real minute.
 - Switching plans preserves time and pauses; changing driver preserves playback. New solution data resets it.
-- Missing road routes stay stationary with a warning and **Retry roads**. A rendering failure returns to 2D.
+- Missing road routes stay stationary with a warning and **Reload routes**. A rendering failure returns to 2D.
 
 **Playback is read-only.** It follows simulation ETAs, waiting and service time, not live GPS or provider driving times. It cannot change the shared clock, approve a route, record a delivery or confirm custody.
 
@@ -317,12 +335,12 @@ Regenerate bundled geometry with `python scripts/generate-sea-corridors.py` (Num
 
 ### Live traffic scanning
 
-1. Open **Scan Live Incident → Scan Now** on Live fleet. Scanning does not save or inject reports.
+1. On Live fleet, open the map's **Incidents** panel, then **Scan live incidents → Scan now**. Scanning does not save or inject reports.
 2. Select reports, review their combined impact, then **Confirm injection**.
 3. Use **Refresh active incidents** to preview updates; **Confirm refresh** saves them.
 4. Use **Clear selected** or **Clear all TomTom incidents** to remove TomTom effects without clearing manual simulations.
 
-The original fleet **Clear all** clears all sources. History and approved plans remain. These are shared Supabase changes, not a private sandbox; other clients load them on reload. Scans do not use browser-storage persistence or background polling.
+**Clear all incidents** in the sidebar's **Demo Tools** clears all sources. History and approved plans remain. These are shared Supabase changes, not a private sandbox; other clients load them on reload. Scans do not use browser-storage persistence or background polling.
 
 <details>
 <summary>Traffic impact rules</summary>
@@ -492,10 +510,11 @@ docs/agents/               Contributor documentation conventions
 
 | Guide | Use it for |
 | --- | --- |
+| [Deployment](docs/deployment.md) | Current Vercel projects, environment settings and redeployment. |
 | [Interactive guide](references/docs/index.html) | Business, technical and deployment views. |
 | [Implementation guide](references/docs/README.md) | Source-linked behavior, controls and limits; diagrams summarize a working tree, not a commit-verified release. |
-| [Business logic](references/BUSINESS_LOGIC.md) | Earlier scenario results and worked scoring examples. |
-| [Demo manual](references/USER_MANUAL.md) | Earlier scripted pitch walkthrough. |
-| [Handoff specification](references/SPEC.md) | Original product/implementation context. |
+| [Business logic](references/BUSINESS_LOGIC.md) | Scenario results and worked scoring examples. |
+| [Demo manual](references/USER_MANUAL.md) | Scripted pitch walkthrough. |
+| [Technical handoff](references/SPEC.md) | Runtime, API contracts and persistence. |
 
 The files under `references/` include historical material. Use this README and the current code for setup; do not treat old scenario numbers or plans as current acceptance evidence.

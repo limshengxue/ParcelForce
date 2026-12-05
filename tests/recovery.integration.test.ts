@@ -331,7 +331,8 @@ test("a necessary higher-cost recovery never describes its increased cost as a s
   const chosen = proposal.options.find((option) => option.id === proposal.recommendedId)!;
   assert.ok(chosen && chosen.savings < 0, "Accepted downtime must have a real higher-cost feasible recovery in this case");
   assert.equal(proposal.explanationMeta?.source, "template");
-  assert.match(proposal.explanation, /adds RM/);
+  assert.ok(proposal.explanation.includes(`Estimated cost: RM ${chosen.score.raw.toFixed(0)}.`));
+  assert.ok(proposal.explanation.includes(`Current plan cost: RM ${proposal.options[0].score.raw.toFixed(0)}.`));
   assert.doesNotMatch(proposal.explanation, /falls|saves RM/);
   assert.equal((await counts()).solutions, 0, "Explaining the proposal must not approve it");
 });
