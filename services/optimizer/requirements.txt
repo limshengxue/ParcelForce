@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn>=0.29
+ortools>=9.10
+pydantic>=2.12
+pydantic-ai-slim[openai]==2.78.0
+python-dotenv==1.2.2
+httpx==0.28.1
