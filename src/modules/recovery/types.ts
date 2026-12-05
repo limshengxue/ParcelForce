@@ -87,7 +87,7 @@ export interface RecoveryMessage {
   id: string;
   participant: Participant;
   direction: "inbound" | "outbound";
-  kind: "message" | "receipt" | "clarification" | "outcome" | "notice" | "instruction";
+  kind: "message" | "answer" | "receipt" | "clarification" | "outcome" | "notice" | "instruction";
   text: string;
   language: Language;
   createdAt: string;

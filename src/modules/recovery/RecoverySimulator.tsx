@@ -1,9 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import parcelForceIcon from "@/assets/icon.png";
 import { useRecovery } from "./client";
 import DriverPicker from "./components/DriverPicker";
+import { botReplyText } from "./botReply";
 import { formatAudit, formatDate, formatSimulation } from "./format";
 import { fmtTime } from "@/shared/geo";
 import type { Delivery, FleetState } from "@/shared/types";
@@ -13,8 +16,11 @@ import "./simulator.css";
 
 type Mutate = (action: RecoveryAction) => Promise<RecoveryPage>;
 interface Draft { text: string; requestId: string; operationId: string }
-const languageNames = { en: "English", ms: "Bahasa Malaysia", zh: "简体中文" };
 const requestLabels = { interpreting: "Reading request · not approved", clarification: "More information needed", manual_review: "Manual review needed", ready: "Waiting for dispatcher review", approved: "Approved and saved", rejected: "Rejected", superseded: "Replaced" };
+
+function BotIcon({ label = "AI Bot" }: { label?: string }) {
+  return <Image src={parcelForceIcon} alt={label} width={24} height={24} />;
+}
 
 function RouteStops({ stops, removed, deliveries }: { stops: DriverStop[]; removed?: string[]; deliveries?: Delivery[] }) {
   const unknownEta = stops.filter(stop => stop.eta === null).length;
@@ -159,6 +165,7 @@ function CustomerSchedule({ snapshot, participant }: { snapshot: RecoverySnapsho
 }
 
 function Conversation({ participant, snapshot, messages, nextCursor, loading, mutate, loadMore }: { participant: Participant; snapshot: RecoverySnapshot; messages: RecoveryMessage[]; nextCursor: string | null; loading: boolean; mutate: Mutate; loadMore: () => Promise<void> }) {
+  const customer = participant.role === "customer";
   const storageKey = `recovery-draft:${participant.role}:${participant.id}`;
   const [draft, setDraft] = useState<Draft>(() => {
     try {
@@ -172,7 +179,6 @@ function Conversation({ participant, snapshot, messages, nextCursor, loading, mu
   });
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<string | null>(null);
   const textArea = useRef<HTMLTextAreaElement>(null);
   const submitting = useRef(false);
   const messageList = useRef<HTMLOListElement>(null);
@@ -187,6 +193,10 @@ function Conversation({ participant, snapshot, messages, nextCursor, loading, mu
   }, [latestMessageId]);
   const requests = snapshot.requests.filter((request) => request.participant.role === participant.role && request.participant.id === participant.id);
   const replyRequest = requests.find((request) => request.id === draft.requestId);
+  const clarifications = requests.filter((request) => request.status === "clarification");
+  const defaultClarification = clarifications[0];
+  const currentRequest = draft.requestId ? replyRequest : defaultClarification ?? requests[0];
+  const composerQuestion = draft.requestId ? replyRequest : defaultClarification;
   useEffect(() => {
     try { sessionStorage.setItem(storageKey, JSON.stringify(draft)); }
     catch { /* Keep the in-memory draft; never treat storage failure as a send receipt. */ }
@@ -199,63 +209,71 @@ function Conversation({ participant, snapshot, messages, nextCursor, loading, mu
     setDraft(pending);
     // Persist the retry identity before starting a request whose outcome may be uncertain.
     try { sessionStorage.setItem(storageKey, JSON.stringify(pending)); } catch { /* In-memory identity remains available. */ }
-    submitting.current = true; setSending(true); setError(null); setReceipt(null);
+    submitting.current = true; setSending(true); setError(null);
     try {
       const page = await mutate({ action: "message", operationId, participant, text: pending.text, ...(pending.requestId ? { requestId: pending.requestId } : {}) });
       const saved = [...page.messages].reverse().find((message) => message.direction === "inbound" && message.participant.id === participant.id && message.participant.role === participant.role && message.text === pending.text && (!pending.requestId || message.requestId === pending.requestId));
       if (!saved) throw new Error("The server did not confirm your message. Your draft is still available. Retry the same message.");
-      setReceipt(`Saved to shared conversation at ${formatAudit(saved.createdAt)} · Message ${saved.id}. The request is waiting for review. The plan has not changed.`);
       setDraft({ text: "", requestId: "", operationId: "" });
-      try { sessionStorage.removeItem(storageKey); } catch { /* The visible saved receipt is authoritative. */ }
+      try { sessionStorage.removeItem(storageKey); } catch { /* The server has already confirmed the message. */ }
     } catch (failure) { setError(failure instanceof Error ? failure.message : "The server did not confirm the message. Your draft is still available. Try again."); }
     finally { submitting.current = false; setSending(false); }
   };
-  const reply = (requestId: string) => {
+  const changeContext = (requestId: string) => {
     setDraft((current) => current.requestId === requestId ? current : { ...current, requestId, operationId: "" });
+  };
+  const reply = (requestId: string) => {
+    changeContext(requestId);
     textArea.current?.focus();
   };
   const activeInstructionId = snapshot.currentInstruction?.id;
   return <section className="recovery-panel recovery-conversation" aria-labelledby="conversation-heading">
     <div className="recovery-line"><h3 id="conversation-heading">Shared conversation</h3><span className="recovery-tag">{participant.role === "driver" ? "Driver" : "Parcel"} {participant.id}</span></div>
-    <p className="recovery-muted">Use English, Bahasa Malaysia, 简体中文, or mixed languages. The system keeps your original text. A message does not approve a change.</p>
     {nextCursor && <button className="recovery-load" type="button" onClick={() => void loadMore()} disabled={loading}>{loading ? "Loading history…" : "Load older messages"}</button>}
-    <p className="recovery-meta" role="status" aria-live="polite">{messages.length} saved messages loaded{latestMessageId ? ` · Latest saved message ${latestMessageId}` : ""}</p>
     {newMessages && <button type="button" onClick={() => { if (messageList.current) messageList.current.scrollTop = messageList.current.scrollHeight; atLatest.current = true; setNewMessages(false); }}>New saved messages — show latest</button>}
-    <ol ref={messageList} tabIndex={0} className="recovery-messages" aria-label="Saved message history" onScroll={() => { const list = messageList.current; if (list) { atLatest.current = list.scrollHeight - list.scrollTop - list.clientHeight < 48; if (atLatest.current) setNewMessages(false); } }}>{messages.length ? messages.map((message) => {
+    <ol ref={messageList} tabIndex={0} className="recovery-messages" aria-label="Saved message history" onScroll={() => { const list = messageList.current; if (list) { atLatest.current = list.scrollHeight - list.scrollTop - list.clientHeight < 48; if (atLatest.current) setNewMessages(false); } }}>{messages.length ? messages.map((message, index) => {
+      if (message.kind !== "instruction") {
+        if (message.kind === "receipt" && message.requestId && [messages[index - 1], messages[index + 1]].some((neighbor) =>
+          neighbor?.kind === "clarification" && neighbor.requestId === message.requestId)) return null;
+        const inbound = message.direction === "inbound";
+        const answer = message.kind === "answer";
+        const content = answer ? botReplyText(message.text) : message.text;
+        const clarification = message.kind === "clarification";
+        const systemReply = !inbound && (answer || message.kind === "receipt" || clarification);
+        return <li key={message.id} className={`recovery-message recovery-message-${message.direction}`}>
+          {systemReply ? clarification ? <BotIcon label="Clarification" /> : <BotIcon /> : <strong>{inbound ? "You" : "Dispatcher"}</strong>}
+          <p className="recovery-original" lang={message.language}>{content}</p>
+          {message.requestId && <button type="button" disabled={sending} onClick={() => reply(message.requestId!)}>Reply in this request</button>}
+        </li>;
+      }
       const request = requests.find((entry) => entry.id === message.requestId);
-      const historical = message.kind === "instruction" && message.id !== activeInstructionId;
+      const historical = message.id !== activeInstructionId;
       return <li key={message.id} className={`recovery-message recovery-message-${message.direction}${historical ? " recovery-historical" : ""}`}>
-        <div className="recovery-line"><strong>{message.direction === "inbound" ? "You · Saved message" : message.kind === "instruction" ? historical ? "Previous instruction · History only" : "Current driver instruction" : message.kind === "clarification" ? "Dispatcher · Clarification" : message.kind === "receipt" ? "Received for review" : "Dispatcher · Saved update"}</strong><span className="recovery-meta">{languageNames[message.language]}</span></div>
+        <strong>{historical ? "Previous instruction · History only" : "Current driver instruction"}</strong>
         <p className="recovery-original" lang={message.language}>{message.text}</p>
         <p className="recovery-meta">Simulation {formatSimulation(message.simulationAt)}<br />Saved {formatAudit(message.createdAt)} · {message.id}</p>
-        {message.planRevision && <p className="recovery-meta">Plan revision {message.planRevision}{message.kind === "instruction" ? message.acknowledgedAt ? ` · Acknowledged ${formatAudit(message.acknowledgedAt)}` : " · Inbox delivery, not acknowledged" : ""}</p>}
-        {message.kind === "instruction" && <details><summary>{historical ? "Inspect historical route (not executable)" : "Inspect saved route"}</summary>{message.stops ? <RouteStops stops={message.stops} removed={message.removedDeliveryIds} /> : <p>This message has no route details.</p>}</details>}
+        {message.planRevision && <p className="recovery-meta">Plan revision {message.planRevision}{message.acknowledgedAt ? ` · Acknowledged ${formatAudit(message.acknowledgedAt)}` : " · Inbox delivery, not acknowledged"}</p>}
+        <details><summary>{historical ? "Inspect historical route (not executable)" : "Inspect saved route"}</summary>{message.stops ? <RouteStops stops={message.stops} removed={message.removedDeliveryIds} /> : <p>This message has no route details.</p>}</details>
         {request && <p className="recovery-meta">Request {request.id} · {requestLabels[request.status]}</p>}
         {message.requestId && <button type="button" disabled={sending} onClick={() => reply(message.requestId!)}>Reply in this request</button>}
       </li>;
     }) : <li className="recovery-empty">No saved messages yet. Start a conversation below.</li>}</ol>
-    {requests.length > 0 && <details className="recovery-request-history"><summary>Request status & clarification context</summary><ul>{requests.map((request) => <li key={request.id}>
-      <strong>{requestLabels[request.status]}</strong><p className="recovery-meta">{request.id} · Version {request.version}</p>
-      <p className="recovery-original" lang={request.language}>{request.originalText}</p>
-      {request.question && <p lang={request.language}>{request.question}</p>}
-      {request.error && <p className="recovery-error">Interpretation error: {request.error}. Message remains saved for review.</p>}
-      {request.outcome && <p>{request.outcome}</p>}
-      {request.status === "clarification" && <button type="button" disabled={sending} onClick={() => reply(request.id)}>Answer this clarification</button>}
-    </li>)}</ul></details>}
     <form onSubmit={(event) => void send(event)} className="recovery-composer" aria-label="Send a participant message">
-      <label htmlFor="recovery-reply">Conversation context</label>
-      <select id="recovery-reply" value={draft.requestId} disabled={sending} onChange={(event) => { const requestId = event.target.value; setDraft((current) => current.requestId === requestId ? current : { ...current, requestId, operationId: "" }); }}>
-        <option value="">Start a new report / request</option>
-        {draft.requestId && !replyRequest && <option value={draft.requestId}>Reply to request {draft.requestId}</option>}
-        {requests.map((request) => <option key={request.id} value={request.id}>{request.id} · {requestLabels[request.status]}</option>)}
-      </select>
-      {replyRequest?.question && <p className="recovery-warning" lang={replyRequest.language}>{replyRequest.question}</p>}
-      <label htmlFor="recovery-message">{draft.requestId ? "Reply to this request" : participant.role === "driver" ? "Report a breakdown, delay or recovery" : "Request a delivery date or receiving window"}</label>
-      <textarea ref={textArea} id="recovery-message" value={draft.text} disabled={sending} rows={4} required maxLength={8000} aria-describedby="recovery-composer-hint recovery-send-status" onChange={(event) => { setDraft((current) => ({ ...current, text: event.target.value, operationId: "" })); setReceipt(null); }} />
-      <small id="recovery-composer-hint">Give the date and time when possible. Answer any question about missing details in the same request.</small>
-      <div id="recovery-send-status" aria-live="polite" role="status">{sending && <p>Saving message… no delivery receipt yet.</p>}{receipt && <p className="recovery-success">{receipt}</p>}</div>
+      {!sending && currentRequest && <small className="recovery-meta" role="status">{requestLabels[currentRequest.status]}</small>}
+      {clarifications.length > 1 ? <>
+        <label htmlFor="recovery-reply">Which request are you replying to?</label>
+        <select id="recovery-reply" value={draft.requestId} disabled={sending} onChange={(event) => changeContext(event.target.value)}>
+          <option value="">Latest clarification</option>
+          {draft.requestId && !clarifications.some((request) => request.id === draft.requestId) && <option value={draft.requestId}>Selected request</option>}
+          {clarifications.map((request) => <option key={request.id} value={request.id}>{request.originalText.slice(0, 80)}</option>)}
+        </select>
+      </> : draft.requestId && <div className="recovery-line"><span>Replying to a selected request</span><button type="button" disabled={sending} onClick={() => changeContext("")}>{defaultClarification ? "Use latest clarification" : "Clear selection"}</button></div>}
+      {composerQuestion?.question && <p className="recovery-warning" lang={composerQuestion.language}>{composerQuestion.question}</p>}
+      <label htmlFor="recovery-message">{draft.requestId || defaultClarification ? "Your reply" : "Message"}</label>
+      <textarea ref={textArea} id="recovery-message" value={draft.text} disabled={sending} rows={3} required maxLength={8000} placeholder={draft.requestId || defaultClarification ? undefined : customer ? "Ask about delivery or request a new date or time" : "Report a breakdown, delay, or recovery"} aria-describedby="recovery-send-status" onChange={(event) => setDraft((current) => ({ ...current, text: event.target.value, operationId: "" }))} />
+      <div id="recovery-send-status" role="status">{sending && <p className="recovery-bot-status"><BotIcon /> Working…</p>}</div>
       {error && <p className="recovery-error" role="alert">{error} Your draft is still available. Retry the same text to prevent a duplicate request.</p>}
-      <button className="btn" type="submit" disabled={sending || !draft.text.trim()}>{sending ? "Saving…" : error && draft.operationId ? "Retry saving this message" : "Send message for review"}</button>
+      <button className="btn" type="submit" disabled={sending || !draft.text.trim()}>{error && draft.operationId ? "Retry sending" : "Send"}</button>
     </form>
   </section>;
 }

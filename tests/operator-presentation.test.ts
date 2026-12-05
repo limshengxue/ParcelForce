@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { searchDrivers } from "../src/modules/recovery/driverSelection";
+import { botReplyText } from "../src/modules/recovery/botReply";
 import { readDeliveryChange } from "../src/modules/routing/components/readDeliveryChange";
 import { sapLine } from "../src/modules/routing/engine/solutionPayload";
 import type { Hub, Vehicle } from "../src/shared/types";
@@ -34,4 +35,21 @@ test("unassigned and unknown records remain explicit", () => {
   assert.equal(record.vehicle, null);
   assert.equal(record.label, "No vehicle assigned");
   assert.equal(readDeliveryChange("unexpected log").label, "Details unavailable");
+});
+
+test("legacy AI replies show the question or answer without processing details", () => {
+  const question = "What delivery date or receiving window works for you?";
+  const clarification = `Correction: Tomorrow. Missing information: ${question} Report anchored at 2026-12-05 10:00 Asia/Kuala_Lumpur (UTC+08:00). Say yes to submit this request.`;
+  const answer = "Your receiving window is 09:00–11:23 Malaysia time. No arrival time is confirmed.";
+  const savedContext = "Parcel DLV-48201: SPXMY7100037. Saved delivery date 2026-12-05. Receiving window 09:00–11:23.";
+  assert.equal(botReplyText(clarification), question);
+  const chineseQuestion = "您希望改到哪天、哪个时段收货？";
+  assert.equal(botReplyText(`按原文提交尚不完整的报告。缺少的信息：${chineseQuestion} 报告基准时间 2026-12-05 10:00 Asia/Kuala_Lumpur (UTC+08:00)。请说确认以提交此请求。`), chineseQuestion);
+  assert.equal(botReplyText(`${answer}\n\n${savedContext}`), answer);
+});
+
+test("ordinary replies retain their complete text and paragraph breaks", () => {
+  const answer = "Your request was saved.\n\nThe dispatcher will review it.";
+  assert.equal(botReplyText(answer), answer);
+  assert.equal(botReplyText("Please tell me what is missing. Missing information: an exact date."), "Please tell me what is missing. Missing information: an exact date.");
 });
