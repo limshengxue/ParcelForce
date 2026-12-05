@@ -20,4 +20,7 @@
 .recovery-demo-tools .recovery-reset { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
 .recovery-demo-tools .recovery-reset h4 { margin: 0; }
 .recovery-demo-tools .recovery-reset-button { color: var(--danger); border-color: var(--danger); }
+.recovery-demo-tools .recovery-incident-simulation { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
+.recovery-demo-tools .recovery-incident-simulation h4 { margin: 0; }
+.recovery-demo-tools .recovery-incident-simulation button { min-height: 44px; }
 @media (max-width: 600px) { .recovery-review .recovery-request { padding: 10px; } .recovery-review .recovery-decisions label { flex-basis: 100%; } }

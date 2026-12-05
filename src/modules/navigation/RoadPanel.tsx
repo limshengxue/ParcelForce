@@ -2,11 +2,11 @@
 import type { MapProps } from "@/modules/fleet/types";
 import type { useFleetRoads } from "./useFleetRoads";
 import { distanceLabel, durationLabel } from "./types";
-export default function RoadPanel({ roads, navigation, onFit }: { roads: ReturnType<typeof useFleetRoads>; navigation: MapProps["navigation"]; onFit: () => void }) {
+export default function RoadPanel({ roads, navigation, onFit, embedded = false }: { roads: ReturnType<typeof useFleetRoads>; navigation: MapProps["navigation"]; onFit: () => void; embedded?: boolean }) {
   const current = roads.results.navigation, route = current?.route;
   const connection = roads.selectedSeaConnection;
-  return <details className="road-panel" open>
-    <summary className="road-panel-toggle">Road navigation</summary>
+  return <details className={`road-panel${embedded ? " road-panel-embedded" : ""}`} open>
+    <summary className="road-panel-toggle">{embedded ? "Directions" : "Road navigation"}</summary>
     <div className="road-panel-title"><b>{navigation ? navigation.vehicle.id : connection ? "Road & sea connection" : "Road network"}</b>{navigation?.stops.length || connection ? <button type="button" onClick={onFit}>Fit route</button> : null}</div>
     <div role="status" aria-live="polite">
       {connection ? <ol className="road-stops"><li>{connection.fromHub.name}</li><li>{connection.originPort.name}</li><li>{connection.destinationPort.name}</li><li>{connection.toHub.name}</li></ol> : navigation ? !navigation.stops.length ? <p>No stops on the current dispatch route.</p> : route ? <>

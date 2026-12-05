@@ -204,6 +204,24 @@ Apply [the entity-mention migration](supabase/migrations/20261204053158_ai_tower
 
 **Health checks:** the sidebar shows OR-Tools, LLM and data status. Details at `/api/solver-status`, `/api/llm-status?test=1` and `/api/db-status`.
 
+### Fleet map and optional Google Maps
+
+`/fleet` shows its heading above the map. Fleet summaries and active incidents are available in the map panels; incident simulation lives in **Demo Tools** in the sidebar. The map has a floating search bar. **Hubs**, **Vehicles**, **Deliveries** and **Incidents** open one results panel. Select an item for its details; vehicle stops and turn-by-turn directions appear in the same panel. Close the panel with **X** or Escape, or use its edge arrow to hide it while retaining the selected route. On small screens the panel becomes a bottom sheet. **Layers** contains the map source, light/dark appearance, 2D/3D view, vehicle/connection visibility and map key. The search matches hub names, plates, drivers, parcel IDs and incidents.
+
+For the actual Google cartography and native Street View, configure a browser key in your active `.env` or `.env.local`:
+
+```dotenv
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_browser_key
+# Optional: your Google Cloud JavaScript map ID. Local prototypes use DEMO_MAP_ID.
+NEXT_PUBLIC_GOOGLE_MAP_ID=
+```
+
+Enable the **Maps JavaScript API** for the key's Google Cloud project and attach billing. Restrict this browser key to **Maps JavaScript API** and website HTTP referrers, including `http://localhost:3000/*` and your deployed origin. This is intentionally a public browser key; keep server credentials in their existing private environment variables. Restart `npm run dev` after changing it; deployed builds need rebuilding because `NEXT_PUBLIC_` settings are compiled into the client.
+
+Google Maps is selected automatically when the key is present. Without one, the same interface uses the existing TomTom street map, then OpenStreetMap if those tiles are unavailable. A Google script/authentication failure switches back to the street map and shows a notice. Fleet state, incident actions, road geometry and optimizer scoring are shared across map renderers; changing map sources does not create a new fleet or save operational changes.
+
+Setup references: [Google Maps JavaScript API keys](https://developers.google.com/maps/documentation/javascript/get-api-key), [advanced markers and map IDs](https://developers.google.com/maps/documentation/javascript/advanced-markers/migration).
+
 ### Customer and driver recovery messages
 
 Apply [the recovery migration](supabase/migrations/20261204044538_customer_driver_recovery.sql) after the existing chat migrations before using these pages. The new tables preserve the existing fleet and conversation history; do not reset the shared database to enable messaging.
@@ -212,7 +230,7 @@ Apply [the recovery migration](supabase/migrations/20261204044538_customer_drive
 2. Send a receiving-date/window request, breakdown estimate, traffic-delay report, or recovery report. Original text remains visible. Incomplete or ambiguous messages receive one clarification question; unsupported or failed interpretations need manual review rather than a guessed constraint.
 3. In **Route optimizer**, review **Active incidents**, then **Customer & driver requests**. Select compatible ready requests, compare the combined recovery, and approve the exact reviewed option. Hard receiving windows cannot be ignored for a cheaper plan. Nothing changes merely because a request was received or selected.
 4. A confirmed save automatically delivers affected customer updates and full versioned driver routes. Previous instructions remain in history. **Acknowledge** records acceptance of the current instruction; it does not activate a plan or confirm parcel movement.
-5. Open the **Demo Tools** icon at the bottom of the sidebar, beside the light/dark mode icon, to use the shared **Simulation clock** in Malaysia time from any page. Active incidents and customer/driver requests stay on Route optimizer. Future-date parcels enter a dated dispatch queue without an invented ETA. Vehicles become available automatically at approved repair estimates, but new routes still need approval.
+5. Open the **Demo Tools** icon at the bottom of the sidebar, beside the light/dark mode icon, to use the shared **Simulation clock** in Malaysia time and **Simulate incident** controls from any page. Incident scenarios, Random incident and Clear all incidents are available there. Active incidents and customer/driver requests stay on Route optimizer. Future-date parcels enter a dated dispatch queue without an invented ETA. Vehicles become available automatically at approved repair estimates, but new routes still need approval.
 6. Confirm required **return to hub** and **collection/handover** tasks in Driver simulator. A reassigned parcel does not physically move until handover is confirmed; collection travel is included in route timing. A deferred parcel cannot be dispatched from hub stock before its return is confirmed.
 7. To start a fresh demo, apply [the latest demo reset migration](supabase/migrations/20261205014916_reset_demo_safe_deletes.sql), then open **Demo Tools → Reset demo data** and confirm. This clears shared incidents, customer/driver conversations and requests, notices, recovery tasks, and rerouting history. It restores the seeded fleet, routes, custody, and today's 10:00 AM Malaysia clock. Saved policies and AI tower chats are kept.
 
