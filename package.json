@@ -1,0 +1,40 @@
+{
+  "name": "rforce",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed:sql": "tsx --tsconfig tsconfig.json scripts/generate-seed-sql.ts",
+    "check": "tsc --noEmit",
+    "test:demo": "tsx --test tests/demo-tools.test.ts tests/demo-tools.integration.test.ts tests/demo-tools.optimizer.test.ts",
+    "demo:test-app": "tsx tests/support/serve-demo.ts",
+    "test:tower": "tsx --test --test-concurrency=1 tests/policy-intent.test.ts tests/ground.test.ts tests/tower-tools.test.ts tests/chat-client.test.ts tests/history-client.test.ts tests/chat.integration.test.ts tests/history.integration.test.ts tests/mentions.integration.test.ts",
+    "tower:test-app": "tsx tests/support/serve-tower.ts",
+    "test:recovery": "tsx --test --test-concurrency=1 tests/recovery.integration.test.ts tests/recovery.optimizer.test.ts tests/demo-tools.integration.test.ts tests/demo-tools.optimizer.test.ts tests/tower-tools.test.ts",
+    "test:agents": "python -B -m pytest -q services/optimizer/tests/test_agents.py services/optimizer/tests/test_headings.py"
+  },
+  "dependencies": {
+    "@lexical/clipboard": "0.54.0",
+    "@lexical/react": "0.54.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "leaflet": "^1.9.4",
+    "lexical": "0.54.0",
+    "next": "14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-globe.gl": "^2.27.2",
+    "react-leaflet": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.12",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
